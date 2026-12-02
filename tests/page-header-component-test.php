@@ -90,4 +90,11 @@ ph_check(strpos($css, 'flacso-page-header--reading') !== false && strpos($css, '
 $mobile = substr($css, (int) strpos($css, '@media (max-width: 767px)'));
 ph_check(strpos($mobile, '.flacso-page-header--reading.flacso-page-header--has-media { grid-template-columns: 1fr; }') !== false, 'en móvil la variante de lectura con imagen pasa a una columna (si no, el título queda en una columna de 0 px)');
 
+$conv = (string) file_get_contents($root . '/archive-convenio.php');
+ph_check(strpos($conv, "get_template_part('template-parts/components/page-header'") !== false && strpos($conv, "'modifier'   => 'light'") !== false, 'archive-convenio.php usa el componente en su variante clara');
+ph_check(preg_match('/\.flacso-page-header--light\s*\{[^}]*background:\s*none/s', $css) === 1, 'el componente tiene la variante clara, sin fondo');
+ph_check(preg_match("/'single\.php', 'archive-convenio\.php' \)/", (string) file_get_contents($root . '/inc/assets.php')) === 1, 'inc/assets.php encola el componente en /convenios');
+$conv_css = (string) file_get_contents($root . '/assets/css/convenio.css');
+ph_check(preg_match('/#[0-9a-fA-F]{3,8}\b|!important|gradient\(/', $conv_css) === 0, 'convenio.css usa solo la paleta, sin hex, !important ni degradados');
+
 echo "OK encabezado de página compartido\n";

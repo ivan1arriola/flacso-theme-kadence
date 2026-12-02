@@ -1,0 +1,233 @@
+<title>Wireframe convenios</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: wireframe para revisión interna
+   IDEA hoja de wireframe: marcos de pantalla rotulados con notas numeradas
+   PICTURE los marcos mismos (1280, 375, empty state, página individual)
+   COLOUR solo grises: fondo, tinta, dos grises de relleno
+   TYPE fuente del sistema
+   LAYOUT marcos apilados; el de 1280 hace scroll propio en pantallas chicas */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f2,#1b1b1b);--paper:light-dark(#fff,#262626);--ink:light-dark(#1a1a1a,#ececec);--mute:light-dark(#666,#a8a8a8);--line:light-dark(#bdbdbd,#555);--fill:light-dark(#e4e4e4,#3a3a3a);--fill2:light-dark(#cfcfcf,#4a4a4a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1.doc{font-size:32px;line-height:1.1;margin:0 0 8px}
+.doc-lede{max-width:70ch;color:var(--mute);margin:0}
+.sheet{margin-top:40px}
+.sheet>h2{font-size:20px;margin:0 0 4px}
+.sheet>p{margin:0 0 12px;color:var(--mute);font-size:14px;max-width:80ch}
+.scroll{overflow-x:auto;padding-bottom:8px}
+.frame{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px 40px 40px}
+.w1280{width:1280px}
+.w375{width:375px;padding:16px 16px 32px}
+.pair{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:11px;font-weight:700;margin-right:6px;vertical-align:2px;flex:none}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:16px}
+.crumb a{color:inherit}
+.kicker{font-size:13px;color:var(--mute);margin:0}
+.h1{font-size:44px;line-height:1.1;font-weight:600;margin:4px 0 8px}
+.w375 .h1{font-size:32px}
+.lede{max-width:62ch;margin:0 0 20px;color:var(--mute)}
+.benefit{border:2px solid var(--ink);border-radius:8px;padding:16px 20px;display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.benefit p{margin:0;flex:1 1 320px;font-weight:600}
+.benefit h3{margin:0 0 4px;font-size:20px;flex-basis:100%}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;white-space:nowrap}
+.pend{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:4px}
+.search{display:flex;flex-wrap:wrap;align-items:end;gap:8px 16px;margin-bottom:24px}
+.search label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.field{display:flex;align-items:center;border:1px solid var(--ink);border-radius:6px;background:var(--paper);width:min(420px,100%)}
+.field input{flex:1;font:inherit;font-size:16px;border:0;background:none;color:var(--ink);padding:10px 12px;min-height:44px}
+.field input:focus{outline:none}
+.field:focus-within{outline:3px solid var(--fill2);outline-offset:2px}
+.clear{font:inherit;font-size:14px;min-height:44px;min-width:44px;border:0;border-left:1px solid var(--line);background:none;color:var(--ink);padding:0 12px;cursor:pointer}
+.count{font-size:14px;color:var(--mute);padding-bottom:10px}
+.h2{font-size:24px;margin:0 0 16px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.w375 .grid{grid-template-columns:minmax(0,1fr)}
+.card a{display:flex;flex-direction:column;gap:12px;height:100%;border:1px solid var(--line);border-radius:8px;padding:16px;color:var(--ink);text-decoration:none}
+.card a:hover{border-color:var(--ink)}
+.w375 .card a{flex-direction:row;align-items:center}
+.logo{aspect-ratio:16/10;background:var(--fill);border-radius:4px;display:grid;place-items:center;padding:12px}
+.w375 .logo{width:96px;flex:none}
+.ph{background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--mute);max-width:100%;max-height:100%;height:100%}
+.card h4{font-size:16px;line-height:1.3;font-weight:600;margin:0}
+.az{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:24px}
+.az p{margin:0;font-size:14px;font-weight:600}
+.az ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:8px 0 0;padding:0}
+.az a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:4px;font-weight:600;color:var(--ink);text-decoration:none}
+.az a:not([href]){color:var(--fill2);border-style:dashed;cursor:default}
+.az a[aria-current]{outline:2px solid var(--ink);outline-offset:1px}
+.az a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-bottom:8px}
+.sechead .h2{margin:0}
+.sechead small{color:var(--mute);font-size:13px}
+.group>h3{font-size:20px;margin:24px 0 12px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.group>h3:focus{outline:none}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:32px;text-align:center}
+.empty p{margin:0 0 12px}
+.btn2{font:inherit;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer;font-weight:600}
+.single{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start}
+.lines i{display:block;height:10px;background:var(--fill);border-radius:3px;margin-bottom:10px}
+.links{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px;font-size:15px}
+.links a{color:var(--ink)}
+.notes{columns:2 320px;gap:32px;padding:0;margin:0;list-style:none;font-size:14px}
+.notes li{break-inside:avoid;margin-bottom:8px;display:flex}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<div class="band">
+<h1 class="doc">Wireframe /convenios</h1>
+<p class="doc-lede">Paso 5 del rediseño. Solo grises, sin imágenes reales: los logos son cajas con su proporción real. Los números negros remiten a la fila del inventario de UI (paso 3). El buscador filtra de verdad: probá «smu», «educacion» o algo que no exista. Se usan los 46 títulos reales; las letras sin convenios aparecen desactivadas y un clic en una letra baja a su grupo.</p>
+
+<section class="sheet">
+<h2>/convenios · escritorio 1280</h2>
+<p>Orden del paso 4: breadcrumb, encabezado, beneficio, búsqueda, índice alfabético, H2 y grupos por letra en grid de 4 columnas.</p>
+<div class="scroll"><div class="frame w1280" data-wf></div></div>
+</section>
+
+<section class="sheet">
+<h2>/convenios · móvil 375 y empty state</h2>
+<p>A la izquierda, la lista en una columna (logo a la izquierda, nombre a la derecha); el índice alfabético pasa a varias filas, sin scroll horizontal. A la derecha, el mismo marco con una búsqueda sin resultados.</p>
+<div class="scroll"><div class="pair">
+<div class="frame w375" data-wf></div>
+<div class="frame w375" data-wf data-q="universidad de chile"></div>
+</div></div>
+</section>
+
+<section class="sheet">
+<h2>Página individual · escritorio</h2>
+<p>Lo actual de <code>single-convenio.php</code> se mantiene; se agrega el recuadro de beneficio antes de los enlaces.</p>
+<div class="scroll"><div class="frame w1280">
+<div class="crumb"><span class="n">1</span><a href="#">Inicio</a> / <a href="#">Convenios</a> / <span aria-current="page">Sindicato Médico del Uruguay (SMU)</span></div>
+<div class="single">
+<div>
+<p class="kicker">Convenio institucional</p>
+<div class="h1">Sindicato Médico del Uruguay (SMU)</div>
+<div class="lines" aria-hidden="true"><i style="width:96%"></i><i style="width:90%"></i><i style="width:93%"></i><i style="width:60%"></i></div>
+<div class="benefit" style="margin-top:24px">
+<h3><span class="n">14</span>Beneficio para integrantes de Sindicato Médico del Uruguay (SMU)</h3>
+<p>Si puedes adherir por alguna de estas instituciones gozas de un 15% de descuento en toda la oferta académica que imparte Flacso Uruguay<span class="pend">Al inscribirte, indica tu institución y presenta la constancia.</span></p>
+<span><span class="n">5</span><a class="cta" href="#">Ver oferta académica</a><span class="pend">→ /formacion/</span></span>
+</div>
+<div class="links"><a href="#">Visitar sitio web ↗</a><a href="#">← Ver todos los convenios</a></div>
+</div>
+<div class="logo" style="aspect-ratio:1"><div class="ph" style="aspect-ratio:1.1">logo 1,1:1</div></div>
+</div>
+</div></div>
+</section>
+
+<section class="sheet">
+<h2>Notas</h2>
+<ol class="notes">
+<li><span class="n">1</span>Breadcrumb de <code>page-header</code>, página actual con <code>aria-current</code>.</li>
+<li><span class="n">2</span>Kicker «Beneficios» + H1 «Convenios» del sistema. <code>&lt;title&gt;</code> «Convenios» (#15).</li>
+<li><span class="n">3</span>Lede: campo de «Ajustes de convenios», vacío al inicio, así que no se muestra (sin lede inicial).</li>
+<li><span class="n">4</span>Bloque de beneficio: texto + línea «cómo pedirlo», ambos de «Ajustes de convenios». Sin texto, no hay bloque.</li>
+<li><span class="n">5</span>CTA «Ver oferta académica» → <code>/formacion/</code>.</li>
+<li><span class="n">6</span>Search field con label real; busca en título y sigla, sin tildes ni mayúsculas.</li>
+<li><span class="n">7</span>Button «Limpiar»: solo visible con texto; devuelve el foco al input.</li>
+<li><span class="n">8</span>Conteo «N instituciones» con <code>aria-live</code>.</li>
+<li><span class="n">9</span>H2 «Instituciones con convenio» + nota «Orden alfabético».</li>
+<li><span class="n">10</span>Grid 4 columnas en escritorio, 1 en móvil, dentro de cada grupo; sin pagination.</li>
+<li><span class="n">11</span>Card = un enlace con logo + <code>h4</code>; sin extracto ni CTA. Lleva a <code>/convenio/x/</code> (#15).</li>
+<li><span class="n">12</span>Logo en caja fija con <code>contain</code>; absorbe 1:1 a 1,75:1; <code>alt</code> vacío.</li>
+<li><span class="n">13</span>Empty state con «Limpiar búsqueda».</li>
+<li><span class="n">16</span>Índice alfabético: <code>nav aria-label="Índice alfabético"</code>, «Ir a la letra», A–Z de 44 px. Sin convenios: <code>aria-disabled</code> y sin <code>href</code> (no recibe foco). Al buscar, se desactivan las letras sin coincidencias.</li>
+<li><span class="n">17</span>Grupo por letra: <code>h3</code> con <code>id="letra-a"</code>; se oculta si la búsqueda lo deja vacío.</li>
+<li><span class="n">14</span>Recuadro de beneficio en la página individual, con el mismo texto y CTA.</li>
+</ol>
+</section>
+</div>
+
+<script>
+{
+// shortcut: las proporciones de logo se asignan en ciclo (1 a 1,75:1), no son las de cada institución
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const C=[
+["Administración Nacional de Educación Pública (ANEP)",1],
+["Aldeas Infantiles",1.4],
+["Antigona – Asociación Civil",1.1],
+["Asociación Nacional de Organizaciones no Gubernamentales (ANONG)",1.75],
+["Asociación de Asistentes Sociales del Uruguay (ADASU)",1.5],
+["Asociación de Bancarios del Uruguay (AEBU)",1.6],
+["Asociación de Defensores de Oficio",1],
+["Asociación de Educadores Sociales del Uruguay (ADESU)",1.4],
+["Asociación de Educadores en Química (ADEQ)",1.1],
+["Asociación de Funcionarios de Ganadería, Agricultura y Pesca (AFGAP)",1.75],
+["Asociación de Funcionarios del Servicio Exterior del Uruguay (AFUSEU)",1.5],
+["Asociación de Institutos de Educación Privada (AIDEP)",1.6],
+["Asociación de Mujeres Jueces de Argentina (AMJA)",1],
+["Caja de Profesionales Universitarios",1.4],
+["Ceibal",1.1],
+["Colegio Médico del Uruguay (CMU)",1.75],
+["Colegio de Traductores Públicos del Uruguay (CTPU)",1.5],
+["Confederación Uruguaya de Entidades Cooperativas (cudecoop)",1.6],
+["Confederación de Organizaciones de Funcionarios del Estado (COFE)",1],
+["Coordinadora de Psicólogos del Uruguay (CPU)",1.4],
+["Especialización en Educación y Nuevas Tecnologías dictada por la FLACSO Argentina",1.1],
+["Federación Uruguaya de Magisterio. Trabajadores de Educación Primaria (FUM-TEP)",1.75],
+["Federación de Funcionarios de Instituciones Públicas no Estatales (FFIPUNE)",1.5],
+["Federación de Funcionarios de OSE",1.6],
+["Institución Nacional de Derechos Humanos y Defensoría del Pueblo (INDDHH)",1],
+["Instituto Nacional de Cooperativismo (INACOOP)",1.4],
+["Instituto Nacional de Empleo y Formación Profesional (INEFOP)",1.1],
+["Instituto Nacional de Inclusión Social Adolescente (INISA)",1.75],
+["Instituto del Niño y Adolescente del Uruguay (INAU)",1.5],
+["Intendencia de Canelones",1.6],
+["Intendencia de Montevideo",1],
+["La Diaria",1.4],
+["Ministerio de Desarrollo Social (MIDES)",1.1],
+["Ministerio de Trabajo y Seguridad Social (MTSS)",1.75],
+["Ministerio de Vivienda y Ordenamiento Territorial (MVOT)",1.5],
+["Norquest College",1.6],
+["Organización Internacional para las Migraciones (OIM)",1],
+["Parlamento del Uruguay",1.4],
+["Sindicato Médico del Uruguay (SMU)",1.1],
+["Sindicato Nacional de Trabajadoras y Trabajadores de la Enseñanza Privada (SINTEP)",1.75],
+["Sociedad Uruguaya de Pediatría (SUP)",1.5],
+["Sociedad de Psiquiatría del Uruguay",1.6],
+["Tribunal Supremo Electoral de Bolivia (OEP)",1],
+["Universidad Tecnológica de Pereira (UTP)",1.4],
+["Universidad de León",1.1],
+["Universidad de Oviedo",1.75]
+].sort((a,b)=>norm(a[0]).localeCompare(norm(b[0]),"es"));
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const fmt=r=>String(r).replace(".",",");
+const AZ=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+const ini=t=>norm(t)[0].toUpperCase();
+const lbl=n=>n===1?"1 institución":n+" instituciones";
+document.querySelectorAll("[data-wf]").forEach((f,i)=>{
+const id="q"+i,n=i===0,px=n?"":"f"+i+"-";
+const card=([t,r])=>`<li class="card" data-s="${esc(norm(t))}"><a href="#"><div class="logo" aria-hidden="true"><div class="ph" style="aspect-ratio:${r}">logo ${fmt(r)}:1</div></div><h4>${esc(t)}</h4></a></li>`;
+f.innerHTML=`
+<div class="crumb">${n?'<span class="n">1</span>':''}<a href="#">Inicio</a> / <span aria-current="page">Convenios</span></div>
+<p class="kicker">${n?'<span class="n">2</span>':''}Beneficios</p>
+<div class="h1">Convenios</div>
+<div class="benefit">
+<p>${n?'<span class="n">4</span>':''}Si puedes adherir por alguna de estas instituciones gozas de un 15% de descuento en toda la oferta académica que imparte Flacso Uruguay<span class="pend">Al inscribirte, indica tu institución y presenta la constancia.</span></p>
+<span>${n?'<span class="n">5</span>':''}<a class="cta" href="#">Ver oferta académica</a><span class="pend">→ /formacion/</span></span>
+</div>
+<div class="search">
+<div><label for="${id}">${n?'<span class="n">6</span>':''}Buscar institución</label>
+<div class="field"><input id="${id}" type="search" placeholder="Nombre o sigla" autocomplete="off"><button class="clear" type="button" aria-label="Limpiar búsqueda" hidden>${n?'<span class="n">7</span>':''}Limpiar</button></div></div>
+<div class="count" aria-live="polite"></div>${n?'<span class="n">8</span>':''}
+</div>
+<nav class="az" aria-label="Índice alfabético"><p>${n?'<span class="n">16</span>':''}Ir a la letra</p><ul>${AZ.map(L=>`<li><a data-l="${L}">${L}</a></li>`).join("")}</ul></nav>
+<div class="sechead"><h2 class="h2">${n?'<span class="n">9</span>':''}Instituciones con convenio</h2><small>Orden alfabético</small></div>
+${n?'<p style="margin:0;font-size:13px"><span class="n">17</span>grupo <span class="n">10</span>grid <span class="n">11</span>card <span class="n">12</span>logo</p>':''}
+${AZ.filter(L=>C.some(c=>ini(c[0])===L)).map(L=>`<section class="group" data-g="${L}"><h3 id="${px}letra-${L.toLowerCase()}" tabindex="-1">${L}</h3><ul class="grid">${C.filter(c=>ini(c[0])===L).map(card).join("")}</ul></section>`).join("")}
+<div class="empty" hidden><p>${n?'':'<span class="n">13</span>'}No hay instituciones que coincidan con «<span class="eq"></span>».</p><button class="btn2" type="button">Limpiar búsqueda</button></div>`;
+const groups=[...f.querySelectorAll(".group")],letters=[...f.querySelectorAll(".az a")];
+const q=f.querySelector("input"),clr=f.querySelector(".clear"),cnt=f.querySelector(".count"),em=f.querySelector(".empty"),cards=[...f.querySelectorAll(".card")];
+const run=()=>{const v=norm(q.value);let k=0;cards.forEach(c=>{const ok=!v||c.dataset.s.includes(v);c.hidden=!ok;if(ok)k++});cnt.textContent=lbl(k);clr.hidden=!q.value;em.hidden=k>0;f.querySelector(".eq").textContent=q.value;
+groups.forEach(g=>g.hidden=!g.querySelector(".card:not([hidden])"));
+letters.forEach(a=>{const g=f.querySelector(`[data-g="${a.dataset.l}"]`),on=g&&!g.hidden;if(on){a.href="#"+g.firstElementChild.id;a.removeAttribute("aria-disabled")}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.removeAttribute("aria-current")}})};
+const reset=()=>{q.value="";run();q.focus()};
+letters.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(!a.href)return;letters.forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","true");const h=f.querySelector(a.getAttribute("href"));h.scrollIntoView({behavior:"smooth",block:"start"});h.focus({preventScroll:true})}));
+q.addEventListener("input",run);clr.addEventListener("click",reset);em.querySelector("button").addEventListener("click",reset);
+q.value=f.dataset.q||"";run();
+});
+}
+</script>

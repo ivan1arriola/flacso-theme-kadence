@@ -29,20 +29,20 @@ function flacso_theme_brand_slogan_replace_legacy( $value ): string {
 }
 
 /**
- * Título público del archivo de seminarios (pestaña y SEO).
- *
- * El archivo del CPT no debe heredar el valor predeterminado "Seminarios Archive".
+ * Los archivos de CPT no deben heredar el título predeterminado ("Seminarios Archive", "Convenios Archive").
  * Cubrimos el título nativo de WordPress y los plugins SEO más habituales.
  */
-function flacso_theme_seminars_archive_document_title( $title ) {
-    if ( ! is_post_type_archive( 'seminario' ) ) {
-        return $title;
+function flacso_theme_archive_document_title( $title ) {
+    foreach ( array( 'seminario' => 'Seminarios', 'convenio' => 'Convenios' ) as $post_type => $label ) {
+        if ( is_post_type_archive( $post_type ) ) {
+            return $label . ' | ' . get_bloginfo( 'name' );
+        }
     }
 
-    return 'Seminarios | ' . get_bloginfo( 'name' );
+    return $title;
 }
 
-add_filter( 'pre_get_document_title', 'flacso_theme_seminars_archive_document_title', 99 );
-add_filter( 'rank_math/frontend/title', 'flacso_theme_seminars_archive_document_title', 99 );
-add_filter( 'wpseo_title', 'flacso_theme_seminars_archive_document_title', 99 );
-add_filter( 'aioseo_title', 'flacso_theme_seminars_archive_document_title', 99 );
+add_filter( 'pre_get_document_title', 'flacso_theme_archive_document_title', 99 );
+add_filter( 'rank_math/frontend/title', 'flacso_theme_archive_document_title', 99 );
+add_filter( 'wpseo_title', 'flacso_theme_archive_document_title', 99 );
+add_filter( 'aioseo_title', 'flacso_theme_archive_document_title', 99 );

@@ -1,12 +1,8 @@
+/* Archivo /convenios y ficha individual. Colores solo de la paleta de Kadence. */
 .flacso-convenios-archive,
 .flacso-convenio-single {
-    --convenio-blue: #163970;
-    --convenio-navy: #0d203e;
-    --convenio-yellow: #fed222;
-    --convenio-line: #dce3ec;
-    --convenio-muted: #68768b;
-    background: #f5f7fb;
-    color: #172033;
+    background: var(--global-palette8);
+    color: var(--global-palette4);
     overflow-x: clip;
 }
 
@@ -15,19 +11,73 @@
     box-sizing: border-box;
 }
 
-.flacso-convenios-container {
-    width: min(1180px, calc(100% - 40px));
-    margin-inline: auto;
-}
+.flacso-convenios-archive * { min-width: 0; }
+.flacso-convenios-archive :is(a, button, input, [tabindex]):focus-visible { outline: 3px solid var(--global-palette1); outline-offset: 3px; box-shadow: 0 0 0 3px var(--global-palette9); }
+.flacso-convenios-archive .flacso-wrap { width: min(100% - 2 * var(--global-content-edge-padding, 1.2rem), var(--global-content-width, 1180px)); margin-inline: auto; }
 
-.flacso-convenios-hero {
-    position: relative;
-    overflow: hidden;
-    padding: clamp(3.5rem, 7vw, 6.5rem) 0 clamp(3rem, 6vw, 5rem);
-    background:
-        radial-gradient(circle at 82% 10%, rgba(254, 210, 34, 0.14), transparent 25rem),
-        linear-gradient(125deg, #102a56, #16447d 58%, #2163a5);
-    color: #fff;
+/* Banda, beneficio y botones */
+.flacso-convenios-band { padding-block: 32px 40px; border-bottom: 1px solid var(--global-palette6); background: var(--global-palette7); }
+.flacso-convenios-benefit { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; }
+.flacso-convenios-benefit__copy { flex: 0 1 60ch; }
+.flacso-convenios-benefit__text { margin: 0; color: var(--global-palette3); font-size: 20px; font-weight: 600; line-height: 1.45; }
+.flacso-convenios-benefit__how { margin: .5rem 0 0; color: var(--global-palette4); font-size: 16px; }
+:is(.flacso-convenios-archive, .flacso-convenio-single) .flacso-btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 48px; padding: 0 24px; border-radius: 999px; font: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; }
+:is(.flacso-convenios-archive, .flacso-convenio-single) a.flacso-btn--cta { background: var(--global-palette2); color: var(--global-palette3); }
+:is(.flacso-convenios-archive, .flacso-convenio-single) a.flacso-btn--cta:hover { background: var(--global-palette3); color: var(--global-palette9); }
+:is(.flacso-convenios-archive, .flacso-convenio-single) .flacso-btn--outline { border: 2px solid var(--global-palette1); background: var(--global-palette9); color: var(--global-palette1); box-shadow: none; }
+:is(.flacso-convenios-archive, .flacso-convenio-single) .flacso-btn--outline:hover { background: var(--global-palette7); color: var(--global-palette1); box-shadow: none; }
+
+/* Buscador */
+.flacso-convenios-search { margin-top: 32px; }
+.flacso-convenios-search__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; width: min(720px, 100%); min-height: 44px; }
+.flacso-convenios-search__row label,
+.flacso-convenios-az__label { margin: 0; color: var(--global-palette3); font-size: 17px; font-weight: 600; }
+.flacso-convenios-search__status { display: flex; align-items: center; gap: 12px; color: var(--global-palette4); font-size: 15px; }
+.flacso-convenios-search .flacso-convenios-search__clear { min-height: 44px; padding: 0 4px; border: 0; background: none; box-shadow: none; color: var(--global-palette1); font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.flacso-convenios-search .flacso-convenios-search__clear[hidden] { display: none; }
+.flacso-convenios-search__control { position: relative; width: min(720px, 100%); margin-top: 4px; }
+.flacso-convenios-search__control svg { position: absolute; top: 50%; left: 16px; width: 20px; height: 20px; margin-top: -10px; color: var(--global-palette5); pointer-events: none; }
+.flacso-convenios-search__control input { width: 100%; height: 56px; padding: 0 16px 0 48px; border: 2px solid var(--global-palette5); border-radius: 8px; background: var(--global-palette9); color: var(--global-palette4); font: inherit; font-size: 20px; appearance: none; }
+.flacso-convenios-search__control input::placeholder { color: var(--global-palette5); }
+.flacso-convenios-search__control input::-webkit-search-cancel-button { appearance: none; }
+.flacso-convenios-search__control input:hover { border-color: var(--global-palette4); }
+.flacso-convenios-search__control input:focus-visible { border-color: var(--global-palette1); }
+
+/* Índice A-Z */
+.flacso-convenios-az { margin-top: 24px; }
+.flacso-convenios-az__label { margin-bottom: 8px; }
+.flacso-convenios-az ul { display: grid; grid-template-columns: repeat(7, minmax(44px, 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--global-palette5); border-radius: 8px; background: var(--global-palette9); list-style: none; }
+.flacso-convenios-az li { margin: -1px 0 0 -1px; border-top: 1px solid var(--global-palette6); border-left: 1px solid var(--global-palette6); }
+.flacso-convenios-az .flacso-convenios-az__toggle { display: none; }
+.flacso-convenios-az li button { position: relative; display: grid; place-items: center; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--global-palette1); font: inherit; font-size: 18px; font-weight: 700; }
+.flacso-convenios-az li button:not(:disabled):hover { background: var(--global-palette7); color: var(--global-palette1); text-decoration: underline; text-underline-offset: 3px; }
+.flacso-convenios-az li button[aria-pressed="true"],
+.flacso-convenios-az li button[aria-pressed="true"]:not(:disabled):hover { background: var(--global-palette1); color: var(--global-palette9); }
+.flacso-convenios-az li button:disabled { opacity: 1; background: none; color: var(--global-palette5); font-size: 16px; font-weight: 400; cursor: not-allowed; }
+.flacso-convenios-archive .flacso-convenios-az li button:focus-visible { z-index: 1; outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--global-palette9); }
+
+/* Listado */
+.flacso-convenios-listing { padding-bottom: 64px; }
+/* Un respiro sobre el título al desplazarse a él; el header del sitio no es fijo. */
+.flacso-convenios-listing > h2 { margin: 48px 0 0; scroll-margin-top: 16px; color: var(--global-palette1); font-size: 28px; line-height: 1.2; }
+.flacso-convenios-listing > h2:focus-visible { outline-offset: 6px; }
+.flacso-convenios-group > h3 { margin: 2rem 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--global-palette6); color: var(--global-palette4); font-size: 24px; line-height: 1.2; }
+.flacso-convenios-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.flacso-convenio-card a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 12px; border: 1px solid var(--global-palette6); border-radius: 16px; background: var(--global-palette9); color: var(--global-palette4); text-decoration: none; }
+.flacso-convenio-card a:hover { border-color: var(--global-palette1); color: var(--global-palette4); }
+.flacso-convenio-card a:hover h4 { text-decoration: underline; text-underline-offset: 4px; }
+.flacso-convenio-card__logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); flex: none; width: 88px; aspect-ratio: 16 / 10; padding: 6px; border-radius: 8px; background: var(--global-palette9); }
+.flacso-convenio-card__logo img { width: 100%; height: 100%; border-radius: 0; object-fit: contain; }
+.flacso-convenio-card h4 { margin: 0; color: var(--global-palette4); font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.flacso-convenio-card mark { border-radius: 2px; background: var(--global-palette2); color: var(--global-palette3); }
+.flacso-convenios-empty { margin-top: 2rem; }
+.flacso-convenios-empty :is(h2, h3) { margin: 0 0 .35rem; color: var(--global-palette3); font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
+.flacso-convenios-empty p { margin: 0 0 1.25rem; }
+
+/* Ficha individual */
+.flacso-convenios-container {
+    width: min(var(--global-content-width, 1180px), calc(100% - 40px));
+    margin-inline: auto;
 }
 
 .flacso-convenios-breadcrumb {
@@ -56,7 +106,7 @@
     display: inline-flex;
     gap: 0.6rem;
     align-items: center;
-    color: var(--convenio-blue);
+    color: var(--global-palette1);
     font-size: 0.75rem;
     font-weight: 850;
     letter-spacing: 0.11em;
@@ -66,174 +116,9 @@
 .flacso-convenios-eyebrow::before {
     width: 24px;
     height: 3px;
-    border-radius: 5px;
-    background: var(--convenio-yellow);
+    border-radius: 999px;
+    background: var(--global-palette2);
     content: "";
-}
-
-.flacso-convenios-hero .flacso-convenios-eyebrow {
-    color: var(--convenio-yellow);
-}
-
-.flacso-convenios-hero h1 {
-    max-width: 760px;
-    margin: 0.6rem 0 1rem;
-    color: #fff;
-    font-size: clamp(2.7rem, 6vw, 5rem);
-    font-weight: 850;
-    letter-spacing: -0.05em;
-    line-height: 0.98;
-}
-
-.flacso-convenios-hero > div > p {
-    max-width: 680px;
-    margin: 0;
-    color: #dbe7f7;
-    font-size: clamp(1rem, 2vw, 1.15rem);
-}
-
-.flacso-convenios-search {
-    width: min(760px, 100%);
-    margin-top: 2rem;
-}
-
-.flacso-convenios-search label {
-    display: block;
-    margin-bottom: 0.45rem;
-    color: #edf5ff;
-    font-size: 0.84rem;
-    font-weight: 700;
-}
-
-.flacso-convenios-search__control {
-    position: relative;
-}
-
-.flacso-convenios-search__control svg {
-    position: absolute;
-    top: 50%;
-    left: 1rem;
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: var(--convenio-blue);
-    stroke-linecap: round;
-    stroke-width: 2;
-    transform: translateY(-50%);
-}
-
-.flacso-convenios-search input {
-    width: 100%;
-    min-height: 54px;
-    padding: 0.8rem 1rem 0.8rem 3rem;
-    border: 2px solid transparent;
-    border-radius: 15px;
-    background: #fff;
-    color: #172033;
-    box-shadow: 0 18px 45px rgba(4, 17, 40, 0.18);
-}
-
-.flacso-convenios-search input:focus {
-    border-color: var(--convenio-yellow);
-    outline: 0;
-}
-
-.flacso-convenios-search > p {
-    margin: 0.55rem 0 0;
-    color: #c7d8ed;
-    font-size: 0.82rem;
-}
-
-.flacso-convenios-listing {
-    padding: clamp(3rem, 6vw, 5.5rem) 0;
-}
-
-.flacso-convenios-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1rem;
-}
-
-.flacso-convenio-card[hidden] {
-    display: none;
-}
-
-.flacso-convenio-card > a {
-    display: flex;
-    min-height: 280px;
-    height: 100%;
-    padding: 1.4rem;
-    flex-direction: column;
-    align-items: center;
-    border: 1px solid rgba(22, 57, 112, 0.16);
-    border-radius: 20px;
-    background: #fff;
-    color: inherit;
-    text-align: center;
-    text-decoration: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.flacso-convenio-card > a:hover,
-.flacso-convenio-card > a:focus-visible {
-    border-color: rgba(22, 57, 112, 0.5);
-    box-shadow: 0 18px 42px rgba(13, 32, 62, 0.12);
-    transform: translateY(-4px);
-}
-
-.flacso-convenio-card__logo {
-    display: grid;
-    width: 138px;
-    height: 138px;
-    padding: 0.75rem;
-    place-items: center;
-    border-radius: 16px;
-    background: #f1f4f9;
-}
-
-.flacso-convenio-card__logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.flacso-convenio-card h2 {
-    margin: 1rem 0 0;
-    color: var(--convenio-navy);
-    font-size: 1.08rem;
-    line-height: 1.3;
-}
-
-.flacso-convenio-card p {
-    margin: 0.55rem 0 0;
-    color: var(--convenio-muted);
-    font-size: 0.86rem;
-}
-
-.flacso-convenio-card > a > span {
-    margin-top: auto;
-    padding-top: 1rem;
-    color: var(--convenio-blue);
-    font-size: 0.86rem;
-    font-weight: 800;
-}
-
-.flacso-convenios-empty {
-    padding: 3rem 1rem;
-    border: 1px dashed rgba(22, 57, 112, 0.3);
-    border-radius: 18px;
-    background: #fff;
-    text-align: center;
-}
-
-.flacso-convenios-empty h2 {
-    margin: 0;
-    color: var(--convenio-blue);
-}
-
-.flacso-convenios-empty p {
-    margin: 0.5rem 0 0;
-    color: var(--convenio-muted);
 }
 
 .flacso-convenio-single {
@@ -241,7 +126,7 @@
 }
 
 .flacso-convenio-single .flacso-convenios-breadcrumb {
-    color: #526176;
+    color: var(--global-palette4);
 }
 
 .flacso-convenio-single__card {
@@ -250,10 +135,10 @@
     gap: clamp(2rem, 6vw, 5rem);
     align-items: center;
     padding: clamp(1.5rem, 4vw, 3.5rem);
-    border: 1px solid var(--convenio-line);
-    border-radius: 28px;
-    background: #fff;
-    box-shadow: 0 24px 70px rgba(15, 34, 67, 0.1);
+    border: 1px solid var(--global-palette6);
+    border-radius: 16px;
+    background: var(--global-palette9);
+    box-shadow: 0 24px 70px color-mix(in srgb, var(--global-palette3) 10%, transparent);
 }
 
 .flacso-convenio-single__card > * {
@@ -265,8 +150,8 @@
     min-height: 330px;
     padding: clamp(1.5rem, 4vw, 3rem);
     place-items: center;
-    border-radius: 22px;
-    background: #f1f4f9;
+    border-radius: 16px;
+    background: var(--global-palette7);
 }
 
 .flacso-convenio-single__logo img {
@@ -274,12 +159,13 @@
     width: 100%;
     height: auto;
     max-height: 300px;
+    border-radius: 0;
     object-fit: contain;
 }
 
 .flacso-convenio-single h1 {
     margin: 0.75rem 0 1.2rem;
-    color: var(--convenio-navy);
+    color: var(--global-palette3);
     font-size: clamp(2.2rem, 5vw, 4.2rem);
     font-weight: 850;
     letter-spacing: -0.045em;
@@ -289,7 +175,7 @@
 }
 
 .flacso-convenio-single__description {
-    color: #46536a;
+    color: var(--global-palette4);
     font-size: 1.04rem;
     line-height: 1.75;
     overflow-wrap: anywhere;
@@ -334,20 +220,14 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    border: 1px solid #cbd5e3;
+    border: 1px solid var(--global-palette6);
     border-radius: 999px;
-    color: var(--convenio-blue);
+    color: var(--global-palette1);
     font-weight: 800;
     line-height: 1.25;
     text-align: center;
     text-decoration: none;
     overflow-wrap: anywhere;
-}
-
-.flacso-convenio-button--primary {
-    border-color: var(--convenio-yellow);
-    background: var(--convenio-yellow);
-    color: var(--convenio-navy);
 }
 
 @media (max-width: 900px) {
@@ -357,20 +237,6 @@
 
     .flacso-convenios-container {
         width: min(100% - 28px, 1180px);
-    }
-
-    .flacso-convenios-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .flacso-convenio-card > a {
-        min-height: 240px;
-        padding: 1rem 0.75rem;
-    }
-
-    .flacso-convenio-card__logo {
-        width: 108px;
-        height: 108px;
     }
 
     .flacso-convenio-single__card {
@@ -408,14 +274,14 @@
     .flacso-convenio-single__card {
         gap: 1.35rem;
         padding: 0.75rem 0.75rem 1.2rem;
-        border-radius: 18px;
-        box-shadow: 0 14px 36px rgba(15, 34, 67, 0.09);
+        border-radius: 16px;
+        box-shadow: 0 14px 36px color-mix(in srgb, var(--global-palette3) 9%, transparent);
     }
 
     .flacso-convenio-single__logo {
         aspect-ratio: 4 / 3;
         padding: 1rem;
-        border-radius: 13px;
+        border-radius: 8px;
     }
 
     .flacso-convenio-single__logo img {
@@ -456,8 +322,44 @@
     }
 }
 
-@media (max-width: 440px) {
-    .flacso-convenios-grid {
-        grid-template-columns: 1fr;
-    }
+.flacso-convenio-benefit { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 1.8rem; padding: 1.5rem 1.75rem; border-radius: 16px; background: var(--global-palette7); }
+.flacso-convenio-benefit > div { flex: 1 1 32ch; min-width: 0; }
+.flacso-convenio-benefit h2 { margin: 0 0 .5rem; color: var(--global-palette1); font-size: 22px; line-height: 1.3; overflow-wrap: anywhere; }
+
+/* Breakpoints del archivo */
+@media (max-width: 767px) {
+    .flacso-convenios-band { padding-block: 8px 32px; }
+    .flacso-convenios-benefit__text { font-size: 18px; }
+    .flacso-convenios-search__control input { height: 52px; }
+    .flacso-convenios-search { margin-top: 20px; }
+    .flacso-convenios-listing > h2 { margin-top: 20px; font-size: 24px; }
+    .flacso-convenios-group > h3 { margin-top: 16px; }
+    .flacso-convenio-single .flacso-convenios-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+    .flacso-convenios-az__label { display: none; }
+    .flacso-convenios-az .flacso-convenios-az__toggle { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 16px; border: 1px solid var(--global-palette5); border-radius: 8px; background: var(--global-palette9); box-shadow: none; color: var(--global-palette1); font: inherit; font-size: 16px; font-weight: 600; }
+    .flacso-convenios-az .flacso-convenios-az__toggle:focus-visible { box-shadow: 0 0 0 3px var(--global-palette9); }
+    .flacso-convenios-az .flacso-convenios-az__toggle[aria-expanded="true"] { margin-bottom: 8px; }
+    .flacso-convenios-az__toggle[aria-expanded="true"] span[aria-hidden] { transform: rotate(180deg); }
+    .flacso-convenios-az:not(.is-open) ul { display: none; }
+}
+
+@media (min-width: 480px) {
+    .flacso-convenios-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .flacso-convenio-card a { flex-direction: column; align-items: stretch; padding: 16px; }
+    .flacso-convenio-card__logo { width: auto; padding: 12px; }
+}
+
+@media (min-width: 768px) {
+    .flacso-convenios-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .flacso-convenios-az ul { grid-template-columns: repeat(13, minmax(44px, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+    .flacso-convenios-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .flacso-convenios-az ul { grid-template-columns: repeat(26, minmax(44px, 1fr)); }
+}
+
+@media (max-width: 359px) {
+    .flacso-convenios-az ul { grid-template-columns: repeat(6, minmax(44px, 1fr)); }
+    .flacso-convenio-benefit { padding: 1rem; }
 }
