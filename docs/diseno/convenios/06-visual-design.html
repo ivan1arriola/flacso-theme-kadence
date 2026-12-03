@@ -1,0 +1,220 @@
+<title>Diseño visual convenios</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: paso 6 (v4, tras la revisión anti-slop del paso 7), para aprobación interna
+   IDEA directorio institucional público: una banda de encabezado con los controles, y el listado
+   PICTURE los marcos 1280 y 375, la ficha individual y una hoja de estados
+   COLOUR paleta activa de Kadence por rol; el amarillo palette2 se usa una sola vez, en el CTA
+   TYPE Roboto
+   LAYOUT marcos apilados; el de 1280 hace scroll propio en pantallas chicas */
+:root{--global-palette1:#1d3a72;--global-palette2:#fed222;--global-palette3:#0f1a2d;--global-palette4:#2e2f34;--global-palette5:#64748b;--global-palette6:#c9d2de;--global-palette7:#e9edf2;--global-palette8:#f8f9fa;--global-palette9:#ffffff;--global-content-width:1180px}
+/* la hoja que rodea a los marcos sigue el tema del visor; los marcos son el sitio, siempre claro */
+:root{color-scheme:light dark;--sheet:light-dark(var(--global-palette6),var(--global-palette3));--sheet-ink:light-dark(var(--global-palette4),var(--global-palette7))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sheet);color:var(--sheet-ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.doc-h{font-size:32px;line-height:1.1;margin:0 0 8px}
+.doc-p{max-width:72ch;margin:0}
+.sheet{margin-top:40px}
+.sheet>h2{font-size:20px;margin:0 0 4px}
+.sheet>p{margin:0 0 12px;font-size:14px;max-width:80ch}
+.scroll{overflow-x:auto;padding-bottom:8px}
+.pair{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+/* ---- marco = sitio ---- */
+.site{color-scheme:light;background:var(--global-palette8);color:var(--global-palette4);font-size:17px;line-height:1.6;padding-block:0 48px;border-radius:8px;overflow:hidden}
+.d{width:1280px;--g:2rem}
+.m{width:375px;--g:1rem}
+.site a{color:var(--global-palette1)}
+.site :where(a,button,input,[tabindex]):focus-visible{outline:3px solid var(--global-palette1);outline-offset:3px;box-shadow:0 0 0 3px var(--global-palette9)}
+.site :where(a[href],button:not(:disabled),label[for]){cursor:pointer}
+.wrap{width:min(100% - 2 * var(--g),var(--global-content-width));margin-inline:auto}
+/* banda: page-header --light (palette7, sin degradado) con el beneficio y los controles */
+.hb{background:var(--global-palette7);border-bottom:1px solid var(--global-palette6);padding-block:32px 40px}
+.m .hb{padding-block:8px 32px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:0 0 .75rem;font-size:.85rem;color:var(--global-palette4)}
+.crumb a{text-decoration:underline;text-underline-offset:3px}
+.m .crumb a{display:inline-flex;align-items:center;min-height:44px}
+.h1{margin:0 0 1rem;color:var(--global-palette1);font-size:3.5rem;font-weight:800;line-height:1.08;overflow-wrap:anywhere}
+.m .h1{font-size:2.2rem}
+.ben{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px}
+.ben>div{flex:0 1 60ch}
+.ben-t{margin:0;color:var(--global-palette3);font-size:20px;font-weight:600;line-height:1.45}
+.m .ben-t{font-size:18px}
+.ben-h{margin:.5rem 0 0;font-size:16px;color:var(--global-palette4)}
+.btn,.site a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--global-palette2);color:var(--global-palette3);font-weight:700;text-decoration:none;white-space:nowrap}
+.site a.btn:hover,.site a.btn.is-hover{background:var(--global-palette3);color:var(--global-palette9)}
+.btn2{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--global-palette1);background:var(--global-palette9);color:var(--global-palette1);font:inherit;font-weight:700}
+.btn2:hover,.btn2.is-hover{background:var(--global-palette7)}
+/* buscador */
+.search{margin-top:32px}
+.srow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;width:min(720px,100%);min-height:44px}
+.srow label,.az p{margin:0;font-size:17px;font-weight:600;color:var(--global-palette3)}
+.stat{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--global-palette4)}
+.clr{min-height:44px;padding:0 4px;border:0;background:none;color:var(--global-palette1);font:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.clr[hidden]{display:none}
+.field{position:relative;width:min(720px,100%);margin-top:4px}
+.m .field{width:100%}
+.field svg{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--global-palette5);pointer-events:none}
+.field input{width:100%;height:56px;padding:0 16px 0 48px;border:2px solid var(--global-palette5);border-radius:8px;background:var(--global-palette9);color:var(--global-palette4);font:inherit;font-size:20px;appearance:none}
+.m .field input{height:52px}
+.field input::placeholder{color:var(--global-palette5)}
+.field input::-webkit-search-cancel-button{appearance:none}
+.field input:hover,.field input.is-hover{border-color:var(--global-palette4)}
+.site .field input:focus-visible,.field input.is-focus{border-color:var(--global-palette1);outline:3px solid var(--global-palette1);outline-offset:3px;box-shadow:0 0 0 3px var(--global-palette9)}
+/* índice A–Z: una fila segmentada */
+.az{margin-top:24px}
+.az p{margin-bottom:8px}
+.az ul{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));list-style:none;margin:0;padding:0;background:var(--global-palette9);border:1px solid var(--global-palette5);border-radius:8px;overflow:hidden}
+.m .az ul{grid-template-columns:repeat(7,minmax(0,1fr))}
+.az li{margin:-1px 0 0 -1px;border-left:1px solid var(--global-palette6);border-top:1px solid var(--global-palette6)}
+.az a{position:relative;display:grid;place-items:center;height:44px;color:var(--global-palette1);font-size:18px;font-weight:700;text-decoration:none}
+.az a[href]:hover,.az a.is-hover{background:var(--global-palette7);text-decoration:underline;text-underline-offset:3px}
+.az a[aria-current]{background:var(--global-palette1);color:var(--global-palette9)}
+.az a:not([href]){color:var(--global-palette5);font-size:16px;font-weight:400;cursor:not-allowed}
+.site .az a:focus-visible,.az a.is-focus{z-index:1;outline:3px solid var(--global-palette1);outline-offset:-3px;box-shadow:inset 0 0 0 6px var(--global-palette9)}
+/* listado */
+.list h2{margin:48px 0 0;color:var(--global-palette1);font-size:28px;line-height:1.2}
+.m .list h2{margin-top:32px;font-size:24px}
+.group>h3{margin:2rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--global-palette6);color:var(--global-palette4);font-size:24px;line-height:1.2;scroll-margin-top:16px}
+.group>h3:focus-visible{outline-offset:6px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.m .grid{grid-template-columns:minmax(0,1fr);gap:10px}
+.card a{display:flex;flex-direction:column;gap:14px;height:100%;padding:16px;background:var(--global-palette9);border:1px solid var(--global-palette6);border-radius:16px;color:var(--global-palette4);text-decoration:none}
+.card a:hover,.card a.is-hover{border-color:var(--global-palette1)}
+.card a:hover h4,.card a.is-hover h4{text-decoration:underline;text-underline-offset:4px}
+.m .card a{flex-direction:row;align-items:center;padding:12px}
+.logo{aspect-ratio:16/10;background:var(--global-palette9);border-radius:8px;display:grid;place-items:center;padding:12px}
+.m .logo{width:88px;flex:none;padding:6px}
+.lg{max-width:100%;max-height:100%;height:100%;border-radius:0;background:var(--global-palette7);display:grid;place-items:center;color:var(--global-palette4);font-size:11px}
+.card h4{margin:0;font-size:16px;font-weight:600;line-height:1.35;color:var(--global-palette4)}
+.empty{margin-top:2rem}
+.empty h3{margin:0 0 .35rem;font-size:22px;line-height:1.25;color:var(--global-palette3)}
+.empty p{margin:0 0 1.25rem}
+/* ficha individual */
+.fi{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:2rem;align-items:start;padding-top:2rem}
+.fi .logo{aspect-ratio:1;border:1px solid var(--global-palette6)}
+.box{background:var(--global-palette7);border-radius:16px;padding:1.5rem 1.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.box>div{flex:1 1 40ch}
+.box h2{margin:0 0 .5rem;color:var(--global-palette1);font-size:22px;line-height:1.3}
+.ctx{color:var(--global-palette5);font-size:15px;margin:0 0 1.5rem}
+.links{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.5rem;font-weight:600}
+/* hoja de estados */
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px;padding:24px;color-scheme:light}
+.states>div>h3{margin:0 0 10px;font-size:15px;color:var(--global-palette4)}
+.cap{display:block;font-size:12.8px;color:var(--global-palette5);margin:4px 0 16px}
+.st-az ul{grid-template-columns:repeat(5,64px)}
+.states .card a{height:auto}
+</style>
+
+<div class="band">
+<h1 class="doc-h">Diseño visual /convenios</h1>
+<p class="doc-p">Paso 6, v4: aplica la revisión anti-slop del paso 7. Una sola banda clara con el beneficio, el buscador y el índice A–Z; el listado debajo. Paleta activa de Kadence (<code>--global-palette1</code> a <code>9</code>), Roboto, radios 8 (controles), 16 (contenedores) y pastilla (botones). Los logos son marcadores con su proporción real. El buscador y el índice funcionan.</p>
+
+<section class="sheet">
+<h2>/convenios · escritorio 1280</h2>
+<p>Sin header ni footer del sitio: solo el contenido de la plantilla.</p>
+<div class="scroll"><div class="site d" data-page></div></div>
+</section>
+
+<section class="sheet">
+<h2>/convenios · móvil 375: resultados, letra elegida y empty state</h2>
+<div class="scroll"><div class="pair">
+<div class="site m" data-page></div>
+<div class="site m" data-page data-letter="I"></div>
+<div class="site m" data-page data-q="universidad de chile"></div>
+</div></div>
+</section>
+
+<section class="sheet">
+<h2>Estados de los componentes</h2>
+<p>Hover y foco fijos para revisarlos; en los marcos de arriba se prueban con el mouse y el teclado.</p>
+<div class="scroll"><div class="site d" style="padding:0"><div class="states">
+<div><h3>Índice A–Z</h3><div class="az st-az" style="margin:0"><ul>
+<li><a href="#" onclick="return false">A</a></li>
+<li><a href="#" class="is-hover" onclick="return false">C</a></li>
+<li><a href="#" class="is-focus" onclick="return false">E</a></li>
+<li><a href="#" aria-current="true" onclick="return false">F</a></li>
+<li><a aria-disabled="true">B</a></li>
+</ul></div><span class="cap">activa · hover · foco · actual · sin convenios</span></div>
+<div><h3>Buscador</h3>
+<div class="field" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="Nombre o sigla" aria-label="Ejemplo vacío" tabindex="-1"></div><span class="cap">vacío</span>
+<div class="field" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="is-hover" placeholder="Nombre o sigla" aria-label="Ejemplo hover" tabindex="-1"></div><span class="cap">hover</span>
+<div class="field" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="is-focus" placeholder="Nombre o sigla" aria-label="Ejemplo foco" tabindex="-1"></div><span class="cap">foco</span>
+<div class="srow" style="width:100%"><span style="font-weight:600;color:var(--global-palette3)">Buscar institución</span><span class="stat"><span>1 institución</span><button class="clr" type="button" tabindex="-1">Limpiar</button></span></div>
+<div class="field" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="is-focus" value="smu" aria-label="Ejemplo filtrando" tabindex="-1"></div><span class="cap">filtrando: conteo y «Limpiar» en la fila del label</span>
+</div>
+<div><h3>Card</h3><ul class="grid" style="grid-template-columns:1fr 1fr">
+<li class="card"><a href="#" class="is-hover" onclick="return false"><div class="logo"><div class="lg" style="aspect-ratio:1.4">logo</div></div><h4>Universidad de Oviedo</h4></a><span class="cap">hover</span></li>
+<li class="card"><a href="#" style="outline:3px solid var(--global-palette1);outline-offset:3px;box-shadow:0 0 0 3px var(--global-palette9)" onclick="return false"><div class="logo"><div class="lg" style="aspect-ratio:1">logo</div></div><h4>Ceibal</h4></a><span class="cap">foco (teclado)</span></li>
+</ul>
+<h3 style="margin-top:24px">Botones</h3>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#" onclick="return false">Ver oferta académica</a><a class="btn is-hover" href="#" onclick="return false">Ver oferta académica</a></div><span class="cap">CTA: reposo · hover</span>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn2" type="button">Limpiar búsqueda</button><button class="btn2 is-hover" type="button">Limpiar búsqueda</button></div><span class="cap">contorno: reposo · hover</span></div>
+</div></div></div>
+</section>
+
+<section class="sheet">
+<h2>Página individual · escritorio</h2>
+<p>El encabezado y el contenido actuales de <code>single-convenio.php</code> no cambian; se agrega el recuadro de beneficio.</p>
+<div class="scroll"><div class="site d"><div class="wrap">
+<div class="fi"><div>
+<p class="ctx">[Encabezado y contenido actuales de la ficha, sin cambios]</p>
+<div class="box"><div><h2>Beneficio para integrantes de Sindicato Médico del Uruguay (SMU)</h2>
+<p class="ben-t">Si puedes adherir por alguna de estas instituciones gozas de un 15% de descuento en toda la oferta académica que imparte Flacso Uruguay</p>
+<p class="ben-h">Al inscribirte, indica tu institución y presenta la constancia.</p></div>
+<a class="btn" href="#" onclick="return false">Ver oferta académica</a></div>
+<div class="links"><a href="#" onclick="return false">Visitar sitio web ↗</a><a href="#" onclick="return false">← Ver todos los convenios</a></div>
+</div>
+<div class="logo"><div class="lg" style="aspect-ratio:1.1">logo 1,1:1</div></div></div>
+</div></div></div>
+</section>
+</div>
+
+<script>
+{
+// shortcut: las proporciones de logo se asignan en ciclo (1 a 1,75:1), no son las de cada institución
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const T=`Administración Nacional de Educación Pública (ANEP)|Aldeas Infantiles|Antigona – Asociación Civil|Asociación Nacional de Organizaciones no Gubernamentales (ANONG)|Asociación de Asistentes Sociales del Uruguay (ADASU)|Asociación de Bancarios del Uruguay (AEBU)|Asociación de Defensores de Oficio|Asociación de Educadores Sociales del Uruguay (ADESU)|Asociación de Educadores en Química (ADEQ)|Asociación de Funcionarios de Ganadería, Agricultura y Pesca (AFGAP)|Asociación de Funcionarios del Servicio Exterior del Uruguay (AFUSEU)|Asociación de Institutos de Educación Privada (AIDEP)|Asociación de Mujeres Jueces de Argentina (AMJA)|Caja de Profesionales Universitarios|Ceibal|Colegio Médico del Uruguay (CMU)|Colegio de Traductores Públicos del Uruguay (CTPU)|Confederación Uruguaya de Entidades Cooperativas (cudecoop)|Confederación de Organizaciones de Funcionarios del Estado (COFE)|Coordinadora de Psicólogos del Uruguay (CPU)|Especialización en Educación y Nuevas Tecnologías dictada por la FLACSO Argentina|Federación Uruguaya de Magisterio. Trabajadores de Educación Primaria (FUM-TEP)|Federación de Funcionarios de Instituciones Públicas no Estatales (FFIPUNE)|Federación de Funcionarios de OSE|Institución Nacional de Derechos Humanos y Defensoría del Pueblo (INDDHH)|Instituto Nacional de Cooperativismo (INACOOP)|Instituto Nacional de Empleo y Formación Profesional (INEFOP)|Instituto Nacional de Inclusión Social Adolescente (INISA)|Instituto del Niño y Adolescente del Uruguay (INAU)|Intendencia de Canelones|Intendencia de Montevideo|La Diaria|Ministerio de Desarrollo Social (MIDES)|Ministerio de Trabajo y Seguridad Social (MTSS)|Ministerio de Vivienda y Ordenamiento Territorial (MVOT)|Norquest College|Organización Internacional para las Migraciones (OIM)|Parlamento del Uruguay|Sindicato Médico del Uruguay (SMU)|Sindicato Nacional de Trabajadoras y Trabajadores de la Enseñanza Privada (SINTEP)|Sociedad Uruguaya de Pediatría (SUP)|Sociedad de Psiquiatría del Uruguay|Tribunal Supremo Electoral de Bolivia (OEP)|Universidad Tecnológica de Pereira (UTP)|Universidad de León|Universidad de Oviedo`.split("|");
+const R=[1,1.4,1.1,1.75,1.5,1.6];
+const C=T.map((t,i)=>[t,R[i%6]]).sort((a,b)=>norm(a[0]).localeCompare(norm(b[0]),"es"));
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const AZ=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"],ini=t=>norm(t)[0].toUpperCase();
+const lbl=n=>n===1?"1 institución":n+" instituciones";
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+document.querySelectorAll("[data-page]").forEach((f,i)=>{
+const px="p"+i+"-";
+const card=([t,r])=>`<li class="card" data-s="${esc(norm(t))}"><a href="#" onclick="return false"><div class="logo" aria-hidden="true"><div class="lg" style="aspect-ratio:${r}">logo ${String(r).replace(".",",")}:1</div></div><h4>${esc(t)}</h4></a></li>`;
+f.innerHTML=`
+<div class="hb"><div class="wrap">
+<header>
+<nav class="crumb" aria-label="Navegación"><a href="#" onclick="return false">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Convenios</span></nav>
+<h1 class="h1">Convenios</h1>
+</header>
+<div class="ben"><div><p class="ben-t">Si puedes adherir por alguna de estas instituciones gozas de un 15% de descuento en toda la oferta académica que imparte Flacso Uruguay</p><p class="ben-h">Al inscribirte, indica tu institución y presenta la constancia.</p></div><a class="btn" href="#" onclick="return false">Ver oferta académica</a></div>
+<div class="search"><div class="srow"><label for="${px}q">Buscar institución</label><span class="stat"><span class="count" aria-live="polite"></span><button class="clr" type="button" hidden>Limpiar</button></span></div>
+<div class="field">${ICON}<input id="${px}q" type="search" placeholder="Nombre o sigla" autocomplete="off"></div></div>
+<nav class="az" aria-label="Índice alfabético"><p>Ir a la letra</p><ul>${AZ.map(L=>`<li><a data-l="${L}">${L}</a></li>`).join("")}</ul></nav>
+</div></div>
+<div class="wrap list">
+<h2>Instituciones con convenio</h2>
+${AZ.filter(L=>C.some(c=>ini(c[0])===L)).map(L=>`<section class="group" data-g="${L}"><h3 id="${px}letra-${L.toLowerCase()}" tabindex="-1">${L}</h3><ul class="grid">${C.filter(c=>ini(c[0])===L).map(card).join("")}</ul></section>`).join("")}
+<div class="empty" hidden><h3>No encontramos «<span class="eq"></span>»</h3><p>Prueba con otra parte del nombre o con la sigla.</p><button class="btn2" type="button">Limpiar búsqueda</button></div>
+</div>`;
+const q=f.querySelector("input"),clr=f.querySelector(".clr"),cnt=f.querySelector(".count"),em=f.querySelector(".empty"),cards=[...f.querySelectorAll(".card")],groups=[...f.querySelectorAll(".group")],letters=[...f.querySelectorAll(".az a")];
+const run=()=>{const v=norm(q.value);let k=0;cards.forEach(c=>{const ok=!v||c.dataset.s.includes(v);c.hidden=!ok;if(ok)k++});
+cnt.textContent=v?lbl(k):"";clr.hidden=!q.value;em.hidden=k>0;f.querySelector(".eq").textContent=q.value;
+groups.forEach(g=>g.hidden=!g.querySelector(".card:not([hidden])"));
+letters.forEach(a=>{const g=f.querySelector(`[data-g="${a.dataset.l}"]`);if(g&&!g.hidden){a.href="#"+g.firstElementChild.id;a.removeAttribute("aria-disabled")}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.removeAttribute("aria-current")}})};
+const reset=()=>{q.value="";run();q.focus()};
+const pick=(a,scroll)=>{letters.forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","true");if(scroll){const h=f.querySelector(a.getAttribute("href"));h.scrollIntoView({block:"start"});h.focus({preventScroll:true})}};
+letters.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(a.href)pick(a,true)}));
+q.addEventListener("input",run);clr.addEventListener("click",reset);em.querySelector("button").addEventListener("click",reset);
+q.value=f.dataset.q||"";run();
+if(f.dataset.letter)pick(letters.find(a=>a.dataset.l===f.dataset.letter),false);
+});
+}
+</script>

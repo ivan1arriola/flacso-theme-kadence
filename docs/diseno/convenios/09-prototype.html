@@ -1,0 +1,188 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo convenios</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.lang="es"</script>
+<style>
+/* VOICE work: paso 9, prototipo de /convenios lo más cercano posible a la plantilla final
+   IDEA la página real, fluida, con los breakpoints del sistema
+   PICTURE el buscador y el índice A–Z, que son el uso de la página
+   COLOUR paleta activa de Kadence por rol; un solo amarillo (CTA)
+   TYPE Roboto
+   LAYOUT banda clara con beneficio y controles; listado en grid 4/3/2/1 */
+
+/* ===== Tokens de Kadence (en el sitio los define el Personalizador; aquí se fijan para el prototipo) ===== */
+:root{--global-palette1:#1d3a72;--global-palette2:#fed222;--global-palette3:#0f1a2d;--global-palette4:#2e2f34;--global-palette5:#64748b;--global-palette6:#c9d2de;--global-palette7:#e9edf2;--global-palette8:#f8f9fa;--global-palette9:#ffffff;--global-content-width:1180px;--global-content-edge-padding:1.2rem;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--global-palette8);color:var(--global-palette4);font:17px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--global-palette1)}
+:where(a,button,input,[tabindex]):focus-visible{outline:3px solid var(--global-palette1);outline-offset:3px;box-shadow:0 0 0 3px var(--global-palette9)}
+:where(a[href],button:not(:disabled),label[for]){cursor:pointer}
+.proto-site-header{background:var(--global-palette9);border-bottom:1px solid var(--global-palette6);padding:14px max(var(--global-content-edge-padding),env(safe-area-inset-left,0px));font-size:14px;color:var(--global-palette5);padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.flacso-wrap{width:min(100% - 2 * var(--global-content-edge-padding),var(--global-content-width));margin-inline:auto}
+
+/* ===== page-header.css: modificador --light (se agrega; la base no cambia) ===== */
+.flacso-page-header--light{width:auto;margin:0;padding:0;border-radius:0;background:none;color:var(--global-palette4);display:block}
+.flacso-page-header--light .flacso-page-header__breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:0 0 .75rem;font-size:.85rem;color:var(--global-palette4)}
+.flacso-page-header--light a{color:var(--global-palette1);text-decoration:underline;text-underline-offset:3px}
+.flacso-page-header--light .flacso-page-header__title{margin:0 0 1rem;color:var(--global-palette1);font-size:clamp(2.2rem,4.5vw,3.5rem);font-weight:800;line-height:1.08;overflow-wrap:anywhere}
+@media (max-width:767px){.flacso-page-header--light .flacso-page-header__breadcrumb a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* ===== convenio.css ===== */
+.flacso-convenios-band{background:var(--global-palette7);border-bottom:1px solid var(--global-palette6);padding-block:32px 40px}
+.flacso-convenios-benefit{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px}
+.flacso-convenios-benefit__copy{flex:0 1 60ch}
+.flacso-convenios-benefit__text{margin:0;color:var(--global-palette3);font-size:20px;font-weight:600;line-height:1.45}
+.flacso-convenios-benefit__how{margin:.5rem 0 0;font-size:16px;color:var(--global-palette4)}
+.flacso-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;white-space:nowrap}
+a.flacso-btn--cta{background:var(--global-palette2);color:var(--global-palette3)}
+a.flacso-btn--cta:hover{background:var(--global-palette3);color:var(--global-palette9)}
+.flacso-btn--outline{border:2px solid var(--global-palette1);background:var(--global-palette9);color:var(--global-palette1)}
+.flacso-btn--outline:hover{background:var(--global-palette7)}
+.flacso-convenios-search{margin-top:32px}
+.flacso-convenios-search__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;width:min(720px,100%);min-height:44px}
+.flacso-convenios-search__row label,.flacso-convenios-az__label{margin:0;font-size:17px;font-weight:600;color:var(--global-palette3)}
+.flacso-convenios-search__status{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--global-palette4)}
+.flacso-convenios-search__clear{min-height:44px;padding:0 4px;border:0;background:none;color:var(--global-palette1);font:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.flacso-convenios-search__clear[hidden]{display:none}
+.flacso-convenios-search__control{position:relative;width:min(720px,100%);margin-top:4px}
+.flacso-convenios-search__control svg{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--global-palette5);pointer-events:none}
+.flacso-convenios-search__control input{width:100%;height:56px;padding:0 16px 0 48px;border:2px solid var(--global-palette5);border-radius:8px;background:var(--global-palette9);color:var(--global-palette4);font:inherit;font-size:20px;appearance:none}
+.flacso-convenios-search__control input::placeholder{color:var(--global-palette5)}
+.flacso-convenios-search__control input::-webkit-search-cancel-button{appearance:none}
+.flacso-convenios-search__control input:hover{border-color:var(--global-palette4)}
+.flacso-convenios-search__control input:focus-visible{border-color:var(--global-palette1)}
+.flacso-convenios-az{margin-top:24px}
+.flacso-convenios-az__label{margin-bottom:8px}
+.flacso-convenios-az ul{display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));list-style:none;margin:0;padding:0;background:var(--global-palette9);border:1px solid var(--global-palette5);border-radius:8px;overflow:hidden}
+.flacso-convenios-az li{margin:-1px 0 0 -1px;border-left:1px solid var(--global-palette6);border-top:1px solid var(--global-palette6)}
+.flacso-convenios-az__toggle{display:none}
+.flacso-convenios-card-name mark,.flacso-convenio-card mark{background:var(--global-palette2);color:var(--global-palette3);border-radius:2px}
+.flacso-convenios-az li button{position:relative;display:grid;place-items:center;width:100%;height:44px;margin:0;padding:0;border:0;background:none;color:var(--global-palette1);font:inherit;font-size:18px;font-weight:700}
+.flacso-convenios-az li button:not(:disabled):hover{background:var(--global-palette7);text-decoration:underline;text-underline-offset:3px}
+.flacso-convenios-az li button[aria-pressed="true"]{background:var(--global-palette1);color:var(--global-palette9)}
+.flacso-convenios-az li button:disabled{color:var(--global-palette5);font-size:16px;font-weight:400;cursor:not-allowed}
+.flacso-convenios-az li button:focus-visible{z-index:1;outline-offset:-3px;box-shadow:inset 0 0 0 6px var(--global-palette9)}
+.flacso-convenios-listing>h2:focus-visible{outline-offset:6px}
+.flacso-convenios-listing>h2{margin:48px 0 0;color:var(--global-palette1);font-size:28px;line-height:1.2}
+.flacso-convenios-group>h3{margin:2rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--global-palette6);color:var(--global-palette4);font-size:24px;line-height:1.2}
+.flacso-convenios-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.flacso-convenio-card a{display:flex;align-items:center;gap:14px;height:100%;padding:12px;background:var(--global-palette9);border:1px solid var(--global-palette6);border-radius:16px;color:var(--global-palette4);text-decoration:none}
+.flacso-convenio-card a:hover{border-color:var(--global-palette1)}
+.flacso-convenio-card a:hover h4{text-decoration:underline;text-underline-offset:4px}
+.flacso-convenio-card__logo{width:88px;flex:none;aspect-ratio:16/10;background:var(--global-palette9);border-radius:8px;display:grid;place-items:center;padding:6px}
+.flacso-convenio-card__logo img,.proto-logo{max-width:100%;max-height:100%;height:100%;object-fit:contain;border-radius:0}
+.proto-logo{background:var(--global-palette7);display:grid;place-items:center;color:var(--global-palette4);font-size:11px}
+.flacso-convenio-card h4{margin:0;font-size:16px;font-weight:600;line-height:1.35}
+.flacso-convenios-empty{margin-top:2rem}
+.flacso-convenios-empty h3{margin:0 0 .35rem;font-size:22px;line-height:1.25;color:var(--global-palette3)}
+.flacso-convenios-empty p{margin:0 0 1.25rem}
+/* ficha individual (single-convenio.php): solo el recuadro nuevo */
+.flacso-convenio-benefit{background:var(--global-palette7);border-radius:16px;padding:1.5rem 1.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.flacso-convenio-benefit>div{flex:1 1 32ch}
+.flacso-convenio-benefit h2{margin:0 0 .5rem;color:var(--global-palette1);font-size:22px;line-height:1.3}
+
+@media (max-width:359px){.flacso-convenios-az ul{grid-template-columns:repeat(6,minmax(44px,1fr))}.flacso-convenio-benefit{padding:1rem}}
+@media (max-width:767px){.flacso-convenios-az__label{display:none}.flacso-convenios-az__toggle{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 16px;border:1px solid var(--global-palette5);border-radius:8px;background:var(--global-palette9);color:var(--global-palette1);font:inherit;font-size:16px;font-weight:600}.flacso-convenios-az__toggle[aria-expanded="true"]{margin-bottom:8px}.flacso-convenios-az__toggle[aria-expanded="true"] span[aria-hidden]{transform:rotate(180deg)}.flacso-convenios-az:not(.is-open) ul{display:none}.flacso-convenios-band{padding-block:8px 32px}.flacso-convenios-benefit__text{font-size:18px}.flacso-convenios-search__control input{height:52px}.flacso-convenios-listing>h2{margin-top:32px;font-size:24px}}
+@media (min-width:480px){.flacso-convenios-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.flacso-convenio-card a{flex-direction:column;align-items:stretch;padding:16px}.flacso-convenio-card__logo{width:auto;padding:12px}}
+@media (min-width:768px){.flacso-convenios-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.flacso-convenios-az ul{grid-template-columns:repeat(13,minmax(44px,1fr))}}
+@media (min-width:1200px){.flacso-convenios-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.flacso-convenios-az ul{grid-template-columns:repeat(26,minmax(44px,1fr))}}
+
+/* ===== solo prototipo ===== */
+.proto-divider{margin-top:64px;padding:16px 0;background:var(--global-palette3);color:var(--global-palette9);font-size:15px}
+.proto-divider a{color:var(--global-palette9)}
+.proto-single{padding-block:32px 64px}
+.proto-single .flacso-page-header__title{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+.proto-single__ctx{color:var(--global-palette4);margin:0 0 1.5rem;max-width:65ch}
+.proto-single__links{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.5rem;font-weight:600}
+.proto-single__links a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+
+<header class="proto-site-header">[Header del sitio: Kadence]</header>
+
+<main id="main" class="flacso-convenios-archive">
+<div class="flacso-convenios-band"><div class="flacso-wrap">
+<header class="flacso-page-header flacso-page-header--light">
+<div class="flacso-page-header__body">
+<nav class="flacso-page-header__breadcrumb" aria-label="Navegación"><a href="#">Inicio</a><span class="flacso-page-header__breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Convenios</span></nav>
+<h1 class="flacso-page-header__title">Convenios</h1>
+</div>
+</header>
+<div class="flacso-convenios-benefit">
+<div class="flacso-convenios-benefit__copy"><p class="flacso-convenios-benefit__text">Si puedes adherir por alguna de estas instituciones gozas de un 15% de descuento en toda la oferta académica que imparte Flacso Uruguay</p><p class="flacso-convenios-benefit__how">Al inscribirte, indica tu institución y presenta la constancia.</p></div>
+<a class="flacso-btn flacso-btn--cta" href="https://flacso.edu.uy/formacion/">Ver oferta académica</a>
+</div>
+<div class="flacso-convenios-search">
+<div class="flacso-convenios-search__row"><label for="convenios-search">Buscar institución</label><span class="flacso-convenios-search__status"><span data-convenios-count aria-live="polite"></span><button class="flacso-convenios-search__clear" type="button" data-convenios-clear hidden>Limpiar filtros</button></span></div>
+<div class="flacso-convenios-search__control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="convenios-search" type="search" placeholder="Nombre o sigla" autocomplete="off" data-convenios-search></div>
+</div>
+<nav class="flacso-convenios-az" aria-label="Filtrar por letra"><p class="flacso-convenios-az__label">Filtrar por letra</p><button class="flacso-convenios-az__toggle" type="button" aria-expanded="false" aria-controls="convenios-az-list" data-convenios-az-toggle><span data-convenios-az-toggle-text>Filtrar por letra</span><span aria-hidden="true">▾</span></button><ul id="convenios-az-list" data-convenios-az></ul></nav>
+</div></div>
+
+<div class="flacso-wrap flacso-convenios-listing">
+<h2 id="convenios-listado" tabindex="-1">Instituciones con convenio</h2>
+<div data-convenios-groups></div>
+<div class="flacso-convenios-empty" hidden data-convenios-empty><h3>No encontramos «<span data-convenios-query></span>»</h3><p>Prueba con otra parte del nombre o con la sigla.</p><button class="flacso-btn flacso-btn--outline" type="button" data-convenios-reset>Limpiar búsqueda</button></div>
+</div>
+</main>
+
+<div class="proto-divider"><div class="flacso-wrap">Otra página del prototipo: ficha individual (<code>single-convenio.php</code>). Se abre desde cualquier card. <a href="#convenios-listado" data-ficha-back>Volver al listado</a></div></div>
+<section class="proto-single" id="ficha" aria-labelledby="ficha-title"><div class="flacso-wrap">
+<p class="proto-single__ctx" style="font-size:14px">[Encabezado, logo y contenido actuales de la ficha: sin cambios]</p>
+<h2 class="flacso-page-header__title" id="ficha-title" style="color:var(--global-palette1);margin:0 0 1rem;font-weight:800;line-height:1.1" data-ficha-name>Sindicato Médico del Uruguay (SMU)</h2>
+<div class="flacso-convenio-benefit"><div><h2>Beneficio para integrantes de <span data-ficha-name>Sindicato Médico del Uruguay (SMU)</span></h2><p class="flacso-convenios-benefit__text">Si puedes adherir por alguna de estas instituciones gozas de un 15% de descuento en toda la oferta académica que imparte Flacso Uruguay</p><p class="flacso-convenios-benefit__how">Al inscribirte, indica tu institución y presenta la constancia.</p></div><a class="flacso-btn flacso-btn--cta" href="https://flacso.edu.uy/formacion/">Ver oferta académica</a></div>
+<div class="proto-single__links"><a href="#">Visitar sitio web ↗</a><a href="#convenios-listado" data-ficha-back>← Ver todos los convenios</a></div>
+</div></section>
+
+<script>
+{
+// shortcut: proporciones de logo asignadas en ciclo (1 a 1,75:1); en el tema vienen de la imagen destacada
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const T=`Administración Nacional de Educación Pública (ANEP)|Aldeas Infantiles|Antigona – Asociación Civil|Asociación Nacional de Organizaciones no Gubernamentales (ANONG)|Asociación de Asistentes Sociales del Uruguay (ADASU)|Asociación de Bancarios del Uruguay (AEBU)|Asociación de Defensores de Oficio|Asociación de Educadores Sociales del Uruguay (ADESU)|Asociación de Educadores en Química (ADEQ)|Asociación de Funcionarios de Ganadería, Agricultura y Pesca (AFGAP)|Asociación de Funcionarios del Servicio Exterior del Uruguay (AFUSEU)|Asociación de Institutos de Educación Privada (AIDEP)|Asociación de Mujeres Jueces de Argentina (AMJA)|Caja de Profesionales Universitarios|Ceibal|Colegio Médico del Uruguay (CMU)|Colegio de Traductores Públicos del Uruguay (CTPU)|Confederación Uruguaya de Entidades Cooperativas (cudecoop)|Confederación de Organizaciones de Funcionarios del Estado (COFE)|Coordinadora de Psicólogos del Uruguay (CPU)|Especialización en Educación y Nuevas Tecnologías dictada por la FLACSO Argentina|Federación Uruguaya de Magisterio. Trabajadores de Educación Primaria (FUM-TEP)|Federación de Funcionarios de Instituciones Públicas no Estatales (FFIPUNE)|Federación de Funcionarios de OSE|Institución Nacional de Derechos Humanos y Defensoría del Pueblo (INDDHH)|Instituto Nacional de Cooperativismo (INACOOP)|Instituto Nacional de Empleo y Formación Profesional (INEFOP)|Instituto Nacional de Inclusión Social Adolescente (INISA)|Instituto del Niño y Adolescente del Uruguay (INAU)|Intendencia de Canelones|Intendencia de Montevideo|La Diaria|Ministerio de Desarrollo Social (MIDES)|Ministerio de Trabajo y Seguridad Social (MTSS)|Ministerio de Vivienda y Ordenamiento Territorial (MVOT)|Norquest College|Organización Internacional para las Migraciones (OIM)|Parlamento del Uruguay|Sindicato Médico del Uruguay (SMU)|Sindicato Nacional de Trabajadoras y Trabajadores de la Enseñanza Privada (SINTEP)|Sociedad Uruguaya de Pediatría (SUP)|Sociedad de Psiquiatría del Uruguay|Tribunal Supremo Electoral de Bolivia (OEP)|Universidad Tecnológica de Pereira (UTP)|Universidad de León|Universidad de Oviedo`.split("|");
+const R=[1,1.4,1.1,1.75,1.5,1.6];
+const C=T.map((t,i)=>[t,R[i%6]]).sort((a,b)=>norm(a[0]).localeCompare(norm(b[0]),"es"));
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const AZ=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"],ini=t=>norm(t)[0].toUpperCase();
+const lbl=n=>n===1?"1 institución":n+" instituciones";
+const $=s=>document.querySelector(s);
+$("[data-convenios-az]").innerHTML=AZ.map(L=>`<li><button type="button" data-l="${L}" aria-pressed="false">${L}</button></li>`).join("");
+$("[data-convenios-groups]").innerHTML=AZ.filter(L=>C.some(c=>ini(c[0])===L)).map(L=>`<section class="flacso-convenios-group" data-g="${L}"><h3>${L}</h3><ul class="flacso-convenios-grid">${C.filter(c=>ini(c[0])===L).map(([t,r])=>`<li class="flacso-convenio-card" data-search="${esc(norm(t))}"><a href="#ficha-${esc(norm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""))}" data-name="${esc(t)}"><span class="flacso-convenio-card__logo" aria-hidden="true"><span class="proto-logo" style="aspect-ratio:${r}">logo ${String(r).replace(".",",")}:1</span></span><h4 data-t="${esc(t)}">${esc(t)}</h4></a></li>`).join("")}</ul></section>`).join("");
+const q=$("[data-convenios-search]"),clr=$("[data-convenios-clear]"),cnt=$("[data-convenios-count]"),em=$("[data-convenios-empty]");
+const groups=[...document.querySelectorAll(".flacso-convenios-group")],btns=[...document.querySelectorAll("[data-convenios-az] button")];
+let letter="";
+// filtro combinado: texto Y letra inicial
+const run=()=>{const v=norm(q.value);let dropped="";
+const hits=L=>{const g=$(`[data-g="${L}"]`);return g?[...g.querySelectorAll(".flacso-convenio-card")].filter(c=>!v||c.dataset.search.includes(v)).length:0};
+if(letter&&!hits(letter)){dropped=letter;letter=""}
+let k=0;
+groups.forEach(g=>{let n=0;g.querySelectorAll(".flacso-convenio-card").forEach(c=>{const ok=(!v||c.dataset.search.includes(v))&&(!letter||g.dataset.g===letter);c.hidden=!ok;if(ok)n++});g.hidden=!n;k+=n});
+btns.forEach(b=>{const L=b.dataset.l;b.setAttribute("aria-pressed",String(L===letter));b.disabled=!hits(L)});
+cnt.textContent=(v||letter||dropped)?lbl(k)+(letter?" con "+letter:"")+(dropped?` · se quitó el filtro ${dropped}`:""):"";
+clr.hidden=!(q.value||letter);
+document.querySelectorAll("h4[data-t]").forEach(h=>{const t=h.dataset.t,i=v?norm(t).indexOf(v):-1;h.innerHTML=i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+v.length))+"</mark>"+esc(t.slice(i+v.length))});
+$("[data-convenios-az-toggle-text]").textContent=letter?"Letra: "+letter:"Filtrar por letra";em.hidden=k>0;$("[data-convenios-query]").textContent=q.value;
+try{const u=new URLSearchParams();if(letter)u.set("letra",letter.toLowerCase());if(q.value)u.set("q",q.value);history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+location.hash)}catch(_){}};
+const reset=()=>{q.value="";letter="";run();q.focus()};
+const nav=$(".flacso-convenios-az"),tog=$("[data-convenios-az-toggle]"),mobile=()=>getComputedStyle(tog).display!=="none";
+const setOpen=o=>{nav.classList.toggle("is-open",o);tog.setAttribute("aria-expanded",String(o))};
+tog.addEventListener("click",()=>setOpen(!nav.classList.contains("is-open")));
+// al elegir una letra (no al escribir) se lleva el H2 del listado arriba; el foco queda en el botón
+const toTop=()=>$("#convenios-listado").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+btns.forEach(b=>b.addEventListener("click",()=>{const L=b.dataset.l;letter=(L===letter)?"":L;run();if(mobile()){setOpen(false);tog.focus({preventScroll:true})}toTop()}));
+// solo prototipo: en el tema la card es un enlace a la ficha real y «Atrás» es el del navegador
+let pushed=false;
+const toList=()=>{const h=$("#convenios-listado");h.scrollIntoView({block:"start"});h.focus({preventScroll:true})};
+document.querySelector("[data-convenios-groups]").addEventListener("click",e=>{const a=e.target.closest("a[data-name]");if(!a)return;e.preventDefault();
+document.querySelectorAll("[data-ficha-name]").forEach(n=>n.textContent=a.dataset.name);
+try{history.pushState({ficha:1},"",location.pathname+location.search+a.getAttribute("href"));pushed=true}catch(_){}
+$("#ficha").scrollIntoView({block:"start"});$("#ficha-title").setAttribute("tabindex","-1");$("#ficha-title").focus({preventScroll:true})});
+document.querySelectorAll("[data-ficha-back]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(pushed){pushed=false;history.back()}else toList()}));
+addEventListener("popstate",()=>{if(!/^#ficha-/.test(location.hash)){pushed=false;toList()}});
+q.addEventListener("input",run);clr.addEventListener("click",reset);$("[data-convenios-reset]").addEventListener("click",reset);
+try{const u=new URLSearchParams(location.search);q.value=u.get("q")||"";letter=(u.get("letra")||"").toUpperCase().slice(0,1)}catch(_){}
+run();
+}
+</script>
