@@ -63,6 +63,19 @@ $carta_parte = static function (string $parte) use ($carta_args): void {
     get_template_part('template-parts/carta/' . $parte, null, $carta_args);
 };
 
+// Sin preinscripción abierta no se publica la carta: ni precios ni secciones.
+if (!$carta['inscripciones_abiertas']) :
+    ?>
+    <div id="primary" class="content-area flacso-carta-virtual">
+        <<?php echo flacso_child_main_tag(); ?> id="main" class="site-main fc-page-container fc-closed" aria-labelledby="fc-carta-title">
+            <h1 id="fc-carta-title"><?php echo esc_html($carta['titulo']); ?></h1>
+            <p><?php esc_html_e('Las preinscripciones no están abiertas por el momento.', 'flacso-uruguay'); ?></p>
+        </<?php echo flacso_child_main_tag(); ?>>
+    </div>
+    <?php
+    return;
+endif;
+
 ?>
 
 <div id="primary" class="content-area flacso-carta-virtual" style="<?php echo esc_attr($carta['inline_brand_styles']); ?>">

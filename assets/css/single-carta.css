@@ -75,7 +75,7 @@
     padding: 10px 16px;
     border-radius: var(--fc-radius-sm);
     background: var(--fc-brand);
-    color: #fff !important;
+    color: var(--fc-brand-contrast) !important;
     font-weight: 700;
     text-decoration: none;
 }

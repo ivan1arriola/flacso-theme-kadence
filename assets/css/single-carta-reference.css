@@ -466,7 +466,7 @@
     padding: 0;
     border: 0;
     border-radius: 0;
-    color: var(--fc-brand);
+    color: var(--fc-brand-deep, var(--fc-ref-navy));
     background: none;
     font-size: clamp(46px, 5vw, 64px);
     line-height: 1;
@@ -1279,10 +1279,11 @@
 
 .flacso-carta-virtual .fc-pricing-table thead th:first-child {
     background: var(--fc-brand-deep, var(--fc-ref-navy));
+    color: #fff;
 }
 
 .flacso-carta-virtual .fc-pricing-table thead th span {
-    color: rgba(255, 255, 255, .78);
+    color: inherit;
 }
 
 .flacso-carta-virtual .fc-pricing-table tbody tr,
@@ -1355,7 +1356,7 @@
 }
 
 .flacso-carta-virtual .fc-pricing-note a {
-    color: var(--fc-brand);
+    color: var(--fc-brand-deep, var(--fc-ref-navy));
     font-weight: 700;
 }
 
@@ -1523,4 +1524,10 @@
     .flacso-carta-virtual .fc-major-section--contact {
         display: block;
     }
+}
+
+/* Aviso cuando la preinscripción no está abierta. */
+.flacso-carta-virtual .fc-closed {
+    padding-block: clamp(48px, 10vw, 112px);
+    text-align: center;
 }
