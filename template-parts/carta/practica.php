@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 }
 
 [
-    'textos' => $textos,
+    'info_practica' => $info_practica,
 ] = $args['carta'];
 ?>
             <!-- INFORMACIÓN PRÁCTICA -->
@@ -25,40 +25,14 @@ if (!defined('ABSPATH')) {
                     </div>
                 </header>
 
-                <?php
-                // Cada texto sale de los ajustes del plugin y ya viene resuelto según su regla
-                // (FLACSO → Textos de la carta): si la regla no se cumple, o está vacío, no se muestra.
-                $filas_informativas = [
-                    ['icono' => 'bi-currency-dollar', 'texto' => $textos['pago_dolares']],
-                    ['icono' => 'bi-currency-exchange', 'texto' => $textos['pago_pesos']],
-                    ['icono' => 'bi-calendar-check', 'texto' => $textos['vencimiento_cuotas']],
-                    ['icono' => 'bi-award', 'texto' => $textos['titulo_exterior']],
-                    ['icono' => 'bi-award', 'texto' => $textos['titulo_sin_costo']],
-                    ['icono' => 'bi-truck', 'texto' => $textos['envio_titulos']],
-                ];
-                ?>
+                <?php // Los ítems se editan en el plugin (FLACSO → Información práctica de la carta). ?>
                 <div class="fc-info-list">
-                    <?php foreach ($filas_informativas as $fila) : ?>
-                        <?php if ($fila['texto'] === '') { continue; } ?>
+                    <?php foreach ($info_practica as $item) : ?>
                         <div class="fc-info-row">
-                            <div class="fc-info-icon"><i class="bi <?php echo esc_attr($fila['icono']); ?>" aria-hidden="true"></i></div>
-                            <div><?php echo esc_html($fila['texto']); ?></div>
+                            <div class="fc-info-icon"><i class="bi <?php echo esc_attr($item['icono']); ?>" aria-hidden="true"></i></div>
+                            <div><?php echo wp_kses_post($item['html']); ?></div>
                         </div>
                     <?php endforeach; ?>
-
-                    <?php if ($textos['financiacion_label'] !== '' || $textos['correo_inscripciones'] !== '') : ?>
-                        <div class="fc-info-row">
-                            <div class="fc-info-icon"><i class="bi bi-envelope" aria-hidden="true"></i></div>
-                            <div>
-                                <strong><?php echo esc_html($textos['financiacion_label']); ?></strong>
-                                <?php if ($textos['correo_inscripciones'] !== '') : ?>
-                                    <a href="mailto:<?php echo esc_attr($textos['correo_inscripciones']); ?>"><?php echo esc_html($textos['correo_inscripciones']); ?></a>
-                                <?php else : ?>
-                                    <span><?php esc_html_e('Correo de contacto pendiente de confirmar', 'flacso-uruguay'); ?></span>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    <?php endif; ?>
                 </div>
 
                 <div class="fc-action-buttons">

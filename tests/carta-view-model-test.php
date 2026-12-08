@@ -70,28 +70,24 @@ function carta_view_assert(bool $condition, string $message): void {
 
 // El reemplazo del marcador debe probarse con un texto controlado, no con
 // el valor por defecto editable del plugin.
-$GLOBALS['opts']['flacso_carta_pago_pesos'] = 'Para pagos en pesos, durante todo {anio}, se mantienen las cuotas.';
+$GLOBALS['opts']['flacso_carta_mas_info_section_title'] = 'Novedades durante todo {anio}, sin cambios.';
 $texts_with_year = flacso_theme_carta_texts('2027', []);
-carta_view_assert(strpos($texts_with_year['pago_pesos'], 'durante todo 2027,') !== false, 'el marcador {anio} se reemplaza por el año de la cohorte');
+carta_view_assert(strpos($texts_with_year['mas_info_titulo_seccion'], 'durante todo 2027,') !== false, 'el marcador {anio} se reemplaza por el año de la cohorte');
 $GLOBALS['opts'] = [];
 $texts_default = flacso_theme_carta_texts('2027', []);
 carta_view_assert($texts_default['telefono_href'] === 'tel:+59824817459', 'el enlace telefónico se arma con los dígitos del teléfono');
 carta_view_assert($texts_default['correo_inscripciones'] === '', 'la carta no usa un correo global');
 
-$GLOBALS['opts']['flacso_carta_vencimiento_cuotas'] = '';
+$GLOBALS['opts']['flacso_carta_mas_info_section_title'] = '';
 $GLOBALS['opts']['flacso_carta_telefono'] = '';
 $texts = flacso_theme_carta_texts('2027', []);
-carta_view_assert($texts['vencimiento_cuotas'] === '', 'un texto guardado vacío no se muestra');
+carta_view_assert($texts['mas_info_titulo_seccion'] === '', 'un texto guardado vacío no se muestra');
 carta_view_assert($texts['telefono'] === '' && $texts['telefono_href'] === '', 'sin teléfono no hay enlace');
 $GLOBALS['opts'] = [];
 
 // Reglas: los textos ya vienen resueltos según la oferta.
 $con_apostilla = flacso_theme_carta_texts('2027', ['reconocimiento_internacional' => true, 'reconocido_mec' => true]);
-carta_view_assert($con_apostilla['titulo_exterior'] !== '' && $con_apostilla['titulo_sin_costo'] === '', 'con Apostillado: título con costo, no el de sin costo');
 carta_view_assert($con_apostilla['badge_apostilla'] !== '' && $con_apostilla['badge_mec'] !== '' && $con_apostilla['badge_iin'] === '', 'los distintivos siguen las marcas de la oferta');
-carta_view_assert(strpos($con_apostilla['titulo_exterior'], 'envío') === false, 'el título con costo no menciona el envío');
-carta_view_assert($texts_default['titulo_exterior'] === '' && strpos($texts_default['titulo_sin_costo'], 'no tiene costo adicional') !== false, 'sin Apostillado: título sin costo');
-carta_view_assert($con_apostilla['envio_titulos'] !== '' && $texts_default['envio_titulos'] === $con_apostilla['envio_titulos'], 'el envío es común a todas las cartas');
 
 // Contacto: persona elegida, con su rol y su correo.
 $contact = flacso_theme_carta_contact([
