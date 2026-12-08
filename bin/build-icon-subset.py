@@ -5,7 +5,7 @@ Uso:  python bin/build-icon-subset.py [--check]
 Requiere: pip install fonttools brotli
 
 1. Recorre el tema y, si existe ../flacso-uruguay-plugin, el plugin (php/js/css/html,
-   sin vendor, node_modules, .worktrees, dev, tests ni *.min.*) y junta cada `bi-nombre`.
+   sin vendor, node_modules, .worktrees, dev, docs, tests ni *.min.*) y junta cada `bi-nombre`.
 2. Toma los codepoints de assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css (fuente completa).
 3. Escribe bootstrap-icons-subset.min.css y fonts/bootstrap-icons-subset.woff2.
 Falla (exit 1) si un `bi-*` usado no existe en la fuente completa o si hay nombres armados
@@ -23,7 +23,7 @@ chat-dots laptop geo-alt people book link-45deg'''.split())
 IGNORE = set()        # coincidencias `bi-*` que no son iconos
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_DIR = os.path.join(ROOT, 'assets/vendor/bootstrap-icons/font')
-SKIP = {'vendor', 'node_modules', '.worktrees', 'dev', 'tests', '.git'}
+SKIP = {'vendor', 'node_modules', '.worktrees', 'dev', 'docs', 'tests', '.git'}
 
 def scan(base):
     used, dynamic = {}, {}

@@ -1,194 +1,1092 @@
-/**
- * FLACSO Uruguay — Carta de Presentación
- *
- * Capa base deliberadamente mínima.
- * La identidad visual y composición editorial viven en single-carta-editorial.css.
- *
- * @package kadence-child-flacso
- */
+/* Carta de oferta académica. Referencia: docs/diseno/carta/. */
 
-:root {
-    --fc-brand: #16396f;
-    --fc-brand-rgb: 22, 57, 111;
-    --fc-brand-dark: #102b56;
-    --fc-brand-deep: #0a1c38;
-    --fc-brand-light: #2a528e;
-    --fc-brand-contrast: #ffffff;
-
-    --fc-text: #17263d;
-    --fc-text-secondary: #46566c;
-    --fc-text-muted: #68778a;
-    --fc-surface: #ffffff;
-    --fc-surface-subtle: #f5f7fa;
-    --fc-border: #dfe5ec;
-
-    --fc-radius-sm: 8px;
-    --fc-radius-md: 14px;
-    --fc-radius-lg: 22px;
-    --fc-radius-full: 9999px;
-
-    --fc-page-width: 1160px;
-    --fc-page-gutter: 24px;
+.flacso-carta-virtual {
+    --fc-brand: var(--global-palette1);
+    --fc-brand-contrast: var(--global-palette9);
+    --fc-gutter: var(--global-content-edge-padding, 1.2rem);
+    color: var(--global-palette4);
+    background: var(--global-palette9);
+    font: 400 1rem/1.6 var(--global-body-font-family);
+    overflow-wrap: break-word;
 }
 
-.flacso-carta-virtual,
 .flacso-carta-virtual *,
 .flacso-carta-virtual *::before,
 .flacso-carta-virtual *::after {
     box-sizing: border-box;
 }
 
-.flacso-carta-virtual {
-    width: 100%;
-    color: var(--fc-text);
-    font-family: var(--global-body-font-family, "Segoe UI", Arial, sans-serif);
-    line-height: 1.6;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
+.flacso-carta-virtual :is(h1, h2, h3) {
+    margin: 0 0 1rem;
+    color: var(--global-palette3);
+    font-family: var(--global-heading-font-family, var(--global-body-font-family));
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
 }
 
-.flacso-carta-virtual img {
-    max-width: 100%;
-    height: auto;
+.flacso-carta-virtual h1 {
+    margin-block-end: .75rem;
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    line-height: 1.1;
 }
 
-.flacso-carta-virtual a {
-    color: inherit;
+.flacso-carta-virtual h2 {
+    font-size: 1.953rem;
 }
 
-.flacso-carta-virtual button,
-.flacso-carta-virtual a,
-.flacso-carta-virtual summary {
-    -webkit-tap-highlight-color: transparent;
+.flacso-carta-virtual h3 {
+    font-size: 1.25rem;
 }
 
-.flacso-carta-virtual :focus-visible {
-    outline: 3px solid rgba(var(--fc-brand-rgb), .34);
-    outline-offset: 3px;
+.flacso-carta-virtual p {
+    max-inline-size: 65ch;
+    margin-block: 0 .75rem;
 }
 
-.fc-skip-link {
-    position: fixed;
-    top: -100px;
-    left: 16px;
-    z-index: 10000;
-    padding: 10px 16px;
-    border-radius: var(--fc-radius-sm);
-    background: var(--fc-brand);
-    color: var(--fc-brand-contrast) !important;
-    font-weight: 700;
-    text-decoration: none;
+.flacso-carta-virtual p:last-child {
+    margin-block-end: 0;
 }
 
-.fc-skip-link:focus {
-    top: 16px;
+.flacso-carta-virtual :is(strong, b) {
+    font-weight: 600;
 }
 
-.flacso-carta-virtual .fc-page-container,
-.flacso-carta-virtual .fc-hero,
-.flacso-carta-virtual .fc-intermediate-strip {
-    width: min(calc(100% - var(--fc-page-gutter)), var(--fc-page-width));
+.flacso-carta-virtual small {
+    font-size: .8rem;
+}
+
+.flacso-carta-virtual summary:focus-visible {
+    outline: 3px solid var(--global-palette1);
+    outline-offset: -3px;
+}
+
+.fc-page-container {
+    width: min(100% - 2 * var(--fc-gutter), var(--global-content-width));
     margin-inline: auto;
 }
 
-/* Fallback estructural: el archivo editorial define la composición final. */
-.flacso-carta-virtual .fc-feature-grid,
-.flacso-carta-virtual .fc-academic-layout,
-.flacso-carta-virtual .fc-resource-grid,
-.flacso-carta-virtual .fc-more-grid,
-.flacso-carta-virtual .fc-info-list,
-.flacso-carta-virtual .fc-requirements-grid {
-    display: grid;
-    gap: 16px;
+.fc-closed {
+    padding-block: 3rem;
 }
 
-.flacso-carta-virtual .fc-content-panel,
-.flacso-carta-virtual .fc-section,
-.flacso-carta-virtual .fc-assistant-card,
-.flacso-carta-virtual .fc-final-cta {
+/* Botones */
+
+.flacso-carta-virtual a.fc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 3rem;
+    padding: .5rem 1.75rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.flacso-carta-virtual a.fc-primary-button {
+    background: var(--fc-brand);
+    color: var(--fc-brand-contrast);
+}
+
+.flacso-carta-virtual a.fc-primary-button:is(:hover, :active) {
+    text-decoration: underline;
+    text-underline-offset: .16em;
+}
+
+.flacso-carta-virtual a.fc-secondary-button {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-color: var(--global-palette6);
+    background: var(--global-palette9);
+    color: var(--global-palette1);
+}
+
+.flacso-carta-virtual a.fc-secondary-button:is(:hover, :active) {
+    background: var(--global-palette8);
+    text-decoration: underline;
+}
+
+/* Íconos en recuadro */
+
+.fc-document-row > .bi,
+.fc-info-row > .bi,
+.fc-trust-card > .bi,
+.fc-disclosure > summary > .bi,
+.fc-contact-links .bi,
+.fc-sidebar__footer .bi {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--flacso-radius-sm);
+    background: var(--global-palette7);
+    color: var(--global-palette1);
+    font-size: 1.25rem;
+}
+
+/* Portada */
+
+.fc-hero {
+    border-block-start: 6px solid var(--fc-brand);
+    background: var(--global-palette8);
+}
+
+.fc-brand-band {
+    background: var(--global-palette3);
+    color: var(--global-palette9);
+}
+
+.fc-brand-band__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem 1.5rem;
+    padding-block: .625rem;
+}
+
+.fc-brand-band i {
+    margin-inline-end: .5rem;
+    color: var(--global-palette2);
+}
+
+.fc-brand-band strong {
+    color: var(--global-palette2);
+    font-size: .8rem;
+}
+
+.fc-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem 2rem;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.fc-cover-card {
+    width: min(100%, 360px);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--flacso-radius-md);
+}
+
+.flacso-carta-virtual .fc-cover-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fc-hero__copy {
     min-width: 0;
 }
 
-.flacso-carta-virtual .fc-content-panel-body,
-.flacso-carta-virtual .fc-academic-detail__body,
-.flacso-carta-virtual .fc-more-card,
-.flacso-carta-virtual .fc-info-row,
-.flacso-carta-virtual .fc-requirement-content {
-    overflow-wrap: anywhere;
+.flacso-carta-virtual :is(.fc-certifications, .fc-contact-links, .fc-mentions, .fc-convenios__list) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-/* Tablas */
-.flacso-carta-virtual .fc-table-wrap {
-    width: 100%;
+.flacso-carta-virtual .fc-certifications {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    margin-block-start: .75rem;
+}
+
+.fc-hero__copy .fc-button {
+    margin-block-start: 1.25rem;
+}
+
+.flacso-carta-virtual .fc-facts {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--flacso-radius-md);
+    background: var(--global-palette1);
+    color: var(--global-palette9);
+}
+
+.fc-facts > div {
+    padding-block: .75rem;
+    border-block-start: 1px solid color-mix(in srgb, var(--global-palette9) 18%, transparent);
+}
+
+.fc-facts > div:first-child {
+    grid-column: 1 / -1;
+    padding-block-start: 0;
+    border: 0;
+}
+
+.flacso-carta-virtual .fc-facts dt {
+    color: var(--global-palette7);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.flacso-carta-virtual .fc-facts dd {
+    margin: 0;
+    color: var(--global-palette9);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.flacso-carta-virtual .fc-facts > div:first-child dd {
+    font-size: 1.563rem;
+}
+
+/* Cuerpo */
+
+.fc-reading-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 3rem;
+    align-items: start;
+}
+
+.fc-reading-main {
+    min-width: 0;
+}
+
+.fc-section {
+    padding-block: 2rem;
+    border-block-end: 1px solid var(--global-palette7);
+}
+
+.fc-prose,
+.flacso-carta-virtual .fc-pricing-note > div {
+    max-inline-size: 65ch;
+}
+
+.flacso-carta-virtual .fc-prose :is(img, iframe, video) {
+    max-inline-size: 100%;
+}
+
+.fc-prose iframe {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.fc-prose :is(table, pre) {
+    display: block;
+    max-inline-size: 100%;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+}
+
+.fc-extra-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-block-start: 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--fc-brand);
+    border-radius: var(--flacso-radius-md);
+    background: color-mix(in srgb, var(--fc-brand) 10%, var(--global-palette9));
+    color: var(--global-palette3);
+}
+
+.fc-extra-info > .bi {
+    font-size: 1.25rem;
+}
+
+.fc-extra-info__body {
+    min-width: 0;
+}
+
+/* Calendario y malla */
+
+.fc-document-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: 1rem;
+    border: 1px solid var(--global-palette7);
+    border-radius: var(--flacso-radius-md);
+}
+
+.fc-document-row + .fc-document-row {
+    margin-block-start: .75rem;
+}
+
+.flacso-carta-virtual .fc-document-row h3 {
+    margin: 0;
+}
+
+.flacso-carta-virtual .fc-document-row p {
+    margin: 0;
+    color: var(--global-palette5);
+}
+
+.fc-document-row .fc-button {
+    grid-column: 1 / -1;
+}
+
+/* Costos */
+
+.fc-pricing-wrapper {
+    overflow: hidden;
+    border: 1px solid var(--global-palette6);
+    border-radius: var(--flacso-radius-md);
 }
 
 .flacso-carta-virtual .fc-pricing-table {
     width: 100%;
+    margin: 0;
+    border: 0;
     border-collapse: collapse;
 }
 
-.flacso-carta-virtual .fc-pricing-table th,
-.flacso-carta-virtual .fc-pricing-table td {
-    text-align: left;
+.flacso-carta-virtual .fc-pricing-table :is(th, td) {
+    padding: 1rem;
+    border: 0;
+    border-block-end: 1px solid var(--global-palette6);
+    text-align: start;
     vertical-align: top;
 }
 
-/* Accordions */
-.flacso-carta-virtual details > summary {
-    cursor: pointer;
+.flacso-carta-virtual .fc-pricing-table tbody tr:last-child > * {
+    border-block-end: 0;
 }
 
-.flacso-carta-virtual details > summary::-webkit-details-marker {
+.flacso-carta-virtual .fc-pricing-table thead th {
+    background: var(--global-palette3);
+    color: var(--global-palette9);
+    font-weight: 600;
+}
+
+.flacso-carta-virtual .fc-pricing-table th small,
+.fc-pricing-quantity,
+.fc-pricing-amount {
+    display: block;
+}
+
+.flacso-carta-virtual .fc-pricing-table thead small {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.flacso-carta-virtual .fc-pricing-table tbody th {
+    background: transparent;
+    color: var(--global-palette4);
+    font-weight: 600;
+}
+
+.flacso-carta-virtual .fc-pricing-table tbody td {
+    color: var(--global-palette3);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.flacso-carta-virtual .fc-pricing-table .fc-pricing-detail {
+    margin-block-start: .25rem;
+    font-weight: 400;
+}
+
+.flacso-carta-virtual .fc-pricing-table tbody tr.is-highlighted {
+    background: color-mix(in srgb, var(--fc-brand) 14%, var(--global-palette9));
+}
+
+.fc-pricing-quantity {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.flacso-carta-virtual .fc-pricing-amount {
+    white-space: nowrap;
+    font-size: 2.441rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.fc-price-status {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    width: max-content;
+    margin-block-end: .375rem;
+    padding: .125rem .75rem;
+    border-radius: 999px;
+    background: var(--global-palette3);
+    color: var(--global-palette9);
+    font-size: .8rem;
+}
+
+.fc-pricing-mobile-label {
     display: none;
 }
 
-/* Utilidades */
-.flacso-carta-virtual .is-hidden {
-    opacity: 0;
+.fc-pricing-note {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-block-start: 1px solid var(--global-palette6);
+    background: var(--global-palette8);
+}
+
+.fc-pricing-note > .bi {
+    color: var(--global-palette1);
+    font-size: 1.25rem;
+}
+
+.fc-pricing-note small {
+    display: block;
+    margin-block-start: .75rem;
+}
+
+.flacso-carta-virtual .fc-pricing-empty {
+    margin: 0;
+    padding: 1rem;
+}
+
+.flacso-carta-virtual a.fc-payment-link {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 3.5rem;
+    padding: .5rem 1.25rem;
+    border-block-start: 1px solid var(--global-palette6);
+    color: var(--global-palette1);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fc-payment-link .bi:last-child {
+    margin-inline-start: auto;
+}
+
+.fc-payment-link:hover span {
+    text-decoration: underline;
+}
+
+.flacso-carta-virtual a.fc-payment-link:focus-visible {
+    outline-offset: -3px;
+    box-shadow: none;
+}
+
+.fc-pricing-cta {
+    margin-block-start: 1.25rem;
+}
+
+.fc-pricing-cta .fc-button,
+.fc-sidebar__cta .fc-button {
+    width: 100%;
+}
+
+/* Convenios */
+
+.flacso-carta-virtual .fc-convenios h2 {
+    font-size: 1.25rem;
+}
+
+.fc-convenios__viewport {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin-block: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.fc-convenios__track {
+    display: flex;
+    width: max-content;
+}
+
+.flacso-carta-virtual .fc-convenios__list {
+    display: flex;
+    gap: 1rem;
+    padding-inline-end: 1rem;
+}
+
+.fc-convenios__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 10rem;
+    height: 5.5rem;
+    padding: .375rem;
+    overflow: hidden;
+    border: 1px solid var(--global-palette7);
+    border-radius: var(--flacso-radius-md);
+    background: var(--global-palette9);
+    text-align: center;
+}
+
+.flacso-carta-virtual .fc-convenios__item img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: contain;
     pointer-events: none;
 }
 
-.flacso-carta-virtual .fc-floating-preinscripcion {
+.fc-convenios__item span {
+    font-size: .8rem;
+    line-height: 1.15;
+}
+
+/* Con logo, el nombre queda para lectores de pantalla y aparece al pasar el mouse. */
+.fc-convenios__item--with-logo span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    padding: .125rem .25rem;
+    background: var(--global-palette1);
+    color: var(--global-palette9);
+    opacity: 0;
+}
+
+@media (hover: hover) {
+    .fc-convenios__viewport {
+        cursor: grab;
+    }
+
+    .fc-convenios__viewport.is-dragging {
+        cursor: grabbing;
+        user-select: none;
+    }
+
+    .fc-convenios__item--with-logo:hover span {
+        opacity: 1;
+    }
+}
+
+/* Información práctica */
+
+.fc-info-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem 2rem;
+}
+
+.fc-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+}
+
+.fc-info-row > div {
+    min-width: 0;
+}
+
+/* Título */
+
+.flacso-carta-virtual .fc-mentions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    gap: .75rem;
+    margin-block: .75rem 1rem;
+}
+
+.fc-mentions li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .875rem 1rem;
+    border: 1px solid var(--global-palette6);
+    border-radius: var(--flacso-radius-md);
+    color: var(--global-palette3);
+    font-weight: 600;
+}
+
+.fc-mentions .bi {
+    color: var(--global-palette1);
+    font-size: 1.25rem;
+}
+
+/* Desplegables */
+
+.fc-description + .fc-disclosures {
+    margin-block-start: 1.5rem;
+}
+
+.fc-disclosures,
+.fc-team .flacso-academic-team__groups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+}
+
+.fc-disclosure {
+    overflow: hidden;
+    border: 1px solid var(--global-palette6);
+    border-radius: var(--flacso-radius-md);
+}
+
+.flacso-carta-virtual .fc-disclosure > summary,
+.flacso-carta-virtual .fc-team .flacso-academic-person__summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3rem;
+    list-style: none;
+    cursor: pointer;
+}
+
+.fc-disclosure > summary::-webkit-details-marker,
+.fc-team .flacso-academic-person__summary::-webkit-details-marker {
     display: none;
 }
 
-/* Accesibilidad */
-@media (prefers-reduced-motion: reduce) {
-    .flacso-carta-virtual *,
-    .flacso-carta-virtual *::before,
-    .flacso-carta-virtual *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
+.flacso-carta-virtual .fc-disclosure > summary {
+    padding: 1rem;
+    background: var(--global-palette8);
+}
+
+.flacso-carta-virtual .fc-disclosure > summary:hover {
+    background: var(--global-palette7);
+}
+
+.fc-disclosure > summary > .bi {
+    background: var(--global-palette9);
+}
+
+.fc-disclosure__title {
+    min-width: 0;
+    color: var(--global-palette3);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.fc-disclosure__title small {
+    display: block;
+    color: var(--global-palette4);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.fc-disclosure__toggle,
+.fc-team .flacso-academic-person__toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    margin-inline-start: auto;
+    color: var(--global-palette1);
+}
+
+.fc-disclosure__toggle {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--global-palette1);
+    color: var(--global-palette9);
+}
+
+.fc-disclosure__toggle::after,
+.fc-team .flacso-academic-person__toggle::after {
+    content: "\f282";
+    font-family: bootstrap-icons;
+}
+
+.fc-disclosure[open] > summary > .fc-disclosure__toggle,
+.fc-team details[open] > summary > .flacso-academic-person__toggle {
+    transform: rotate(180deg);
+}
+
+/* La línea superior cruza la tarjeta y el texto mantiene su ancho de lectura. */
+.flacso-carta-virtual .fc-disclosure__body {
+    padding: 1rem 1.25rem;
+    border-block-start: 1px solid var(--global-palette7);
+}
+
+.flacso-carta-virtual .fc-disclosure__body.fc-prose {
+    max-inline-size: none;
+    padding-inline-end: max(1.25rem, 100% - 65ch);
+}
+
+.fc-disclosure__body > :last-child {
+    margin-block-end: 0;
+}
+
+/* Equipo */
+
+.flacso-carta-virtual .fc-team .flacso-academic-team__header h3 {
+    margin-block-end: .75rem;
+    color: var(--global-palette5);
+    font-size: 1rem;
+}
+
+.fc-team .flacso-academic-team + .flacso-academic-team {
+    margin-block-start: 1.5rem;
+}
+
+.fc-team .flacso-academic-team__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    align-items: start;
+    gap: .75rem 1.5rem;
+}
+
+.fc-team .flacso-academic-team--coordination .flacso-academic-team__grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.fc-team .flacso-coordinator {
+    padding: 1.25rem;
+    border-radius: var(--flacso-radius-md);
+    background: var(--global-palette1);
+    color: var(--global-palette9);
+}
+
+.fc-team .flacso-coordinator__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.fc-team .flacso-coordinator__id {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.flacso-carta-virtual .fc-team .flacso-coordinator__name {
+    order: -1;
+    margin: 0;
+    color: var(--global-palette9);
+    font-size: 1.25rem;
+}
+
+.flacso-carta-virtual .fc-team :is(.flacso-coordinator__role, .flacso-coordinator__qualification) {
+    margin: 0;
+    color: var(--global-palette7);
+}
+
+.fc-team .flacso-coordinator__avatar,
+.fc-team .flacso-academic-person__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    overflow: hidden;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--global-palette7);
+    color: var(--global-palette3);
+    font-weight: 600;
+}
+
+.fc-team .flacso-coordinator__avatar {
+    width: 5rem;
+    height: 5rem;
+    border: 3px solid var(--global-palette9);
+}
+
+.flacso-carta-virtual .fc-team :is(.flacso-coordinator__avatar, .flacso-academic-person__avatar) img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.fc-team .flacso-academic-person {
+    min-width: 0;
+    padding: .5rem .75rem;
+    border: 1px solid var(--global-palette7);
+    border-radius: var(--flacso-radius-md);
+}
+
+.fc-team .flacso-academic-person:has(details[open]) {
+    grid-column: 1 / -1;
+    border-color: var(--global-palette1);
+}
+
+.flacso-carta-virtual .fc-team .flacso-academic-person__summary,
+.fc-team .flacso-academic-person__static {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 0;
+}
+
+.fc-team .flacso-academic-person__identity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.fc-team .flacso-academic-person__name {
+    display: block;
+    color: var(--global-palette3);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.fc-team .flacso-academic-person__role {
+    order: 1;
+    color: var(--global-palette5);
+    line-height: 1.4;
+}
+
+.fc-team .flacso-academic-person__body {
+    padding-block: .5rem;
+}
+
+/* Más información */
+
+.fc-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+}
+
+.fc-trust-card {
+    padding: 1.25rem;
+    border: 1px solid var(--global-palette7);
+    border-radius: var(--flacso-radius-md);
+}
+
+.flacso-carta-virtual .fc-trust-card h3 {
+    margin-block: .75rem .5rem;
+}
+
+/* Panel lateral */
+
+.fc-sidebar {
+    margin-block: 2rem;
+}
+
+.fc-sidebar__card {
+    overflow: hidden;
+    border: 1px solid var(--global-palette6);
+    border-radius: var(--flacso-radius-md);
+    background: var(--global-palette9);
+}
+
+.fc-sidebar__cta {
+    padding: 1.25rem 1rem;
+}
+
+.fc-sidebar__contact {
+    padding: 1.25rem 1rem .5rem;
+    border-block-start: 1px solid var(--global-palette7);
+}
+
+.flacso-carta-virtual .fc-sidebar h2 {
+    font-size: 1.25rem;
+}
+
+.fc-contact-identity {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-block-end: .75rem;
+}
+
+.flacso-carta-virtual .fc-contact-identity img {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.fc-contact-identity strong {
+    display: block;
+    color: var(--global-palette3);
+    line-height: 1.3;
+}
+
+.flacso-carta-virtual .fc-contact-identity p {
+    margin: 0;
+    color: var(--global-palette5);
+    line-height: 1.4;
+}
+
+.flacso-carta-virtual .fc-contact-links a {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 3rem;
+    color: var(--global-palette3);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.fc-contact-links .bi {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.fc-contact-links a:hover,
+.fc-sidebar__footer:hover {
+    text-decoration: underline;
+}
+
+.flacso-carta-virtual a.fc-sidebar__footer {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .75rem 1.25rem;
+    border-block-start: 1px solid var(--global-palette7);
+    background: var(--global-palette8);
+    color: var(--global-palette3);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fc-sidebar__footer .bi {
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--global-palette9);
+}
+
+/* Botón flotante */
+
+.fc-floating-cta {
+    position: fixed;
+    inset-inline: .75rem;
+    inset-block-end: max(.75rem, env(safe-area-inset-bottom));
+    z-index: 10;
+    text-align: end;
+}
+
+.fc-floating-cta[hidden] {
+    display: none;
+}
+
+.flacso-carta-virtual .fc-floating-cta a.fc-button {
+    box-shadow: var(--flacso-shadow-card);
+}
+
+@media (min-width: 481px) {
+    .fc-document-row {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .fc-document-row .fc-button {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .flacso-carta-virtual :is(.fc-hero__copy, .fc-floating-cta) a.fc-button {
+        width: 100%;
+    }
+
+    .fc-convenios__item {
+        width: 8rem;
+        height: 4.5rem;
+    }
+
+    .flacso-carta-virtual .fc-pricing-table,
+    .flacso-carta-virtual .fc-pricing-table :is(tbody, tr, th, td) {
+        display: block;
+        width: 100%;
+    }
+
+    .fc-pricing-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .flacso-carta-virtual .fc-pricing-table tbody {
+        padding: .625rem;
+    }
+
+    .flacso-carta-virtual .fc-pricing-table tbody tr {
+        padding-block: .5rem;
+        border: 1px solid var(--global-palette6);
+        border-radius: var(--flacso-radius-md);
+    }
+
+    .flacso-carta-virtual .fc-pricing-table tbody tr + tr {
+        margin-block-start: .625rem;
+    }
+
+    .flacso-carta-virtual .fc-pricing-table tbody :is(th, td) {
+        padding: .375rem 1rem;
+        border: 0;
+    }
+
+    .fc-pricing-mobile-label {
+        display: block;
+        color: var(--global-palette4);
+        font-size: .8rem;
+        font-weight: 400;
+    }
+}
+
+@media (min-width: 768px) {
+    .fc-hero__inner:has(.fc-cover-card) {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .flacso-carta-virtual .fc-facts {
+        grid-template-columns: 1.5fr .8fr 1.7fr .8fr;
+        gap: 0 1.5rem;
+        padding-block: 1rem;
+    }
+
+    .fc-facts > div,
+    .fc-facts > div:first-child {
+        grid-column: auto;
+        padding: 0;
+        border: 0;
+    }
+
+    .fc-facts > div + div {
+        padding-inline-start: 1.5rem;
+        border-inline-start: 1px solid color-mix(in srgb, var(--global-palette9) 18%, transparent);
+    }
+}
+
+@media (min-width: 992px) {
+    .fc-hero__inner:has(.fc-cover-card) {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    .fc-reading-layout {
+        grid-template-columns: minmax(0, 1fr) 320px;
+    }
+
+    .fc-sidebar {
+        position: sticky;
+        inset-block-start: calc(var(--global-kb-admin-bar-height, 0px) + var(--global-kb-sticky-header-height, 0px) + 1.5rem);
+    }
+
+    .fc-pricing-cta,
+    .fc-floating-cta {
+        display: none;
     }
 }
 
 @media print {
-    .flacso-carta-virtual {
-        color: #000;
-        background: #fff;
+    .fc-convenios,
+    .fc-floating-cta,
+    .fc-sidebar,
+    .fc-hero__copy .fc-button,
+    .fc-pricing-cta {
+        display: none;
     }
 
-    .flacso-carta-virtual .fc-hero,
-    .flacso-carta-virtual .fc-page-container,
-    .flacso-carta-virtual .fc-intermediate-strip {
-        width: 100%;
-        max-width: none;
+    .fc-reading-layout {
+        display: block;
     }
 
-    .flacso-carta-virtual details .fc-academic-detail__body {
-        display: block !important;
-    }
-
-    .flacso-carta-virtual .fc-primary-button,
-    .flacso-carta-virtual .fc-secondary-button,
-    .flacso-carta-virtual .fc-card-button,
-    .flacso-carta-virtual .fc-assistant-action,
-    .flacso-carta-virtual .fc-final-cta a,
-    .flacso-carta-virtual .fc-pricing-cta a {
-        text-decoration: underline;
+    .fc-brand-band,
+    .flacso-carta-virtual .fc-facts,
+    .flacso-carta-virtual .fc-facts :is(dt, dd),
+    .fc-team .flacso-coordinator,
+    .flacso-carta-virtual .fc-team .flacso-coordinator :is(h3, p, span),
+    .flacso-carta-virtual .fc-pricing-table thead th {
+        background: var(--global-palette9);
+        color: var(--global-palette3);
     }
 }

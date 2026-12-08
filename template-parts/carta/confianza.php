@@ -1,42 +1,33 @@
 <?php
 /**
- * Carta · Sección 05: por qué estudiar en FLACSO Uruguay.
- *
- * Presenta datos ya resueltos por flacso_theme_get_carta_view().
+ * Información institucional de trayectoria y gestión académica.
  *
  * @package kadence-child-flacso
  */
 
-if (!defined('ABSPATH')) {
+if (!defined('ABSPATH') || !isset($args['carta'])) {
     exit;
 }
 
-[
-    'textos' => $textos,
-] = $args['carta'];
+$textos = $args['carta']['textos'];
+$items = [
+    [$textos['mas_info_trayectoria_titulo'], $textos['mas_info_trayectoria_html'], 'bi-award'],
+    [$textos['mas_info_gestion_titulo'], $textos['mas_info_gestion_html'], 'bi-gear'],
+];
+$items = array_filter($items, static fn (array $item): bool => $item[0] !== '' && $item[1] !== '');
+if (!$items) {
+    return;
+}
 ?>
-            <!-- MÁS INFORMACIÓN (TRAYECTORIA Y GESTIÓN) -->
-            <section id="fc-trust" class="fc-section fc-major-section fc-major-section--trust">
-                <header class="fc-major-heading">
-                    <span class="fc-major-heading__kicker" aria-hidden="true">05</span>
-                    <div>
-                        <h2><?php echo esc_html($textos['mas_info_titulo_seccion']); ?></h2>
-                        <span class="fc-major-heading__rule" aria-hidden="true"></span>
-                    </div>
-                </header>
-
-                <div class="fc-more-grid">
-                    <article class="fc-more-card">
-                        <div class="fc-more-icon"><i class="bi bi-award" aria-hidden="true"></i></div>
-                        <h3><?php echo esc_html($textos['mas_info_trayectoria_titulo']); ?></h3>
-                        <?php echo wp_kses_post($textos['mas_info_trayectoria_html']); ?>
-                    </article>
-
-                    <article class="fc-more-card">
-                        <div class="fc-more-icon"><i class="bi bi-gear" aria-hidden="true"></i></div>
-                        <h3><?php echo esc_html($textos['mas_info_gestion_titulo']); ?></h3>
-                        <?php echo wp_kses_post($textos['mas_info_gestion_html']); ?>
-                    </article>
-
-                </div>
-            </section>
+<section id="fc-trust" class="fc-section" aria-labelledby="fc-trust-title">
+    <h2 id="fc-trust-title"><?php echo esc_html($textos['mas_info_titulo_seccion'] ?: __('Más información', 'flacso-uruguay')); ?></h2>
+    <div class="fc-trust-grid">
+        <?php foreach ($items as [$titulo, $html, $icono]) : ?>
+            <article class="fc-trust-card">
+                <i class="bi <?php echo esc_attr($icono); ?>" aria-hidden="true"></i>
+                <h3><?php echo esc_html($titulo); ?></h3>
+                <div class="fc-prose"><?php echo wp_kses_post($html); ?></div>
+            </article>
+        <?php endforeach; ?>
+    </div>
+</section>

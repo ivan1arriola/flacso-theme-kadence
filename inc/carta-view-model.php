@@ -40,42 +40,15 @@ function flacso_theme_carta_brand_styles(array $context, array $academic, int $p
         }
     }
 
-    // Azul institucional FLACSO cuando no hay un color válido.
-    $brand_hex = $raw_color !== '' && preg_match('/^#[0-9a-fA-F]{6}$/', $raw_color)
-        ? strtolower($raw_color)
-        : '#16396f';
+    if (!preg_match('/^#[0-9a-fA-F]{6}$/', $raw_color)) {
+        return '';
+    }
 
-    $r = hexdec(substr($brand_hex, 1, 2));
-    $g = hexdec(substr($brand_hex, 3, 2));
-    $b = hexdec(substr($brand_hex, 5, 2));
-
-    $scale = static function (float $factor) use ($r, $g, $b): string {
-        return sprintf(
-            '#%02x%02x%02x',
-            max(0, min(255, (int) round($r * $factor))),
-            max(0, min(255, (int) round($g * $factor))),
-            max(0, min(255, (int) round($b * $factor)))
-        );
-    };
-    $lighten = static function (float $amount) use ($r, $g, $b): string {
-        return sprintf(
-            '#%02x%02x%02x',
-            max(0, min(255, (int) round($r + (255 - $r) * $amount))),
-            max(0, min(255, (int) round($g + (255 - $g) * $amount))),
-            max(0, min(255, (int) round($b + (255 - $b) * $amount)))
-        );
-    };
-
+    $brand_hex = strtolower($raw_color);
     return sprintf(
-        '--fc-brand: %s; --fc-brand-rgb: %d, %d, %d; --fc-brand-dark: %s; --fc-brand-deep: %s; --fc-brand-light: %s; --fc-brand-contrast: %s;',
-        esc_attr($brand_hex),
-        $r,
-        $g,
-        $b,
-        esc_attr($scale(0.70)),
-        esc_attr($scale(0.38)),
-        esc_attr($lighten(0.30)),
-        esc_attr(flacso_child_contrast_ink($brand_hex))
+        '--fc-brand: %s; --fc-brand-contrast: %s;',
+        $brand_hex,
+        flacso_child_contrast_ink($brand_hex)
     );
 }
 
@@ -96,14 +69,10 @@ function flacso_theme_carta_texts(string $anio, array $academic): array {
             : '';
     };
 
-    $telefono = $text('carta_telefono');
-
     return [
         'badge_mec' => $text('carta_badge_mec'),
         'badge_apostilla' => $text('carta_badge_apostilla'),
         'badge_red' => $text('carta_badge_red'),
-        'badge_iin' => $text('carta_badge_iin'),
-        'badge_presenciales' => $text('carta_badge_presenciales'),
 
         'mas_info_titulo_seccion' => $text('carta_mas_info_section_title'),
         'mas_info_trayectoria_titulo' => $text('carta_mas_info_trayectoria_title'),
@@ -111,12 +80,69 @@ function flacso_theme_carta_texts(string $anio, array $academic): array {
         'mas_info_gestion_titulo' => $text('carta_mas_info_gestion_title'),
         'mas_info_gestion_html' => $text('carta_mas_info_gestion_html'),
 
-        // El correo se resuelve por oferta, nunca desde un ajuste global.
-        'correo_inscripciones' => '',
-        'telefono' => $telefono,
-        'telefono_href' => $telefono !== '' ? 'tel:' . preg_replace('/[^0-9+]/', '', $telefono) : '',
         'contacto_nombre' => $text('carta_contacto_nombre'),
         'contacto_rol' => $text('carta_contacto_rol'),
+    ];
+}
+
+/**
+ * Resuelve la vigencia con fecha local y conserva el destacado de tablas anteriores.
+ *
+ * @param array<int,mixed> $filas
+ * @return array<int,array<string,mixed>>
+ */
+function flacso_theme_carta_precio_filas(array $filas, string $hoy): array {
+    $filas = array_values(array_filter($filas, 'is_array'));
+    $hay_fechas = false;
+    foreach ($filas as &$fila) {
+        $desde = (string) ($fila['vigente_desde'] ?? '');
+        $hasta = (string) ($fila['vigente_hasta'] ?? '');
+        $con_fechas = $desde !== '' || $hasta !== '';
+        $hay_fechas = $hay_fechas || $con_fechas;
+        $fila['carta_vigente'] = $con_fechas
+            && ($desde === '' || $desde <= $hoy)
+            && ($hasta === '' || $hoy <= $hasta);
+    }
+    unset($fila);
+
+    foreach ($filas as &$fila) {
+        $fila['carta_destacada'] = $hay_fechas
+            ? $fila['carta_vigente']
+            : (!empty($fila['destacada']) || !empty($fila['highlight']));
+    }
+    unset($fila);
+    return $filas;
+}
+
+/**
+ * Respeta la titulación manual y estructura la titulación automática.
+ *
+ * @param array<string,mixed> $academic
+ * @return array{titulo:string,html:string,menciones:array,intermedios:array}
+ */
+function flacso_theme_carta_titulacion(int $post_id, string $titulo, array $academic): array {
+    $html = trim((string) ($academic['titulos_certificaciones_html'] ?? ''));
+    $manual = filter_var(get_post_meta($post_id, 'titulacion_manual', true), FILTER_VALIDATE_BOOLEAN);
+    if ($manual || ($html !== '' && !is_callable(['FLACSO_Oferta_Academica', 'titulacion_html']))) {
+        return ['titulo' => '', 'html' => $html, 'menciones' => [], 'intermedios' => []];
+    }
+
+    $titulo_otorgado = trim((string) get_post_meta($post_id, 'titulo_otorgado', true));
+    $menciones = array_values(array_filter(array_map('sanitize_text_field', (array) ($academic['menciones'] ?? []))));
+    $intermedios = $academic['titulos_intermedios'] ?? [];
+    foreach ($intermedios as &$intermedio) {
+        $titulo_intermedio = trim((string) get_post_meta((int) $intermedio['oferta_id'], 'titulo_otorgado', true));
+        if ($titulo_intermedio !== '') {
+            $intermedio['titulo'] = $titulo_intermedio;
+        }
+    }
+    unset($intermedio);
+
+    return [
+        'titulo' => $titulo_otorgado ?: $titulo,
+        'html' => '',
+        'menciones' => $menciones,
+        'intermedios' => $intermedios,
     ];
 }
 
@@ -198,14 +224,10 @@ function flacso_theme_get_carta_view(array $context): array {
 
     $textos = flacso_theme_carta_texts($anio, $academic);
     $contacto = flacso_theme_carta_contact($academic, $textos);
-    // El correo del contacto de esta oferta tiene prioridad en todas las secciones.
-    $textos['correo_inscripciones'] = $contacto['correo'];
+    $hoy = wp_date('Y-m-d');
 
     // Inscripción: solo con cohorte abierta y enlace publicado.
     $url_inscripcion = (string) ($registration['url'] ?? '');
-    if ($url_inscripcion === '') {
-        $url_inscripcion = 'https://preinscripciones.flacso.edu.uy/';
-    }
     $inscripciones_abiertas = !empty($registration['is_open']) && !empty($registration['url']);
 
     // Fechas y datos clave
@@ -246,40 +268,28 @@ function flacso_theme_get_carta_view(array $context): array {
     $mostrar_precios_dolares = true;
     $precios_columnas = [];
     if (!empty($tabla_precio) && is_array($tabla_precio)) {
-        $precios_filas = is_array($tabla_precio['filas'] ?? null) ? $tabla_precio['filas'] : [];
+        $precios_filas = is_array($tabla_precio['filas'] ?? null)
+            ? flacso_theme_carta_precio_filas($tabla_precio['filas'], $hoy)
+            : [];
         $precios_nota = (string) ($tabla_precio['nota'] ?? '');
         $mostrar_precios_dolares = !empty($tabla_precio['mostrar_dolares']);
         $precios_columnas = is_array($tabla_precio['columnas'] ?? null) ? $tabla_precio['columnas'] : [];
     }
 
-    // Bloques de contenido: el índice y la portada dependen de que exista alguno.
-    $hay_bloques_detallados = false;
-    foreach ([
-        'descripcion_html', 'modalidad_html', 'perfil_ingreso_html', 'requisitos_ingreso_html',
-        'perfil_egreso_html', 'requisitos_egreso_html', 'titulos_certificaciones_html',
-    ] as $clave) {
-        if (!empty($academic[$clave])) {
-            $hay_bloques_detallados = true;
-            break;
-        }
-    }
-
-    $detalles_academicos = [
-        'perfil_ingreso_html' => __('Perfil de Ingreso', 'flacso-uruguay'),
-        'requisitos_ingreso_html' => __('Requisitos de Ingreso', 'flacso-uruguay'),
-        'perfil_egreso_html' => __('Perfil del Egresado', 'flacso-uruguay'),
-        'requisitos_egreso_html' => __('Requisitos de egreso', 'flacso-uruguay'),
-        'titulos_certificaciones_html' => __('Títulos y Certificaciones', 'flacso-uruguay'),
+    $etiquetas_detalles = [
+        'modalidad_html' => [__('Modalidad de cursada', 'flacso-uruguay'), 'bi-laptop'],
+        'perfil_ingreso_html' => [__('Perfil de ingreso', 'flacso-uruguay'), 'bi-person-check'],
+        'perfil_egreso_html' => [__('Perfil de egreso', 'flacso-uruguay'), 'bi-mortarboard'],
+        'requisitos_egreso_html' => [__('Requisitos de egreso', 'flacso-uruguay'), 'bi-list-check'],
     ];
-    $hay_detalles_academicos = false;
-    foreach ($detalles_academicos as $clave => $etiqueta) {
-        if (!empty($academic[$clave])) {
-            $hay_detalles_academicos = true;
-            break;
+    $detalles_academicos = [];
+    foreach ($etiquetas_detalles as $clave => [$etiqueta, $icono]) {
+        $html = trim((string) ($academic[$clave] ?? ''));
+        if ($html !== '') {
+            $detalles_academicos[] = ['titulo' => $etiqueta, 'html' => $html, 'icono' => $icono];
         }
     }
-
-    $descripcion_html = (string) ($academic['descripcion_html'] ?? '');
+    $info_extra_hasta = (string) ($instance['carta_info_extra_hasta'] ?? '');
 
     // Ambos documentos conservan su origen; la coincidencia solo modifica el HTML público.
     $calendario_url = trim((string) ($academic['calendario_pdf_url'] ?? ''));
@@ -288,6 +298,7 @@ function flacso_theme_get_carta_view(array $context): array {
     return [
         'post_id' => $post_id,
         'titulo' => (string) $context['title'],
+        'oferta_url' => (string) ($context['permalink'] ?? ''),
         'tipo_oferta' => (string) $context['type_label'],
         'thumbnail_id' => (int) ($context['thumbnail_id'] ?? 0),
         'thumbnail_url' => (string) ($context['thumbnail_url'] ?? ''),
@@ -307,23 +318,11 @@ function flacso_theme_get_carta_view(array $context): array {
 
         'arr_orientaciones' => array_values(array_filter((array) ($academic['orientaciones'] ?? []))),
 
-        'hay_bloques_detallados' => $hay_bloques_detallados,
         'detalles_academicos' => $detalles_academicos,
-        'hay_detalles_academicos' => $hay_detalles_academicos,
-        'mensaje_bienvenida' => (string) get_option('flacso_mensaje_bienvenida', ''),
-        // «Información extra para Carta» (promociones, becas): la carga cada cohorte y se muestra
-        // la de la cohorte vigente, justo después de la sección 01.
-        'info_extra' => trim((string) ($instance['carta_info_extra_html'] ?? '')),
-        'fc_hero_summary' => !empty($academic['descripcion_html'])
-            ? wp_trim_words(wp_strip_all_tags((string) $academic['descripcion_html']), 24, '…')
+        'titulacion' => flacso_theme_carta_titulacion($post_id, (string) $context['title'], $academic),
+        'info_extra' => $info_extra_hasta === '' || $hoy <= $info_extra_hasta
+            ? trim((string) ($instance['carta_info_extra_html'] ?? ''))
             : '',
-        'fc_audience_summary' => !empty($academic['perfil_ingreso_html'])
-            ? trim(wp_strip_all_tags((string) $academic['perfil_ingreso_html']))
-            : '',
-        // El diseño a dos columnas solo se aplica a descripciones extensas; la
-        // lectura de propuestas breves permanece lineal y sin columnas vacías.
-        'fc_long_description' => mb_strlen(trim(wp_strip_all_tags($descripcion_html))) >= 800
-            && !preg_match('/<(?:table|img|iframe|video|figure|pre|ul|ol|h[1-6])\b/i', $descripcion_html),
 
         'calendario_url' => $calendario_url,
         'malla_curricular_document' => $malla_curricular_document,
@@ -342,6 +341,5 @@ function flacso_theme_get_carta_view(array $context): array {
             ? flacso_carta_info_items($post_id, ['{anio}' => $anio])
             : [],
         'contacto' => $contacto,
-        'carta_cta_titulo' => __('Comenzá el año cursando un posgrado en FLACSO Uruguay', 'flacso-uruguay'),
     ];
 }

@@ -71,10 +71,7 @@ check_shared_document(
 
 $root = dirname(__DIR__);
 $page = (string) file_get_contents($root . '/oferta-academica/page.php');
-require_once __DIR__ . '/helpers/carta-source.php';
-$carta = (string) flacso_carta_template_source($root);
 $model = (string) file_get_contents($root . '/inc/academic-public-model.php');
-$both = 'Calendario y malla académica';
 
 check_shared_document(
     strpos($page, 'flacso_theme_calendar_and_curriculum_share_document(') !== false
@@ -92,18 +89,39 @@ check_shared_document(
     strpos($page, 'data-flacso-meta-doc-section="CalendarioAcademicoSectionView"') !== false,
     'el documento combinado conserva el marcador del calendario'
 );
+function __(string $text, string $domain): string { return $text; }
+function esc_html(string $text): string { return htmlspecialchars($text, ENT_QUOTES); }
+function esc_attr(string $text): string { return esc_html($text); }
+function esc_html_e(string $text, string $domain): void { echo esc_html($text); }
+function esc_url(string $text): string { return esc_html($text); }
+$documentos = static function (string $calendario, string $malla) use ($root): string {
+    $args = ['carta' => [
+        'anio' => '2027',
+        'calendario_url' => $calendario,
+        'malla_curricular_document' => $malla,
+        'calendario_y_malla_compartidos' => flacso_theme_calendar_and_curriculum_share_document($calendario, $malla),
+    ]];
+    ob_start();
+    include $root . '/template-parts/carta/planificacion.php';
+    return (string) ob_get_clean();
+};
+$compartido = $documentos($drive, $proxy($drive, 'Malla Curricular'));
 check_shared_document(
-    strpos($carta, 'flacso_theme_calendar_and_curriculum_share_document(') !== false
-        && strpos($carta, $both) !== false
-        && strpos($carta, "esc_html_e('Calendario académico'") !== false,
-    'la carta solo cambia el nombre cuando el archivo está compartido'
+    substr_count($compartido, 'data-fc-document=') === 1
+        && strpos($compartido, 'data-fc-document="calendario malla"') !== false
+        && strpos($compartido, 'Calendario 2027 y malla curricular') !== false,
+    'un PDF compartido tiene un solo enlace con las dos identificaciones'
 );
+$distintos = $documentos($drive, $other);
 check_shared_document(
-    strpos($carta, 'href="<?php echo esc_url($calendario_url); ?>"') !== false
-        && strpos($carta, 'href="<?php echo esc_url($malla_curricular_document); ?>"') !== false
-        && strpos($carta, '&& !$calendario_y_malla_compartidos') !== false,
-    'la carta presenta un solo botón cuando coinciden y dos botones cuando son diferentes'
+    substr_count($distintos, 'data-fc-document=') === 2
+        && strpos($distintos, 'data-fc-document="calendario"') !== false
+        && strpos($distintos, 'data-fc-document="malla"') !== false
+        && strpos($distintos, esc_url($drive)) !== false
+        && strpos($distintos, esc_url($other)) !== false,
+    'dos PDF distintos conservan sus enlaces por separado'
 );
+check_shared_document($documentos('', '') === '', 'sin PDF no se muestra una sección vacía');
 check_shared_document(
     strpos($model, '"calendario_pdf_url"') !== false
         && strpos($model, '"malla_curricular_url"') !== false

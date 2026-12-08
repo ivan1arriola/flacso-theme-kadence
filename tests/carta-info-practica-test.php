@@ -32,7 +32,7 @@ carta_practica_assert(strpos($html, 'bi bi-truck') !== false && strpos($html, '<
 carta_practica_assert(strpos($html, 'Primero') < strpos($html, 'Segundo'), 'respeta el orden recibido');
 
 $empty = carta_practica_render([]);
-carta_practica_assert(strpos($empty, 'fc-info-row') === false && strpos($empty, 'formas-de-pago/') !== false, 'sin ítems quedan los botones');
+carta_practica_assert(trim($empty) === '', 'sin ítems no se muestra una sección vacía');
 
 $model = (string) file_get_contents(__DIR__ . '/../inc/carta-view-model.php');
 carta_practica_assert(strpos($model, "function_exists('flacso_carta_info_items')") !== false, 'un plugin anterior no rompe la carta');

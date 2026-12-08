@@ -696,7 +696,7 @@ require_once __DIR__ . '/helpers/carta-source.php';
 $carta_template = flacso_carta_template_source(__DIR__ . "/..");
 assert_same(true, strpos($offer_template, "reconocimiento_red_flacso") !== false, "La página pública usa la opción independiente de reconocimiento de red");
 assert_same(true, strpos($offer_template, "Incluye instancias exclusivamente presenciales") !== false, "La oferta explica el carácter exclusivo de las instancias");
-assert_same(true, strpos($carta_template, "carta_badge_presenciales") !== false, "La carta explica el carácter exclusivo de las instancias (texto y regla en el plugin)");
+assert_same(false, strpos($carta_template, "carta_badge_presenciales") !== false, "La portada de la carta usa solo los distintivos de certificación");
 assert_same(false, strpos($carta_template, 'if ($mostrar_instancias_presenciales ||') !== false, "La bandera no debe convertir una modalidad virtual en híbrida");
 assert_same(true, strpos($carta_template, "Modalidad a confirmar") !== false, "Sin modalidad clara no se inventa cursada híbrida ni virtual");
 assert_same(true, strpos($carta_template, "carta_badge_red") !== false, "La carta usa la opción independiente de reconocimiento de red (regla en el plugin)");
