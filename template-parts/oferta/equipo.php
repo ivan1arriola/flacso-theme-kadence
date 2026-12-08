@@ -90,7 +90,7 @@ $render_docente_item = static function ($docente_id, $rol = '') {
 };
 
 // Coordinación: tarjeta propia, con el CV siempre desplegado (no es un acordeón).
-$render_coordinador = static function ($docente_id, $rol = '') {
+$render_coordinador = static function ($docente_id, $rol = '', $con_cv = true) {
     $doc_post = get_post($docente_id);
     if (!$doc_post || $doc_post->post_type !== 'docente') {
         return;
@@ -131,7 +131,7 @@ $render_coordinador = static function ($docente_id, $rol = '') {
                 <?php endif; ?>
             </div>
         </header>
-        <?php if (trim(wp_strip_all_tags($cv)) !== '') : ?>
+        <?php if ($con_cv && trim(wp_strip_all_tags($cv)) !== '') : ?>
             <div class="flacso-coordinator__bio"><?php echo wp_kses_post(wpautop($cv)); ?></div>
         <?php endif; ?>
     </article>
@@ -283,13 +283,13 @@ if ($is_carta) {
                     <?php if ($desplegable) : ?>
                         <details class="fc-disclosure fc-team__group">
                             <summary>
-                                <i class="bi bi-people-fill" aria-hidden="true"></i>
-                                <span><?php echo esc_html($grupo_nombre ?: __('Docentes', 'flacso-uruguay')); ?></span>
+                                <i class="bi bi-people" aria-hidden="true"></i>
+                                <span class="fc-disclosure__title"><?php echo esc_html($grupo_nombre ?: __('Docentes', 'flacso-uruguay')); ?>
                                 <small><?php echo esc_html(sprintf(
-                                    /* translators: %s: cantidad de docentes. */
-                                    _n('%s docente', '%s docentes', count($docentes_grupo), 'flacso-uruguay'),
+                                    /* translators: %s: cantidad de integrantes del grupo. */
+                                    _n('%s persona', '%s personas', count($docentes_grupo), 'flacso-uruguay'),
                                     number_format_i18n(count($docentes_grupo))
-                                )); ?></small>
+                                )); ?></small></span>
                                 <span class="fc-disclosure__toggle" aria-hidden="true"></span>
                             </summary>
                             <div class="fc-disclosure__body">
@@ -307,7 +307,7 @@ if ($is_carta) {
                                 $docente_id = is_array($docente_item) ? (int) ($docente_item['id'] ?? 0) : (int) $docente_item;
                                 $rol_especifico = is_array($docente_item) ? (string) ($docente_item['rol'] ?? '') : '';
                                 if ($team_section['class'] === 'flacso-academic-team--coordination') {
-                                    $render_coordinador($docente_id, $rol_especifico);
+                                    $render_coordinador($docente_id, $rol_especifico, !$is_carta);
                                     continue;
                                 }
                                 $render_docente_item($docente_id, $rol_especifico);

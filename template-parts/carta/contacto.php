@@ -14,7 +14,9 @@ $contacto = $carta['contacto'];
 ?>
 <aside class="fc-sidebar" aria-labelledby="fc-contact-title">
     <div class="fc-sidebar__card">
-        <?php get_template_part('template-parts/carta/cta', null, $args); ?>
+        <div class="fc-sidebar__cta">
+            <?php get_template_part('template-parts/carta/cta', null, $args); ?>
+        </div>
         <div class="fc-sidebar__contact">
             <h2 id="fc-contact-title"><?php esc_html_e('¿Dudas?', 'flacso-uruguay'); ?></h2>
             <div class="fc-contact-identity">
@@ -34,7 +36,10 @@ $contacto = $carta['contacto'];
             </ul>
         </div>
         <?php if ($carta['oferta_url'] !== '') : ?>
-            <a class="fc-sidebar__footer" href="<?php echo esc_url($carta['oferta_url']); ?>"><?php esc_html_e('Ver la propuesta completa', 'flacso-uruguay'); ?></a>
+            <a class="fc-sidebar__footer" href="<?php echo esc_url($carta['oferta_url']); ?>">
+                <i class="bi bi-journal-text" aria-hidden="true"></i>
+                <?php esc_html_e('Ver la propuesta completa', 'flacso-uruguay'); ?>
+            </a>
         <?php endif; ?>
     </div>
 </aside>

@@ -113,7 +113,7 @@
 
         const transcurrido = ultimoTiempo === null ? 0 : Math.min(tiempo - ultimoTiempo, 50);
         ultimoTiempo = tiempo;
-        fraccion += transcurrido * 0.035;
+        fraccion += transcurrido * 0.09;
         const avance = Math.floor(fraccion);
         if (avance > 0) {
             fraccion -= avance;
@@ -153,7 +153,8 @@
 
     carrusel.addEventListener('pointermove', (evento) => {
         if (inicioArrastre?.id === evento.pointerId) {
-            carrusel.scrollLeft = inicioArrastre.scroll + inicioArrastre.x - evento.clientX;
+            const destino = inicioArrastre.scroll + inicioArrastre.x - evento.clientX;
+            carrusel.scrollLeft = anchoVuelta > 0 ? ((destino % anchoVuelta) + anchoVuelta) % anchoVuelta : destino;
         }
     });
 

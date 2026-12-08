@@ -16,7 +16,7 @@ if (!$items) {
 ?>
 <section id="fc-practica" class="fc-section" aria-labelledby="fc-practica-title">
     <h2 id="fc-practica-title"><?php esc_html_e('Información práctica', 'flacso-uruguay'); ?></h2>
-    <div class="fc-info-list fc-rows">
+    <div class="fc-info-list">
         <?php foreach ($items as $item) : ?>
             <div class="fc-info-row">
                 <i class="bi <?php echo esc_attr($item['icono']); ?>" aria-hidden="true"></i>

@@ -33,7 +33,8 @@ if ($calendario !== '') {
         'url' => $calendario,
         'tipo' => $compartido ? 'calendario malla' : 'calendario',
         'icono' => 'bi-calendar2-check',
-        'titulo' => $compartido ? __('Cronograma y malla curricular', 'flacso-uruguay') : __('Cronograma', 'flacso-uruguay'),
+        'titulo' => $compartido ? __('Cronograma y malla curricular', 'flacso-uruguay') : __('Cronograma de cursada', 'flacso-uruguay'),
+        'accion' => $compartido ? __('Ver documento (PDF)', 'flacso-uruguay') : __('Ver calendario (PDF)', 'flacso-uruguay'),
         'descripcion' => $compartido
             ? __('Fechas de cursada y estructura académica en un único documento.', 'flacso-uruguay')
             : __('Fechas de los encuentros sincrónicos, los seminarios y demás actividades.', 'flacso-uruguay'),
@@ -44,14 +45,15 @@ if ($malla !== '' && !$compartido) {
         'url' => $malla,
         'tipo' => 'malla',
         'icono' => 'bi-diagram-3',
-        'titulo' => $malla_titulo,
+        'titulo' => __('Malla académica', 'flacso-uruguay'),
+        'accion' => __('Ver malla académica (PDF)', 'flacso-uruguay'),
         'descripcion' => __('Organización de contenidos y trayectoria curricular.', 'flacso-uruguay'),
     ];
 }
 ?>
 <section id="fc-planificacion" class="fc-section" aria-labelledby="fc-planning-title">
     <h2 id="fc-planning-title"><?php echo esc_html($titulo); ?></h2>
-    <div class="fc-rows">
+    <div class="fc-documents">
         <?php foreach ($documentos as $documento) : ?>
             <div class="fc-document-row">
                 <i class="bi <?php echo esc_attr($documento['icono']); ?>" aria-hidden="true"></i>
@@ -61,8 +63,7 @@ if ($malla !== '' && !$compartido) {
                 </div>
                 <a class="fc-button fc-secondary-button" data-fc-document="<?php echo esc_attr($documento['tipo']); ?>" href="<?php echo esc_url($documento['url']); ?>" target="_blank" rel="noopener noreferrer">
                     <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-                    <?php esc_html_e('Ver PDF', 'flacso-uruguay'); ?>
-                    <span class="screen-reader-text"><?php echo esc_html($documento['titulo']); ?></span>
+                    <?php echo esc_html($documento['accion']); ?>
                 </a>
             </div>
         <?php endforeach; ?>

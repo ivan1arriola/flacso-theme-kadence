@@ -18,6 +18,7 @@ if (trim(wp_strip_all_tags($info_extra)) === '') {
 }
 ?>
 <aside class="fc-extra-info" aria-label="<?php esc_attr_e('Información extra', 'flacso-uruguay'); ?>">
+    <i class="bi bi-megaphone" aria-hidden="true"></i>
     <div class="fc-extra-info__body">
         <?php echo wp_kses_post(wpautop($info_extra)); ?>
     </div>

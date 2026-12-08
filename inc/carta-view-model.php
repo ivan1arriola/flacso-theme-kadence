@@ -277,16 +277,16 @@ function flacso_theme_get_carta_view(array $context): array {
     }
 
     $etiquetas_detalles = [
-        'modalidad_html' => __('Modalidad de cursada', 'flacso-uruguay'),
-        'perfil_ingreso_html' => __('Perfil de ingreso', 'flacso-uruguay'),
-        'perfil_egreso_html' => __('Perfil de egreso', 'flacso-uruguay'),
-        'requisitos_egreso_html' => __('Requisitos de egreso', 'flacso-uruguay'),
+        'modalidad_html' => [__('Modalidad de cursada', 'flacso-uruguay'), 'bi-laptop'],
+        'perfil_ingreso_html' => [__('Perfil de ingreso', 'flacso-uruguay'), 'bi-person-check'],
+        'perfil_egreso_html' => [__('Perfil de egreso', 'flacso-uruguay'), 'bi-mortarboard'],
+        'requisitos_egreso_html' => [__('Requisitos de egreso', 'flacso-uruguay'), 'bi-list-check'],
     ];
     $detalles_academicos = [];
-    foreach ($etiquetas_detalles as $clave => $etiqueta) {
+    foreach ($etiquetas_detalles as $clave => [$etiqueta, $icono]) {
         $html = trim((string) ($academic[$clave] ?? ''));
         if ($html !== '') {
-            $detalles_academicos[] = ['titulo' => $etiqueta, 'html' => $html];
+            $detalles_academicos[] = ['titulo' => $etiqueta, 'html' => $html, 'icono' => $icono];
         }
     }
     $info_extra_hasta = (string) ($instance['carta_info_extra_hasta'] ?? '');

@@ -25,17 +25,19 @@ if (!$titulacion['titulo'] && !$titulacion['html'] && !$articulaciones) {
         <p>
             <?php
             printf(
-                /* translators: %s: título otorgado por la oferta. */
-                esc_html__('Las personas egresadas reciben el título de %s.', 'flacso-uruguay'),
+                $titulacion['menciones']
+                    /* translators: %s: título otorgado por la oferta. */
+                    ? esc_html__('Según lo cursado, las personas egresadas reciben el título de %s con mención en:', 'flacso-uruguay')
+                    /* translators: %s: título otorgado por la oferta. */
+                    : esc_html__('Las personas egresadas reciben el título de %s.', 'flacso-uruguay'),
                 '<strong>' . esc_html($titulacion['titulo']) . '</strong>'
             );
             ?>
         </p>
         <?php if ($titulacion['menciones']) : ?>
-            <h3><?php esc_html_e('Menciones', 'flacso-uruguay'); ?></h3>
             <ul class="fc-mentions" role="list">
                 <?php foreach ($titulacion['menciones'] as $mencion) : ?>
-                    <li><i class="bi bi-mortarboard" aria-hidden="true"></i> <?php echo esc_html($mencion); ?></li>
+                    <li><i class="bi bi-bookmark-star" aria-hidden="true"></i> <?php echo esc_html($mencion); ?></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>

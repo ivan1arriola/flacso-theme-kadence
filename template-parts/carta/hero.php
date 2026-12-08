@@ -12,16 +12,12 @@ if (!defined('ABSPATH') || !isset($args['carta'])) {
 $carta = $args['carta'];
 $edicion = trim($carta['abreviacion'] . ' ' . $carta['anio']);
 $tipo_edicion = implode(' · ', array_filter([$carta['tipo_oferta'], $edicion]));
-$distintivos = [
-    'badge_mec' => 'bi-award-fill',
-    'badge_apostilla' => 'bi-globe-americas',
-    'badge_red' => 'bi-globe',
-];
+$distintivos = ['badge_mec', 'badge_apostilla', 'badge_red'];
 $datos = [
-    [__('Próximo inicio', 'flacso-uruguay'), $carta['proximo_inicio'], 'bi-calendar-event'],
-    [__('Duración', 'flacso-uruguay'), $carta['duracion'], 'bi-clock-history'],
-    [__('Modalidad', 'flacso-uruguay'), $carta['modalidad'], 'bi-laptop'],
-    [__('Edición', 'flacso-uruguay'), $carta['cohorte_label'] ?: $carta['anio'], 'bi-layers'],
+    [__('Próximo inicio', 'flacso-uruguay'), $carta['proximo_inicio']],
+    [__('Duración', 'flacso-uruguay'), $carta['duracion']],
+    [__('Modalidad', 'flacso-uruguay'), $carta['modalidad']],
+    [__('Edición', 'flacso-uruguay'), $carta['cohorte_label'] ?: $carta['anio']],
 ];
 $cover = $carta['thumbnail_id'] > 0 ? wp_get_attachment_image($carta['thumbnail_id'], 'large', false, [
     'alt' => '',
@@ -35,7 +31,7 @@ $cover = $carta['thumbnail_id'] > 0 ? wp_get_attachment_image($carta['thumbnail_
     <div class="fc-brand-band">
         <div class="fc-page-container fc-brand-band__inner">
             <span><i class="bi bi-stars" aria-hidden="true"></i> <?php echo esc_html(flacso_theme_brand_slogan()); ?></span>
-            <span><?php echo esc_html($tipo_edicion); ?></span>
+            <strong><?php echo esc_html($tipo_edicion); ?></strong>
         </div>
     </div>
 
@@ -52,23 +48,20 @@ $cover = $carta['thumbnail_id'] > 0 ? wp_get_attachment_image($carta['thumbnail_
         <div class="fc-hero__copy">
             <h1 id="fc-carta-title"><?php echo esc_html($carta['titulo']); ?></h1>
             <?php if ($carta['hay_distintivos']) : ?>
-                <ul class="fc-certifications">
-                    <?php foreach ($distintivos as $clave => $icono) : ?>
+                <ul class="fc-certifications" role="list">
+                    <?php foreach ($distintivos as $clave) : ?>
                         <?php if ($carta['textos'][$clave] !== '') : ?>
-                            <li><i class="bi <?php echo esc_attr($icono); ?>" aria-hidden="true"></i> <?php echo esc_html($carta['textos'][$clave]); ?></li>
+                            <li><?php echo esc_html($carta['textos'][$clave]); ?></li>
                         <?php endif; ?>
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
             <?php get_template_part('template-parts/carta/cta', null, $args); ?>
         </div>
-    </div>
-
-    <div class="fc-facts">
-        <dl class="fc-page-container fc-facts__inner">
-            <?php foreach ($datos as [$nombre, $valor, $icono]) : ?>
+        <dl class="fc-facts">
+            <?php foreach ($datos as [$nombre, $valor]) : ?>
                 <div>
-                    <dt><i class="bi <?php echo esc_attr($icono); ?>" aria-hidden="true"></i> <?php echo esc_html($nombre); ?></dt>
+                    <dt><?php echo esc_html($nombre); ?></dt>
                     <dd><?php echo esc_html($valor); ?></dd>
                 </div>
             <?php endforeach; ?>

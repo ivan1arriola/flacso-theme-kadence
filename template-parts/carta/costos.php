@@ -23,7 +23,7 @@ $render_precio = static function (string $importe, bool $destacado): void {
         echo '<strong class="fc-pricing-amount">' . esc_html(trim($cuota[2])) . '</strong>';
         return;
     }
-    echo wp_kses_post($importe);
+    echo wp_kses_post(preg_replace('/(U\$S|\$)\s+(?=\d)/u', '$1&nbsp;', $importe));
 };
 ?>
 <section class="fc-section fc-pricing-section" aria-labelledby="fc-pricing-title">
@@ -57,10 +57,10 @@ $render_precio = static function (string $importe, bool $destacado): void {
                         ?>
                         <tr role="row"<?php if ($row['carta_destacada']) : ?> class="is-highlighted"<?php endif; ?>>
                             <th role="rowheader" scope="row" headers="fc-price-concepto">
-                                <?php echo wp_kses_post($concepto); ?>
                                 <?php if ($row['carta_vigente']) : ?>
                                     <span class="fc-price-status"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> <?php esc_html_e('Vigente', 'flacso-uruguay'); ?></span>
                                 <?php endif; ?>
+                                <?php echo wp_kses_post($concepto); ?>
                                 <?php if ($detalle !== '') : ?>
                                     <small class="fc-pricing-detail"><?php echo esc_html($detalle); ?></small>
                                 <?php endif; ?>
@@ -92,7 +92,8 @@ $render_precio = static function (string $importe, bool $destacado): void {
         <?php endif; ?>
         <a class="fc-payment-link" href="<?php echo esc_url(home_url('/formas-de-pago/')); ?>" target="_blank" rel="noopener noreferrer">
             <i class="bi bi-credit-card" aria-hidden="true"></i>
-            <?php esc_html_e('Ver formas de pago', 'flacso-uruguay'); ?>
+            <span><?php esc_html_e('Ver formas de pago', 'flacso-uruguay'); ?></span>
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
         </a>
     </div>
     <div class="fc-pricing-cta">
