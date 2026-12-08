@@ -41,10 +41,11 @@ check_reference_carta(
 
 check_reference_carta(
     strpos($template, 'class="fc-specializations"') !== false
-        && strpos($template, "if (!empty(\$arr_menciones) || !empty(\$arr_orientaciones))") !== false
-        && strpos($template, 'foreach ($arr_menciones as $mencion)') !== false
-        && strpos($template, 'foreach ($arr_orientaciones as $orientacion)') !== false,
-    'menciones y orientaciones deben seguir siendo dinámicas y opcionales'
+        && strpos($template, "if (!empty(\$arr_orientaciones))") !== false
+        && strpos($template, 'foreach ($arr_orientaciones as $orientacion)') !== false
+        && strpos($template, '$arr_menciones') === false
+        && strpos($template, '$arr_titulos_intermedios') === false,
+    'orientaciones dinámicas; menciones e intermedios solo en el texto de titulación'
 );
 
 check_reference_carta(

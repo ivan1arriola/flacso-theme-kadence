@@ -313,9 +313,7 @@ function flacso_theme_get_carta_view(array $context): array {
         'url_inscripcion' => $url_inscripcion,
         'inscripciones_abiertas' => $inscripciones_abiertas,
 
-        'arr_menciones' => array_values(array_filter((array) ($academic['menciones'] ?? []))),
         'arr_orientaciones' => array_values(array_filter((array) ($academic['orientaciones'] ?? []))),
-        'arr_titulos_intermedios' => array_values(array_filter((array) ($academic['titulos_intermedios'] ?? []))),
 
         'hay_bloques_detallados' => $hay_bloques_detallados,
         'detalles_academicos' => $detalles_academicos,
