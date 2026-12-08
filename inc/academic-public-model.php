@@ -334,7 +334,11 @@ function flacso_theme_get_offer_context(int $offer_id): array {
         "perfil_ingreso_html"         => (string) ($data["perfil_ingreso_html"] ?? get_post_meta($offer_id, "perfil_ingreso_html", true)),
         "requisitos_ingreso_html"     => (string) ($data["requisitos_ingreso_html"] ?? get_post_meta($offer_id, "requisitos_ingreso_html", true)),
         "perfil_egreso_html"          => (string) ($data["perfil_egreso_html"] ?? get_post_meta($offer_id, "perfil_egreso_html", true)),
-        "titulos_certificaciones_html"=> (string) ($data["titulos_certificaciones_html"] ?? get_post_meta($offer_id, "titulos_certificaciones_html", true)),
+        // El plugin decide entre la plantilla y el texto manual; sin él queda el meta guardado.
+        "titulos_certificaciones_html"=> is_callable(["FLACSO_Oferta_Academica", "titulacion_html"])
+            // wpautop: el editor clásico guarda el texto manual sin <p>.
+            ? wpautop((string) call_user_func(["FLACSO_Oferta_Academica", "titulacion_html"], $offer_id))
+            : (string) ($data["titulos_certificaciones_html"] ?? get_post_meta($offer_id, "titulos_certificaciones_html", true)),
         "requisitos_egreso_html"      => (string) ($data["requisitos_egreso_html"] ?? get_post_meta($offer_id, "requisitos_egreso_html", true)),
         "composicion_academica"       => is_array($data["composicion_academica"] ?? null) ? $data["composicion_academica"] : [],
         "carga_horaria"               => ($data["carga_horaria"] ?? "") !== "" ? $data["carga_horaria"] : get_post_meta($offer_id, "carga_horaria", true),
