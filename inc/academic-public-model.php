@@ -1060,3 +1060,22 @@ function flacso_theme_format_modality($modality): string {
     }
     return mb_strtoupper(mb_substr($modality, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($modality, 1, null, 'UTF-8');
 }
+
+/**
+ * Frase sobre el formulario de más información: promete solo lo que la oferta tiene cargado.
+ */
+function flacso_theme_info_request_lead(bool $open, string $offer_phrase, bool $has_prices, bool $has_plan, bool $has_dates): string {
+    if (!$open) {
+        return 'Las preinscripciones no están abiertas por el momento. Podés dejarnos tus datos.';
+    }
+
+    $items = array_merge(
+        $has_prices ? ['los costos', 'las formas de pago'] : [],
+        $has_plan ? ['el plan de estudios'] : [],
+        $has_dates ? ['las fechas'] : []
+    );
+    $last = array_pop($items);
+    $list = $last === null ? 'la información' : ($items ? implode(', ', $items) . ' y ' . $last : $last);
+
+    return 'Te enviamos a tu correo ' . $list . (strpos($offer_phrase, 'el ') === 0 ? ' del ' . substr($offer_phrase, 3) : ' de ' . $offer_phrase) . '.';
+}
