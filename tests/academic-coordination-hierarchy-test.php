@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 $root = dirname(__DIR__);
-$template = (string) file_get_contents($root . '/oferta-academica/page.php');
+$template = (string) file_get_contents($root . '/template-parts/oferta/equipo.php');
 $styles = (string) file_get_contents($root . '/oferta-academica/style.css');
 
 function check_coordination(bool $ok, string $message): void {
@@ -17,7 +17,7 @@ check_coordination(strpos($template, '$coordination_groups') !== false, 'coordin
 check_coordination(strpos($template, '$academic_team_groups') !== false, 'otros equipos conservan su propio grupo');
 check_coordination(strpos($template, '$coordination_people[] = $person;') !== false, 'roles de coordinación reunidos en una fila');
 $coord_heading = strpos($template, "'title' => __('Coordinación académica'");
-$team_heading = strpos($template, "'title' => __('Equipo académico'");
+$team_heading = strpos($template, "__('Equipo académico'");
 check_coordination($coord_heading !== false && $team_heading !== false && $coord_heading < $team_heading, 'coordinación se presenta primero');
 check_coordination(strpos($styles, '.flacso-academic-team--coordination .flacso-academic-team__grid') !== false, 'tarjetas de coordinación destacadas');
 check_coordination(strpos($styles, 'grid-template-columns: repeat(2, minmax(0, 1fr));') !== false, 'dos coordinadores usan dos columnas');

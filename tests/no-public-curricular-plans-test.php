@@ -18,7 +18,7 @@ assert_public_docs(strpos($page, "plan de estudios") === false, "La oferta no pr
 assert_public_docs(strpos($page, "cartamalla_pdf_url") === false, "La oferta no muestra documentos combinados");
 assert_public_docs(strpos($carta, "cartamalla_url") === false, "No se introduce un documento nuevo en el backend");
 assert_public_docs(strpos($carta, 'malla_curricular_document') !== false, "La carta muestra la malla pública de la Oferta cuando corresponde");
-assert_public_docs(strpos($carta, "Calendario académico") !== false, "La carta conserva el calendario");
+assert_public_docs(strpos($carta, "Calendario %s") !== false, "La carta conserva el calendario con el año de la cohorte");
 assert_public_docs(strpos($page, "calendario_doc_url") !== false, "La web conserva el calendario");
 assert_public_docs(strpos($model, '"malla_curricular_url"') !== false, "El modelo expone el enlace curricular");
 assert_public_docs(strpos($model, '"cartamalla_pdf_url"') === false, "El modelo no expone el documento combinado");

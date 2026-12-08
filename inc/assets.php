@@ -372,30 +372,24 @@ function flacso_theme_is_carta(): bool {
 /**
  * Encola estilos de la Carta de Presentación en wp_enqueue_scripts (antes de wp_head).
  */
-function flacso_child_enqueue_carta_assets() {
-    if ( ! flacso_theme_is_carta() ) {
+function flacso_child_enqueue_carta_assets( bool $es_plantilla = false ) {
+    if ( ! $es_plantilla && ! flacso_theme_is_carta() ) {
         return;
     }
 
     wp_enqueue_style(
         'flacso-single-carta',
         get_stylesheet_directory_uri() . '/assets/css/single-carta.css',
-        array( 'chld_thm_cfg_child' ),
+        array( 'chld_thm_cfg_child', 'bootstrap-icons' ),
         flacso_child_asset_version( 'assets/css/single-carta.css' )
     );
 
-    wp_enqueue_style(
-        'flacso-single-carta-editorial',
-        get_stylesheet_directory_uri() . '/assets/css/single-carta-editorial.css',
-        array( 'flacso-single-carta' ),
-        flacso_child_asset_version( 'assets/css/single-carta-editorial.css' )
-    );
-
-    wp_enqueue_style(
-        'flacso-single-carta-reference',
-        get_stylesheet_directory_uri() . '/assets/css/single-carta-reference.css',
-        array( 'flacso-single-carta-editorial' ),
-        flacso_child_asset_version( 'assets/css/single-carta-reference.css' )
+    wp_enqueue_script(
+        'flacso-single-carta',
+        get_stylesheet_directory_uri() . '/assets/js/single-carta.js',
+        array(),
+        flacso_child_asset_version( 'assets/js/single-carta.js' ),
+        true
     );
 }
 add_action( 'wp_enqueue_scripts', 'flacso_child_enqueue_carta_assets', 42 );

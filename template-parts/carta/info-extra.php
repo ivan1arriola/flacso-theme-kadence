@@ -1,13 +1,13 @@
 <?php
 /**
- * Carta · Información extra de la cohorte (promociones, becas), justo después de la sección 01.
+ * Anuncio de la cohorte antes del calendario y los costos.
  *
  * Presenta datos ya resueltos por flacso_theme_get_carta_view().
  *
  * @package kadence-child-flacso
  */
 
-if (!defined('ABSPATH')) {
+if (!defined('ABSPATH') || !isset($args['carta'])) {
     exit;
 }
 

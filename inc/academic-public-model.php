@@ -303,6 +303,7 @@ function flacso_theme_get_offer_context(int $offer_id): array {
         "modalidad"              => flacso_theme_format_modality($current_cohort["modalidad"] ?? ""),
         "modalidad_descripcion"  => (string) ($current_cohort["modalidad_descripcion"] ?? ""),
         "carta_info_extra_html"  => (string) ($current_cohort["carta_info_extra_html"] ?? ""),
+        "carta_info_extra_hasta" => (string) ($current_cohort["carta_info_extra_hasta"] ?? ""),
         "docentes_ids"           => [],
         "encuentros"             => [],
     ];

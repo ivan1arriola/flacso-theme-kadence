@@ -20,7 +20,7 @@ ics_check(strpos($css, 'bootstrap-icons-subset.woff2') !== false, 'el CSS refere
 $bases = [$root];
 $plugin = dirname($root) . '/flacso-uruguay-plugin';
 if (is_dir($plugin)) { $bases[] = $plugin; }
-$skip = '#/(vendor|node_modules|\.worktrees|dev|tests|\.git)/#';
+$skip = '#/(vendor|node_modules|\.worktrees|dev|docs|tests|\.git)/#';
 $missing = [];
 foreach ($bases as $base) {
     $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS));

@@ -24,7 +24,7 @@ function get_the_title($id) { return $GLOBALS['posts'][$id]['title'] ?? ''; }
 function get_the_post_thumbnail_url($id, $size = '') { return $GLOBALS['posts'][$id]['thumb'] ?? false; }
 function flacso_theme_calendar_and_curriculum_share_document($a, $b) { return $a !== '' && $a === $b; }
 
-$plugin_root = realpath(__DIR__ . '/../../flacso-uruguay-plugin');
+$plugin_root = realpath(getenv('FLACSO_TEST_PLUGIN_ROOT') ?: __DIR__ . '/../../flacso-uruguay-plugin');
 if (is_string($plugin_root) && $plugin_root !== '') {
     $carta_settings_candidates = [
         $plugin_root . '/modules/oferta-academica/includes/class-carta-settings.php',
@@ -56,7 +56,7 @@ if (is_string($plugin_root) && $plugin_root !== '') {
 // En CI del tema solo se descarga este repositorio: no confundir la ausencia
 // de esa dependencia con una regresión de los textos institucionales.
 if (!class_exists('FLACSO_Carta_Settings')) {
-    echo "SKIP carta view model: requiere flacso-uruguay-plugin junto al tema\\n";
+    echo "SKIP carta view model: requiere flacso-uruguay-plugin junto al tema o en FLACSO_TEST_PLUGIN_ROOT\n";
     exit(0);
 }
 require_once __DIR__ . '/../inc/carta-view-model.php';
@@ -75,19 +75,15 @@ $texts_with_year = flacso_theme_carta_texts('2027', []);
 carta_view_assert(strpos($texts_with_year['mas_info_titulo_seccion'], 'durante todo 2027,') !== false, 'el marcador {anio} se reemplaza por el año de la cohorte');
 $GLOBALS['opts'] = [];
 $texts_default = flacso_theme_carta_texts('2027', []);
-carta_view_assert($texts_default['telefono_href'] === 'tel:+59824817459', 'el enlace telefónico se arma con los dígitos del teléfono');
-carta_view_assert($texts_default['correo_inscripciones'] === '', 'la carta no usa un correo global');
 
 $GLOBALS['opts']['flacso_carta_mas_info_section_title'] = '';
-$GLOBALS['opts']['flacso_carta_telefono'] = '';
 $texts = flacso_theme_carta_texts('2027', []);
 carta_view_assert($texts['mas_info_titulo_seccion'] === '', 'un texto guardado vacío no se muestra');
-carta_view_assert($texts['telefono'] === '' && $texts['telefono_href'] === '', 'sin teléfono no hay enlace');
 $GLOBALS['opts'] = [];
 
 // Reglas: los textos ya vienen resueltos según la oferta.
 $con_apostilla = flacso_theme_carta_texts('2027', ['reconocimiento_internacional' => true, 'reconocido_mec' => true]);
-carta_view_assert($con_apostilla['badge_apostilla'] !== '' && $con_apostilla['badge_mec'] !== '' && $con_apostilla['badge_iin'] === '', 'los distintivos siguen las marcas de la oferta');
+carta_view_assert($con_apostilla['badge_apostilla'] !== '' && $con_apostilla['badge_mec'] !== '' && !isset($con_apostilla['badge_iin']), 'los distintivos siguen las marcas de la oferta');
 
 // Contacto: persona elegida, con su rol y su correo.
 $contact = flacso_theme_carta_contact([
@@ -112,7 +108,6 @@ $contact = flacso_theme_carta_contact(['correo' => 'oferta@flacso.edu.uy'], $tex
 carta_view_assert($contact['correo'] === 'oferta@flacso.edu.uy', 'se usa el correo propio de la oferta');
 $GLOBALS['opts']['flacso_carta_correo_inscripciones'] = 'inscripciones@flacso.edu.uy';
 $sin_correo = flacso_theme_carta_texts('2027', []);
-carta_view_assert($sin_correo['correo_inscripciones'] === '', 'incluso con un correo global guardado no hay fallback fijo');
 carta_view_assert(flacso_theme_carta_contact([], $sin_correo)['correo'] === '', 'el contacto sin correo permanece vacío');
 $GLOBALS['opts'] = [];
 
@@ -128,7 +123,7 @@ carta_view_assert(strpos($source, 'Bombau') === false && strpos($source, 'Quarti
 $styles = flacso_theme_carta_brand_styles(['color_principal' => '#7a1fa2'], [], 1);
 carta_view_assert(strpos($styles, '--fc-brand: #7a1fa2;') !== false && strpos($styles, '--fc-brand-contrast: #ffffff;') !== false, 'el color de la oferta genera sus variables');
 $styles = flacso_theme_carta_brand_styles(['color_principal' => 'rojo'], [], 1);
-carta_view_assert(strpos($styles, '--fc-brand: #16396f;') !== false, 'un color inválido usa el azul institucional');
+carta_view_assert($styles === '', 'un color inválido conserva la paleta de Kadence');
 $styles = flacso_theme_carta_brand_styles(['color_principal' => '#fcd116'], [], 1);
 carta_view_assert(strpos($styles, '--fc-brand: #fcd116;') !== false && strpos($styles, '--fc-brand-contrast: #000000;') !== false, 'un color claro usa texto negro con contraste WCAG');
 

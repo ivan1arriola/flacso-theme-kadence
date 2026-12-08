@@ -16,6 +16,7 @@ theme_team_assert(file_exists($helper_file), 'debe existir el adaptador de equip
 $helper = (string) file_get_contents($helper_file);
 $single = (string) file_get_contents($single_file);
 $default = (string) file_get_contents($default_file);
+$team = (string) file_get_contents($root . '/template-parts/oferta/equipo.php');
 
 theme_team_assert(strpos($helper, "get_post_meta(\$offer_id, 'equipo_academico'") !== false, 'debe leer Equipo académico desde la Oferta');
 theme_team_assert(strpos($helper, "get_post_meta(\$cohort_id, 'equipos'") !== false, 'debe leer los demás equipos desde la Cohorte vigente');
@@ -26,10 +27,11 @@ theme_team_assert(strpos($single, 'flacso_theme_apply_scoped_teams') !== false, 
 
 theme_team_assert(strpos($helper, "\$group['alcance'] = 'oferta'") !== false, 'el equipo general se identifica como parte de la Oferta');
 theme_team_assert(strpos($helper, "\$group['alcance'] = 'cohorte'") !== false, 'el equipo de la Cohorte se identifica independientemente');
-theme_team_assert(strpos($default, "(\$grupo['alcance'] ?? '') === 'cohorte'") !== false, 'solo los equipos de Cohorte reciben su etiqueta');
-theme_team_assert(strpos($default, "\$cohorte_equipo_label = absint(\$instance['id'] ?? 0) > 0") !== false, 'no se atribuye cohorte a equipos si no hay cohorte publicada');
-theme_team_assert(strpos($default, "stripos(\$grupo_nombre, \$cohorte_equipo_label)") !== false, 'se evita duplicar cohortes ya escritas en los títulos');
-theme_team_assert(strpos($default, "'%1\$s - %2\$s'") !== false, 'el título incluye nombre de grupo y cohorte');
+theme_team_assert(strpos($default, "get_template_part('template-parts/oferta/equipo'") !== false, 'la ficha usa el equipo compartido');
+theme_team_assert(strpos($team, "(\$grupo['alcance'] ?? '') === 'cohorte'") !== false, 'solo los equipos de Cohorte reciben su etiqueta');
+theme_team_assert(strpos($team, "\$cohorte_equipo_label = absint(\$instance['id'] ?? 0) > 0") !== false, 'no se atribuye cohorte a equipos si no hay cohorte publicada');
+theme_team_assert(strpos($team, "stripos(\$grupo_nombre, \$cohorte_equipo_label)") !== false, 'se evita duplicar cohortes ya escritas en los títulos');
+theme_team_assert(strpos($team, "'%1\$s - %2\$s'") !== false, 'el título incluye nombre de grupo y cohorte');
 theme_team_assert(strpos($default, 'Estas actividades no ofrecen alternativa de participación virtual.') === false, 'se elimina la segunda oración de la advertencia');
 theme_team_assert(strpos($default, 'Incluye instancias exclusivamente presenciales.') !== false, 'se conserva la advertencia breve');
 
