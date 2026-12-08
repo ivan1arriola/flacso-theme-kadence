@@ -1,0 +1,343 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Prototipo de carta</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"><style>
+:root{--global-palette1:#1d3a72;--global-palette2:#fed222;--global-palette3:#0f1a2d;--global-palette4:#2e2f34;
+--global-palette5:#64748b;--global-palette6:#c9d2de;--global-palette7:#e9edf2;--global-palette8:#f8f9fa;--global-palette9:#fff;
+--global-body-font-family:Roboto,sans-serif;--global-heading-font-family:Roboto,sans-serif;
+--global-content-width:1180px;--global-content-edge-padding:1.2rem;--flacso-shadow-card:0 8px 24px rgb(7 28 61/10%);
+--offer-accent:#10bb82;--offer-ink:#000000}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--global-body-font-family);font-size:16px;line-height:1.6;color:var(--global-palette4);background:var(--global-palette9)}
+.w{width:min(100% - 2 * var(--global-content-edge-padding),var(--global-content-width));margin-inline:auto}
+strong,b,th{font-weight:600}
+h1,h2,h3{font-family:var(--global-heading-font-family);color:var(--global-palette3);line-height:1.15;font-weight:600;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.5vw,3.5rem);line-height:1.1;margin-bottom:12px} h2{font-size:1.953rem;line-height:1.2} h3{font-size:1.25rem}
+a{color:var(--global-palette1)}
+:focus-visible{outline:3px solid var(--global-palette1);outline-offset:3px;box-shadow:0 0 0 3px var(--global-palette9)}
+header.hero{background:var(--global-palette8);border-top:6px solid var(--offer-accent);padding:clamp(24px,3vw,36px) 0}
+.hero .w{display:grid;gap:20px 32px;align-items:center;grid-template-columns:minmax(0,1fr)}
+.cover{width:100%;max-width:360px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.hero .btn{margin-top:20px}
+.facts{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;gap:0 16px;margin:0;padding:20px 24px;border-radius:16px;background:var(--global-palette1);color:var(--global-palette9)}
+.facts div{padding:12px 0;border-top:1px solid rgb(255 255 255/.18)}
+.facts div:first-child{grid-column:1/-1;border:0;padding-top:0}
+.facts dt{font-size:.8rem;font-weight:600;color:var(--global-palette7)}
+.facts dd{margin:0;font-size:1.25rem;font-weight:600;color:var(--global-palette9)}
+.facts div:first-child dd{font-size:1.563rem}
+.facts{grid-column:1/-1}
+@media (min-width:768px){.hero .w{grid-template-columns:240px minmax(0,1fr)}.cover{width:240px}
+ .facts{grid-template-columns:1.5fr .8fr 1.7fr .8fr;padding:16px 24px;gap:0 24px}
+ .facts div,.facts div:first-child{grid-column:auto;border:0;padding:0}
+ .facts div+div{border-left:1px solid rgb(255 255 255/.18);padding-left:24px}}
+@media (min-width:992px){.hero .w{grid-template-columns:260px minmax(0,1fr)}.cover{width:260px}}
+dl{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0;align-items:flex-end} dt{font-size:.8rem;color:var(--global-palette5)} dd{margin:0;font-weight:600;color:var(--global-palette3)}
+.badges{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--offer-accent);color:var(--offer-ink);font-weight:600;text-decoration:none}
+section{padding:32px 0;border-bottom:1px solid var(--global-palette7)}
+.layout{display:grid;gap:0 48px;grid-template-columns:minmax(0,1fr)}
+.side{margin:32px 0;border:1px solid var(--global-palette6);border-radius:16px;overflow:hidden;align-self:start;background:var(--global-palette9)}
+.side>div{padding:20px 16px} .side .btn{width:100%;min-height:52px;font-size:1rem}
+.side>.side-contact{border-top:1px solid var(--global-palette7);padding-bottom:8px}
+.side h2{font-size:1.25rem;margin:0 0 16px}
+.side .who{flex-wrap:nowrap;gap:12px;margin-bottom:12px} .side .who strong{display:block;color:var(--global-palette3);line-height:1.3}
+.side .who span{display:block;font-size:1rem;color:var(--global-palette5);line-height:1.4}
+.side ul{list-style:none;padding:0;margin:0 -8px}
+.side li a,.side-more{display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 8px;border-radius:8px;color:var(--global-palette3);text-decoration:none;font-size:1rem;overflow-wrap:anywhere}
+.side li a:hover{background:var(--global-palette8);text-decoration:underline}
+.side li i,.side-more i{flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:8px;background:var(--global-palette7);color:var(--global-palette1);font-size:1.25rem}
+.side-more{border-top:1px solid var(--global-palette7);border-radius:0;padding:12px 20px 12px 20px;background:var(--global-palette8);font-weight:600}
+.side-more:hover{text-decoration:underline} .side li a{gap:8px} .side-more i{background:var(--global-palette9)}
+@media (min-width:992px){.layout{grid-template-columns:minmax(0,1fr) 320px} .side{position:sticky;top:24px} a.float{display:none}}
+table{width:100%;border-collapse:collapse;margin-bottom:16px}
+th,td{text-align:left;padding:16px;border-bottom:1px solid var(--global-palette6);vertical-align:top}
+thead th{background:var(--global-palette3);color:var(--global-palette9);font-size:1rem} thead span{display:block;font-weight:400}
+tr.is-highlighted{background:color-mix(in srgb,var(--offer-accent) 14%,var(--global-palette9))}
+td:first-child span{font-weight:600} td small{display:block;font-weight:400} td:not(:first-child){white-space:nowrap;font-size:1.25rem;font-weight:600;color:var(--global-palette3)}
+.prices{border:1px solid var(--global-palette6);border-radius:16px;overflow:hidden}
+.prices table{margin:0} .prices tbody tr:last-child td{border-bottom:0}
+.note{display:flex;gap:16px;padding:20px;background:var(--global-palette8);border-top:1px solid var(--global-palette6)}
+.note>i{font-size:1.25rem;line-height:1.5;color:var(--global-palette1)}
+.note small{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--global-palette6);font-size:.8rem;color:var(--global-palette4)}
+.after-prices{margin-top:20px}
+@media (min-width:992px){.after-prices{display:none}}
+@media (max-width:767px){.prices{border:0;overflow:visible}.note{border:1px solid var(--global-palette6);border-radius:16px;padding:16px;gap:12px}}
+.conv{margin-top:32px;padding-top:32px;border-top:1px solid var(--global-palette7)}
+.rail{overflow-x:auto;scrollbar-width:none;margin:16px 0;cursor:grab;user-select:none}
+.rail.dragging{cursor:grabbing}
+.track{display:flex;width:max-content}
+.track ul{display:flex;gap:16px;list-style:none;margin:0;padding:0 16px 0 0}
+.track li{display:flex;align-items:center;justify-content:center;width:160px;height:88px;padding:6px;border:1px solid var(--global-palette7);border-radius:16px;background:var(--global-palette9)}
+.track img{width:100%;height:100%;object-fit:contain;border-radius:0;pointer-events:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.ghost{min-height:44px;padding:0 16px;border:1px solid var(--global-palette6);border-radius:999px;background:var(--global-palette9);color:var(--global-palette3);font:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.coord{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:24px 48px}
+.coord li,.flat,.bio>summary{display:flex;gap:12px;align-items:center}
+.coord img,.people img,.ini,.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 56px}
+.ini{display:grid;place-items:center;background:var(--global-palette7);font-weight:600}
+.coord span,.people small{display:block;font-size:1rem;color:var(--global-palette5)}
+details>summary{cursor:pointer;min-height:48px}
+.req{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:16px;border:1px solid var(--global-palette7);border-radius:16px}
+.req h3{margin:8px 0 12px;font-size:1.25rem} .req p,.req ul{margin:0 0 8px} .req ul{padding-left:20px}
+summary{list-style:none} summary::-webkit-details-marker{display:none}
+.chev{margin-left:auto;flex:0 0 auto;color:var(--global-palette1);transition:transform .15s}
+details[open]>summary>.chev{transform:rotate(180deg)}
+.group{border:1px solid var(--global-palette6);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.group>summary{display:flex;align-items:center;gap:16px;padding:16px;background:var(--global-palette8)}
+.group>summary:hover{background:var(--global-palette7)} .group>summary .doc-i{background:var(--global-palette9)}
+.group>summary .chev{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--global-palette1);color:var(--global-palette9)}
+.g strong{display:block;color:var(--global-palette3);font-size:1.25rem;line-height:1.3} .g small{color:var(--global-palette4);font-size:1rem}
+.group>.people{padding:16px;border-top:1px solid var(--global-palette7)}
+.people>li{border:1px solid var(--global-palette7);border-radius:16px;padding:8px 12px}
+.bio>summary:hover strong{text-decoration:underline}
+.people>li:has(>.bio[open]){grid-column:1/-1;border-color:var(--global-palette1)}
+.n{font-weight:400;color:var(--global-palette5);margin-left:8px}
+.people{list-style:none;padding:0 0 16px;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px 24px;align-items:start}
+.bio>div{font-size:1rem;padding:8px 0}
+.who{display:flex;gap:16px;align-items:center;flex-wrap:wrap} .who a{display:inline-flex;min-height:44px;align-items:center}
+.doc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:16px;margin-bottom:12px;border:1px solid var(--global-palette7);border-radius:16px}
+.doc-i{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:var(--global-palette7);color:var(--global-palette1);font-size:1.25rem}
+.doc h3{margin:0;font-size:1.25rem} .doc p{margin:0;font-size:1rem;color:var(--global-palette5)}
+.doc .ghost{gap:8px;color:var(--global-palette1);font-weight:600;border-radius:999px}
+@media (max-width:480px){.doc{grid-template-columns:auto minmax(0,1fr)}.doc .ghost{grid-column:1/-1;justify-content:center}}
+.info{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:16px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.info li{display:flex;gap:12px;align-items:flex-start} .info .doc-i{flex:0 0 44px}
+.mores{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.more{padding:20px;border:1px solid var(--global-palette7);border-radius:16px} .more h3{margin:12px 0 8px;font-size:1.25rem} .more p{margin:0}
+.ghost.pay{gap:8px}
+.float[hidden]{display:none}
+.float{position:fixed;right:24px;bottom:24px;box-shadow:var(--flacso-shadow-card)}
+@media (max-width:767px){
+ thead{display:none} table,tbody,tr,td{display:block;width:100%}
+ tr{border:1px solid var(--global-palette6);border-radius:16px;margin-bottom:12px;padding:8px 0}
+ td{border:0;padding:6px 16px} td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.8rem;font-weight:400;color:var(--global-palette5)}
+ .btn{width:100%} .float{left:12px;right:12px;bottom:12px;width:auto}
+ body{padding-bottom:80px}
+ .track li{width:128px;height:72px}
+}
+.slogan{background:var(--global-palette3);color:var(--global-palette9);padding:10px 0;font-size:1rem}
+.slogan .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px}
+.slogan i{color:var(--global-palette2);margin-right:8px}
+.slogan strong{color:var(--global-palette2);font-size:.8rem}
+.aviso{display:flex;gap:16px;align-items:flex-start;margin-top:32px;padding:16px 20px;border:1px solid var(--offer-accent);border-radius:16px;background:color-mix(in srgb,var(--offer-accent) 10%,var(--global-palette9))}
+.aviso i{font-size:1.25rem;color:var(--global-palette3)} .aviso p{margin:0;color:var(--global-palette3)}
+.pay-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;border-top:1px solid var(--global-palette6);background:var(--global-palette9);color:var(--global-palette1);font-weight:600;text-decoration:none}
+.pay-row i:last-child{margin-left:auto} .pay-row:hover span{text-decoration:underline}
+@media (max-width:767px){.pay-row{margin-top:12px;border:1px solid var(--global-palette6);border-radius:16px}}
+.menciones ul{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.menciones li i{font-size:1.25rem;color:var(--global-palette1)}
+.menciones li{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--global-palette6);border-radius:16px;font-weight:600;color:var(--global-palette3)}
+h3.sub{font-size:1rem;margin:0 0 12px;color:var(--global-palette5)}
+.coord{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.coord li{display:flex;gap:16px;align-items:center;padding:20px;border-radius:16px;background:var(--global-palette1);color:var(--global-palette9)}
+.coord img{width:80px;height:80px;flex:0 0 80px;border:3px solid var(--global-palette9)}
+.coord strong{display:block;font-size:1.25rem;line-height:1.3} .coord span{display:block;color:var(--global-palette7);font-size:1rem}
+.group>.body{padding:16px 20px;border-top:1px solid var(--global-palette7)} .group>.body>:last-child{margin-bottom:0}
+header.hero{padding:0} header.hero>.w{padding-block:clamp(24px,3vw,36px)}
+header.hero>.slogan>.w{padding-block:0}
+.now{display:flex;width:max-content;align-items:center;gap:6px;margin-bottom:6px;padding:2px 12px;border-radius:999px;background:var(--global-palette3);color:var(--global-palette9);font-size:.8rem;font-weight:600}
+.track li{position:relative}
+.tip{position:absolute;inset:0;display:grid;place-content:center;padding:2px 4px;border-radius:inherit;overflow:hidden;background:var(--global-palette1);color:var(--global-palette9);font-size:.8rem;line-height:1.15;text-align:center;opacity:0;transition:opacity .15s}
+.track li:hover .tip{opacity:1}
+.qty{display:block;font-size:1rem;font-weight:400}
+.amt{display:block;font-size:2.441rem;line-height:1.2}
+section p,section ul:not([class]),.note>div,.bio>div{max-width:65ch}
+.menciones ul:not([class]),.track ul:not([class]){max-width:none}
+.lead{margin-bottom:24px} .lead>:last-child{margin-bottom:0}
+@media (prefers-reduced-motion:reduce){.track ul+ul{display:none}}
+@media print{.rail,.float{display:none}}
+</style><body><p style="margin:0;padding:8px 16px;background:#fed222;color:#0f1a2d;text-align:center;font-weight:600">Prototipo: los importes y los descuentos son cifras de ejemplo.</p>
+<main>
+<header class="hero"><div class="slogan"><div class="w"><span><i class="bi bi-stars" aria-hidden="true"></i>Formación que conecta, conocimiento que transforma.</span><strong>Diploma · IAPE 2027</strong></div></div><div class="w">
+<img class="cover" src="https://flacso.edu.uy/wp-content/uploads/2026/01/Diploma-en-IA-y-Practicas-de-ensenanza-Placa-2027-1024x576.png" alt="" width="440" height="320">
+<div><h1>Diploma en IA y Prácticas de Enseñanza</h1>
+<ul class="badges"></ul>
+<a class="btn" href="https://preinscripciones.flacso.edu.uy/oferta/diploma-en-ia-y-practicas-de-ensenanza/">Preinscribirme</a></div>
+<dl class="facts"><div><dt>Próximo inicio</dt><dd>5 de abril de 2027</dd></div><div><dt>Duración</dt><dd>3 meses y medio</dd></div><div><dt>Modalidad</dt><dd>Virtual</dd></div><div><dt>Edición</dt><dd>Cohorte IV</dd></div></dl>
+</div></header>
+<div class="w layout"><div>
+<div class="aviso" role="note"><i class="bi bi-megaphone" aria-hidden="true"></i><p>Ejemplo de anuncio: acá va el aviso particular de esta formación, por ejemplo una reunión informativa o una fecha que cambió.</p></div>
+<section aria-labelledby="cursada"><h2 id="cursada">Calendario 2027 y malla curricular</h2>
+<div class="doc"><span class="doc-i"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span><div><h3>Cronograma de cursada</h3><p>Fechas de los encuentros sincrónicos, los seminarios y demás actividades.</p></div><a class="ghost" href="https://flacso.edu.uy/wp-content/uploads/2026/10/CH4-IAPE-Cronograma-2027.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>Ver calendario (PDF)</a></div><div class="doc"><span class="doc-i"><i class="bi bi-diagram-3" aria-hidden="true"></i></span><div><h3>Malla académica</h3><p>Organización de contenidos y trayectoria curricular.</p></div><a class="ghost" href="https://flacso.edu.uy/wp-content/uploads/2026/01/IAPE-Malla-Curricular.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>Ver malla académica (PDF)</a></div></section>
+<section aria-labelledby="costos">
+<h2 id="costos">Costos y financiación</h2>
+<div class="prices"><table class="fc-pricing-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Concepto</th>
+                                        <th scope="col">
+                                            Valor en $                                            <span>residentes en Uruguay</span>
+                                        </th>
+                                                                                    <th scope="col">
+                                                Valor en U$S                                                <span>residentes en el exterior</span>
+                                            </th>
+                                                                                                                    </tr>
+                                </thead>
+                                <tbody>
+                                                                            <tr class="is-highlighted">
+                                            <td data-label="Concepto"><span><span class="now"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Vigente</span>Hasta 00% de descuento<small class="fc-pricing-detail">Anticipadas 2026 · Válido del 17 de noviembre al 31 de diciembre de 2026</small></span></td>
+                                            <td data-label="Valor en pesos"><span class="qty">5 cuotas de</span> <span class="amt">$ 0.000</span></td>
+                                                                                            <td data-label="Valor en dólares"><span class="qty">5 cuotas de</span> <span class="amt">U$S 000</span></td>
+                                                                                                                                </tr>
+                                                                            <tr class="">
+                                            <td data-label="Concepto"><span>Hasta 00% de descuento<small class="fc-pricing-detail">Anticipadas 2027 · Válido del 1 de enero al 5 de marzo de 2027</small></span></td>
+                                            <td data-label="Valor en pesos">5 cuotas de $ 0.000</td>
+                                                                                            <td data-label="Valor en dólares">5 cuotas de U$S 000</td>
+                                                                                                                                </tr>
+                                                                    </tbody>
+                            </table>
+<div class="note"><i class="bi bi-info-circle" aria-hidden="true"></i><div>Si no puedes adherir a un beneficio, puedes solicitar una beca parcial escribiendo a <a href="mailto:inscripciones@flacso.edu.uy">inscripciones@flacso.edu.uy</a>. Las becas están sujetas a aprobación por la Comisión Académica de FLACSO Uruguay.<small>Anticipadas 2026: 00% Comunidad o convenio + 00% descuento FLACSO.<br>
+Anticipadas 2027: 00% Comunidad o convenio + 00% descuento FLACSO.</small></div></div>
+<a class="pay-row" href="https://flacso.edu.uy/formas-de-pago/" target="_blank" rel="noopener"><i class="bi bi-credit-card" aria-hidden="true"></i><span>Ver formas de pago</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+<div class="after-prices"><a class="btn" href="https://preinscripciones.flacso.edu.uy/oferta/diploma-en-ia-y-practicas-de-ensenanza/">Preinscribirme</a></div>
+<div class="conv">
+<h3>Descuento por convenio</h3>
+<p>Si puedes adherir por alguna de estas instituciones gozas de un 15% de descuento en toda la oferta académica que imparte Flacso Uruguay. Al inscribirte, indica tu institución y presenta la constancia.</p>
+<div class="rail" id="rail" tabindex="0" role="region" aria-label="Instituciones con convenio"><div class="track"><ul><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/10/logo-anep.png?flacso_img_v=1761334371" alt="Administración Nacional de Educación Pública (ANEP)" width="140" height="64"><span class="tip" aria-hidden="true">Administración Nacional de Educación Pública (ANEP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Aldeas-Infantiles-300x300.jpg?flacso_img_v=1719339822" alt="Aldeas Infantiles" width="140" height="64"><span class="tip" aria-hidden="true">Aldeas Infantiles</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/07/image2-292x300.png?flacso_img_v=1783436285" alt="Antigona &#8211; Asociación Civil" width="140" height="64"><span class="tip" aria-hidden="true">Antigona &#8211; Asociación Civil</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-de-Asistentes-Sociales-del-Uruguay-ADASU-300x300.jpg?flacso_img_v=1719339683" alt="Asociación de Asistentes Sociales del Uruguay (ADASU)" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Asistentes Sociales del Uruguay (ADASU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/07/Asociacion-de-Bancarios-del-Uruguay-aebu-300x300.jpg?flacso_img_v=1719946385" alt="Asociación de Bancarios del Uruguay (AEBU)" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Bancarios del Uruguay (AEBU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-de-Defensores-de-Oficio-300x300.jpg?flacso_img_v=1719360230" alt="Asociación de Defensores de Oficio" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Defensores de Oficio</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/04/logo-adeq-300x300.jpg?flacso_img_v=1744154147" alt="Asociación de Educadores en Química (ADEQ)" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Educadores en Química (ADEQ)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/11/Screenshot_20241030_175152-300x295.jpg?flacso_img_v=1730849439" alt="Asociación de Educadores Sociales del Uruguay (ADESU)" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Educadores Sociales del Uruguay (ADESU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/09/afgap-1.jpg?flacso_img_v=1757031483" alt="Asociación de Funcionarios de Ganadería, Agricultura y Pesca (AFGAP)" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Funcionarios de Ganadería, Agricultura y Pesca (AFGAP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-de-Funcionarios-del-Servicio-Exterior-Uruguay-AFUSEU-300x300.jpg?flacso_img_v=1719360127" alt="Asociación de Funcionarios del Servicio Exterior del Uruguay (AFUSEU)" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Funcionarios del Servicio Exterior del Uruguay (AFUSEU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-de-Institutos-de-Educacion-Privada-AIDEP-300x300.jpg?flacso_img_v=1719347911" alt="Asociación de Institutos de Educación Privada (AIDEP)" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Institutos de Educación Privada (AIDEP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-de-Mujeres-Jueces-de-Argentina-AMJA-300x300.jpg?flacso_img_v=1719359938" alt="Asociación de Mujeres Jueces de Argentina (AMJA)" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Mujeres Jueces de Argentina (AMJA)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-Nacional-de-Organizaciones-No-Gubernamentales-ANONG-300x300.jpg?flacso_img_v=1719360026" alt="Asociación Nacional de Organizaciones no Gubernamentales (ANONG)" width="140" height="64"><span class="tip" aria-hidden="true">Asociación Nacional de Organizaciones no Gubernamentales (ANONG)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/03/cjp.png?flacso_img_v=1742571953" alt="Caja de Profesionales Universitarios" width="140" height="64"><span class="tip" aria-hidden="true">Caja de Profesionales Universitarios</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/08/ceibal-300x300.png?flacso_img_v=1756601277" alt="Ceibal" width="140" height="64"><span class="tip" aria-hidden="true">Ceibal</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Colegio-de-Traductores-Publicos-del-Uruguay-CTPU-300x300.jpg?flacso_img_v=1719360360" alt="Colegio de Traductores Públicos del Uruguay (CTPU)" width="140" height="64"><span class="tip" aria-hidden="true">Colegio de Traductores Públicos del Uruguay (CTPU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/02/Captura-de-pantalla-2026-02-24-131452-1-e1771975210464.png?flacso_img_v=1771953447" alt="Colegio Médico del Uruguay (CMU)" width="140" height="64"><span class="tip" aria-hidden="true">Colegio Médico del Uruguay (CMU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/09/logo-cofe.jpg?flacso_img_v=1758288186" alt="Confederación de Organizaciones de Funcionarios del Estado (COFE)" width="140" height="64"><span class="tip" aria-hidden="true">Confederación de Organizaciones de Funcionarios del Estado (COFE)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Confederacion-Uruguaya-de-Entidades-Cooperativas-CUDECOOP-300x300.jpg?flacso_img_v=1719360460" alt="Confederación Uruguaya de Entidades Cooperativas (cudecoop)" width="140" height="64"><span class="tip" aria-hidden="true">Confederación Uruguaya de Entidades Cooperativas (cudecoop)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Coordinadora-de-Psicologos-del-Uruguay-CPU-300x300.jpg?flacso_img_v=1719360306" alt="Coordinadora de Psicólogos del Uruguay (CPU)" width="140" height="64"><span class="tip" aria-hidden="true">Coordinadora de Psicólogos del Uruguay (CPU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/10/flacso-ar-pent-300x300.png?flacso_img_v=1761597290" alt="Especialización en Educación y Nuevas Tecnologías dictada por la FLACSO Argentina" width="140" height="64"><span class="tip" aria-hidden="true">Especialización en Educación y Nuevas Tecnologías dictada por la FLACSO Argentina</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/03/logo-ffipune-versiondescriptiva_fondotransparente-300x300.png?flacso_img_v=1741872897" alt="Federación de Funcionarios de Instituciones Públicas no Estatales (FFIPUNE)" width="140" height="64"><span class="tip" aria-hidden="true">Federación de Funcionarios de Instituciones Públicas no Estatales (FFIPUNE)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Federacion-de-Funcionarios-de-O.S.E.-FFOSE-300x300.jpg?flacso_img_v=1719339355" alt="Federación de Funcionarios de OSE" width="140" height="64"><span class="tip" aria-hidden="true">Federación de Funcionarios de OSE</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Federacion-Uruguaya-de-Magisterio.-Trabajadores-de-Educacion-Primaria-FUM-TEP-300x300.jpg?flacso_img_v=1719360689" alt="Federación Uruguaya de Magisterio. Trabajadores de Educación Primaria (FUM-TEP)" width="140" height="64"><span class="tip" aria-hidden="true">Federación Uruguaya de Magisterio. Trabajadores de Educación Primaria (FUM-TEP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/11/INDDHH.png?flacso_img_v=1732627029" alt="Institución Nacional de Derechos Humanos y Defensoría del Pueblo (INDDHH)" width="140" height="64"><span class="tip" aria-hidden="true">Institución Nacional de Derechos Humanos y Defensoría del Pueblo (INDDHH)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/07/LOGO-INAU.png?flacso_img_v=1784133683" alt="Instituto del Niño y Adolescente del Uruguay (INAU)" width="140" height="64"><span class="tip" aria-hidden="true">Instituto del Niño y Adolescente del Uruguay (INAU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/El-Instituto-Nacional-de-Cooperativismo-INACOOP-300x300.jpg?flacso_img_v=1719338998" alt="Instituto Nacional de Cooperativismo (INACOOP)" width="140" height="64"><span class="tip" aria-hidden="true">Instituto Nacional de Cooperativismo (INACOOP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Instituto-Nacional-de-Empleo-y-Formacion-Profesional-INEFOP-300x300.jpg?flacso_img_v=1719360755" alt="Instituto Nacional de Empleo y Formación Profesional (INEFOP)" width="140" height="64"><span class="tip" aria-hidden="true">Instituto Nacional de Empleo y Formación Profesional (INEFOP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Instituto-Nacional-de-Inclusion-Social-Adolescente-300x300.jpg?flacso_img_v=1719361267" alt="Instituto Nacional de Inclusión Social Adolescente (INISA)" width="140" height="64"><span class="tip" aria-hidden="true">Instituto Nacional de Inclusión Social Adolescente (INISA)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/11/logo-intendencia-canelones-300x162.png?flacso_img_v=1730849083" alt="Intendencia de Canelones" width="140" height="64"><span class="tip" aria-hidden="true">Intendencia de Canelones</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/12/resize_5c11b4a76520c161582cb22fc774f663d407d13a.png-300x300.png?flacso_img_v=1734845029" alt="Intendencia de Montevideo" width="140" height="64"><span class="tip" aria-hidden="true">Intendencia de Montevideo</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/La-Diaria-300x300.jpg?flacso_img_v=1719360861" alt="La Diaria" width="140" height="64"><span class="tip" aria-hidden="true">La Diaria</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Ministerio-de-Trabajo-y-Seguridad-Social-MTSS-300x300.jpg?flacso_img_v=1719361654" alt="Ministerio de Desarrollo Social (MIDES)" width="140" height="64"><span class="tip" aria-hidden="true">Ministerio de Desarrollo Social (MIDES)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Ministerio-de-Desarrollo-Social-MIDES-1-300x300.jpg?flacso_img_v=1719361605" alt="Ministerio de Trabajo y Seguridad Social (MTSS)" width="140" height="64"><span class="tip" aria-hidden="true">Ministerio de Trabajo y Seguridad Social (MTSS)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/01/logo-2-mvot.png?flacso_img_v=1768929934" alt="Ministerio de Vivienda y Ordenamiento Territorial (MVOT)" width="140" height="64"><span class="tip" aria-hidden="true">Ministerio de Vivienda y Ordenamiento Territorial (MVOT)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/NorQuest-College-300x300.jpg?flacso_img_v=1719362658" alt="Norquest College" width="140" height="64"><span class="tip" aria-hidden="true">Norquest College</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Organizacion-Internacional-para-las-Migraciones-OIM-300x300.jpg?flacso_img_v=1719361138" alt="Organización Internacional para las Migraciones (OIM)" width="140" height="64"><span class="tip" aria-hidden="true">Organización Internacional para las Migraciones (OIM)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/03/screenshot-300x300.jpeg?flacso_img_v=1773067594" alt="Parlamento del Uruguay" width="140" height="64"><span class="tip" aria-hidden="true">Parlamento del Uruguay</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Sindicato-Medico-del-Uruguay-SMU-300x300.jpg?flacso_img_v=1719338669" alt="Sindicato Médico del Uruguay (SMU)" width="140" height="64"><span class="tip" aria-hidden="true">Sindicato Médico del Uruguay (SMU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Sindicato-Nacional-de-Trabajadoras-y-trabajadores-de-la-Ensenanza-Privada-SINTEP-300x300.jpg?flacso_img_v=1719362692" alt="Sindicato Nacional de Trabajadoras y Trabajadores de la Enseñanza Privada (SINTEP)" width="140" height="64"><span class="tip" aria-hidden="true">Sindicato Nacional de Trabajadoras y Trabajadores de la Enseñanza Privada (SINTEP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Sociedad-psiquiatria-Montevideo-300x300.jpg?flacso_img_v=1719362708" alt="Sociedad de Psiquiatría del Uruguay" width="140" height="64"><span class="tip" aria-hidden="true">Sociedad de Psiquiatría del Uruguay</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Sociedad-Uruguaya-de-Pediatria-SUP-300x300.jpg?flacso_img_v=1719362704" alt="Sociedad Uruguaya de Pediatría (SUP)" width="140" height="64"><span class="tip" aria-hidden="true">Sociedad Uruguaya de Pediatría (SUP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Tribunal-Supremo-Electoral-de-Bolivia-OEP-300x300.jpg?flacso_img_v=1719361183" alt="Tribunal Supremo Electoral de Bolivia (OEP)" width="140" height="64"><span class="tip" aria-hidden="true">Tribunal Supremo Electoral de Bolivia (OEP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/06/LOGO-UNIVERSIDAD-DE-LEON.png?flacso_img_v=1781222457" alt="Universidad de León" width="140" height="64"><span class="tip" aria-hidden="true">Universidad de León</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Universidad-de-Oviedo-300x300.jpg?flacso_img_v=1719362684" alt="Universidad de Oviedo" width="140" height="64"><span class="tip" aria-hidden="true">Universidad de Oviedo</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Universidad-Tecnologica-de-Pereira-UTP-300x300.jpg?flacso_img_v=1719362669" alt="Universidad Tecnológica de Pereira (UTP)" width="140" height="64"><span class="tip" aria-hidden="true">Universidad Tecnológica de Pereira (UTP)</span></li></ul><ul aria-hidden="true"><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/10/logo-anep.png?flacso_img_v=1761334371" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Administración Nacional de Educación Pública (ANEP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Aldeas-Infantiles-300x300.jpg?flacso_img_v=1719339822" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Aldeas Infantiles</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/07/image2-292x300.png?flacso_img_v=1783436285" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Antigona &#8211; Asociación Civil</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-de-Asistentes-Sociales-del-Uruguay-ADASU-300x300.jpg?flacso_img_v=1719339683" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Asistentes Sociales del Uruguay (ADASU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/07/Asociacion-de-Bancarios-del-Uruguay-aebu-300x300.jpg?flacso_img_v=1719946385" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Bancarios del Uruguay (AEBU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-de-Defensores-de-Oficio-300x300.jpg?flacso_img_v=1719360230" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Defensores de Oficio</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/04/logo-adeq-300x300.jpg?flacso_img_v=1744154147" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Educadores en Química (ADEQ)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/11/Screenshot_20241030_175152-300x295.jpg?flacso_img_v=1730849439" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Educadores Sociales del Uruguay (ADESU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/09/afgap-1.jpg?flacso_img_v=1757031483" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Funcionarios de Ganadería, Agricultura y Pesca (AFGAP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-de-Funcionarios-del-Servicio-Exterior-Uruguay-AFUSEU-300x300.jpg?flacso_img_v=1719360127" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Funcionarios del Servicio Exterior del Uruguay (AFUSEU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-de-Institutos-de-Educacion-Privada-AIDEP-300x300.jpg?flacso_img_v=1719347911" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Institutos de Educación Privada (AIDEP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-de-Mujeres-Jueces-de-Argentina-AMJA-300x300.jpg?flacso_img_v=1719359938" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Asociación de Mujeres Jueces de Argentina (AMJA)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Asociacion-Nacional-de-Organizaciones-No-Gubernamentales-ANONG-300x300.jpg?flacso_img_v=1719360026" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Asociación Nacional de Organizaciones no Gubernamentales (ANONG)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/03/cjp.png?flacso_img_v=1742571953" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Caja de Profesionales Universitarios</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/08/ceibal-300x300.png?flacso_img_v=1756601277" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Ceibal</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Colegio-de-Traductores-Publicos-del-Uruguay-CTPU-300x300.jpg?flacso_img_v=1719360360" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Colegio de Traductores Públicos del Uruguay (CTPU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/02/Captura-de-pantalla-2026-02-24-131452-1-e1771975210464.png?flacso_img_v=1771953447" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Colegio Médico del Uruguay (CMU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/09/logo-cofe.jpg?flacso_img_v=1758288186" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Confederación de Organizaciones de Funcionarios del Estado (COFE)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Confederacion-Uruguaya-de-Entidades-Cooperativas-CUDECOOP-300x300.jpg?flacso_img_v=1719360460" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Confederación Uruguaya de Entidades Cooperativas (cudecoop)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Coordinadora-de-Psicologos-del-Uruguay-CPU-300x300.jpg?flacso_img_v=1719360306" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Coordinadora de Psicólogos del Uruguay (CPU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/10/flacso-ar-pent-300x300.png?flacso_img_v=1761597290" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Especialización en Educación y Nuevas Tecnologías dictada por la FLACSO Argentina</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/03/logo-ffipune-versiondescriptiva_fondotransparente-300x300.png?flacso_img_v=1741872897" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Federación de Funcionarios de Instituciones Públicas no Estatales (FFIPUNE)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Federacion-de-Funcionarios-de-O.S.E.-FFOSE-300x300.jpg?flacso_img_v=1719339355" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Federación de Funcionarios de OSE</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Federacion-Uruguaya-de-Magisterio.-Trabajadores-de-Educacion-Primaria-FUM-TEP-300x300.jpg?flacso_img_v=1719360689" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Federación Uruguaya de Magisterio. Trabajadores de Educación Primaria (FUM-TEP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/11/INDDHH.png?flacso_img_v=1732627029" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Institución Nacional de Derechos Humanos y Defensoría del Pueblo (INDDHH)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/07/LOGO-INAU.png?flacso_img_v=1784133683" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Instituto del Niño y Adolescente del Uruguay (INAU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/El-Instituto-Nacional-de-Cooperativismo-INACOOP-300x300.jpg?flacso_img_v=1719338998" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Instituto Nacional de Cooperativismo (INACOOP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Instituto-Nacional-de-Empleo-y-Formacion-Profesional-INEFOP-300x300.jpg?flacso_img_v=1719360755" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Instituto Nacional de Empleo y Formación Profesional (INEFOP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Instituto-Nacional-de-Inclusion-Social-Adolescente-300x300.jpg?flacso_img_v=1719361267" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Instituto Nacional de Inclusión Social Adolescente (INISA)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/11/logo-intendencia-canelones-300x162.png?flacso_img_v=1730849083" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Intendencia de Canelones</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/12/resize_5c11b4a76520c161582cb22fc774f663d407d13a.png-300x300.png?flacso_img_v=1734845029" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Intendencia de Montevideo</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/La-Diaria-300x300.jpg?flacso_img_v=1719360861" alt="" width="140" height="64"><span class="tip" aria-hidden="true">La Diaria</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Ministerio-de-Trabajo-y-Seguridad-Social-MTSS-300x300.jpg?flacso_img_v=1719361654" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Ministerio de Desarrollo Social (MIDES)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Ministerio-de-Desarrollo-Social-MIDES-1-300x300.jpg?flacso_img_v=1719361605" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Ministerio de Trabajo y Seguridad Social (MTSS)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/01/logo-2-mvot.png?flacso_img_v=1768929934" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Ministerio de Vivienda y Ordenamiento Territorial (MVOT)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/NorQuest-College-300x300.jpg?flacso_img_v=1719362658" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Norquest College</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Organizacion-Internacional-para-las-Migraciones-OIM-300x300.jpg?flacso_img_v=1719361138" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Organización Internacional para las Migraciones (OIM)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/03/screenshot-300x300.jpeg?flacso_img_v=1773067594" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Parlamento del Uruguay</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Sindicato-Medico-del-Uruguay-SMU-300x300.jpg?flacso_img_v=1719338669" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Sindicato Médico del Uruguay (SMU)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Sindicato-Nacional-de-Trabajadoras-y-trabajadores-de-la-Ensenanza-Privada-SINTEP-300x300.jpg?flacso_img_v=1719362692" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Sindicato Nacional de Trabajadoras y Trabajadores de la Enseñanza Privada (SINTEP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Sociedad-psiquiatria-Montevideo-300x300.jpg?flacso_img_v=1719362708" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Sociedad de Psiquiatría del Uruguay</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Sociedad-Uruguaya-de-Pediatria-SUP-300x300.jpg?flacso_img_v=1719362704" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Sociedad Uruguaya de Pediatría (SUP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Tribunal-Supremo-Electoral-de-Bolivia-OEP-300x300.jpg?flacso_img_v=1719361183" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Tribunal Supremo Electoral de Bolivia (OEP)</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/06/LOGO-UNIVERSIDAD-DE-LEON.png?flacso_img_v=1781222457" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Universidad de León</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Universidad-de-Oviedo-300x300.jpg?flacso_img_v=1719362684" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Universidad de Oviedo</span></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2024/06/Universidad-Tecnologica-de-Pereira-UTP-300x300.jpg?flacso_img_v=1719362669" alt="" width="140" height="64"><span class="tip" aria-hidden="true">Universidad Tecnológica de Pereira (UTP)</span></li></ul></div></div>
+<div class="actions">
+<a class="ghost" href="https://flacso.edu.uy/convenios/" target="_blank" rel="noopener">Ver todos los convenios</a>
+</div></div>
+</section>
+<section aria-labelledby="practica"><h2 id="practica">Información práctica</h2>
+<ul class="info"><li><span class="doc-i"><i class="bi bi-currency-dollar" aria-hidden="true"></i></span><div>Para pagos en dólares, las cuotas se mantendrán fijas durante toda la cursada.</div></li><li><span class="doc-i"><i class="bi bi-currency-exchange" aria-hidden="true"></i></span><div>Para pagos en pesos, las cuotas permanecerán fijas durante todo 2027, y a partir del siguiente año se ajustarán en enero, por debajo de la inflación interanual.</div></li><li><span class="doc-i"><i class="bi bi-calendar-check" aria-hidden="true"></i></span><div>Las cuotas vencen el día 15 de cada mes.</div></li><li><span class="doc-i"><i class="bi bi-award" aria-hidden="true"></i></span><div>La emisión del título no tiene costo adicional. Tampoco existe costo asociado por concepto de matrícula.</div></li><li><span class="doc-i"><i class="bi bi-truck" aria-hidden="true"></i></span><div>El costo de envío de títulos al exterior dependerá del país destino y del courier elegido para su recepción.</div></li><li><span class="doc-i"><i class="bi bi-envelope" aria-hidden="true"></i></span><div><strong>Consultá por otros planes de financiación:</strong>
+                                                                    <a href="mailto:inscripciones@flacso.edu.uy">inscripciones@flacso.edu.uy</a></div></li></ul>
+</section>
+<section aria-labelledby="requisitos"><h2 id="requisitos">Requisitos de ingreso</h2>Para matricular en el Diploma las personas interesadas deben cumplir con los siguientes puntos:
+
+
+<ul>
+ 	<li>Realizar el pago de la matrícula</li>
+ 	<li>Completar el formulario de preinscripción y presentar los siguientes documentos:</li>
+ 	<li>Documento de identidad (escaneado)</li>
+ 	<li>Título de grado (escaneado)</li>
+ 	<li>Breve currículum vitae (máximo 2 carillas)</li>
+</ul></section>
+<section aria-labelledby="titulo"><h2 id="titulo">Qué título obtenés</h2><div class="menciones"><p>Las personas egresadas reciben el título de <strong>Diploma en IA y Prácticas de Enseñanza</strong>.</p></div></section>
+<section aria-labelledby="equipo"><h2 id="equipo">Equipo docente</h2>
+<h3 class="sub">Coordinación académica</h3><ul class="coord"><li><img src="https://flacso.edu.uy/wp-content/uploads/2025/07/valeria.oddeti-e1773674834457-300x300.jpeg?flacso_img_v=1773674805" alt="" width="56" height="56" loading="lazy"><div><strong>Mag. Valeria Odetti</strong><span>Coordinación Académica</span></div></li><li><img src="https://flacso.edu.uy/wp-content/uploads/2026/08/captura-desde-2026-08-28-09-16-11-editado-240x300.png?flacso_img_v=1787919425" alt="" width="56" height="56" loading="lazy"><div><strong>Lanfang Li</strong><span>Asistente Académica</span></div></li></ul><h3 class="sub">Docentes</h3><details class="group"><summary><span class="doc-i"><i class="bi bi-people" aria-hidden="true"></i></span><span class="g"><strong>Docentes del Diploma</strong><small>2 personas</small></span><i class="bi bi-chevron-down chev" aria-hidden="true"></i></summary><ul class="people"><li><details class="bio"><summary><img src="https://flacso.edu.uy/wp-content/uploads/2025/07/valeria.oddeti-e1773674834457-300x300.jpeg?flacso_img_v=1773674805" alt="" width="56" height="56" loading="lazy"><span><strong>Mag. Valeria Odetti</strong><small></small></span><i class="bi bi-chevron-down chev" aria-hidden="true"></i></summary><div><p data-end="139" data-start="0">Magíster en Educación, Lenguajes y Medios. Coordinadora del Programa Educación a Distancia de FLACSO Argentina y de FLACSO Virtual Uruguay.</p>
+<p data-end="215" data-start="141">Coordinadora del Diploma en IA y Prácticas de Enseñanza de FLACSO Uruguay.</p>
+<p data-end="415" data-start="217">Doctoranda en Ciencias Humanas de la UNSAM, magíster en Educación, Lenguajes y Medios (UNSAM), especialista en Educación y Nuevas Tecnologías (FLACSO) y licenciada en Ciencias de la Educación (UBA).</p>
+<p data-end="546" data-start="417">Es asesora en temas de educación en línea en la universidad e investigadora en temáticas vinculadas a la inteligencia artificial.</p>
+<p data-end="662" data-start="548">Tesis doctoral: “El proceso didáctico asistido por inteligencia artificial generativa en docentes universitarios”.</p></div></details></li><li><details class="bio"><summary><img src="https://flacso.edu.uy/wp-content/uploads/2025/07/marcela-e1773674743354-300x300.jpeg?flacso_img_v=1773674707" alt="" width="56" height="56" loading="lazy"><span><strong>Esp. Marcela Ordiz</strong><small></small></span><i class="bi bi-chevron-down chev" aria-hidden="true"></i></summary><div><p>Especialista en Educación y Nuevas Tecnologías (FLACSO). Profesora en Ciencias de la Educación (UNER). Diplomada en Educación, Lenguajes y Medios (UNSAM), cursando la Maestría en Educación, Lenguajes y Medios. Técnica en Musicoterapia.<br>
+Docente del Diploma en IA y prácticas de enseñanza en FLACSO Uruguay<br>
+Coordinadora pedagógica en el Programa de Educación a Distancia de FLACSO Argentina<br>
+Investigadora en temas de IA y educación<br>
+Consultora del equipo pedagógico del Programa Tecnotecas para la Innovación Popular (Tip.ar) en la Agencia I+D+i.</p></div></details></li></ul></details></section>
+<section aria-labelledby="sobre"><h2 id="sobre">Sobre la propuesta</h2><div class="lead"><p><span><span>Dirigido a docentes en ejercicio o en formación de primaria, secundaria y educación superior, el diploma ofrece una mirada integral sobre la incorporación de herramientas de IA generativa al trabajo docente, combinando el desarrollo de habilidades prácticas con reflexión pedagógica, ética y contextualizada.</span></span></p>
+<p>La irrupción de la Inteligencia Artificial generativa en el ámbito educativo representa una transformación profunda de las formas en que se accede al conocimiento, se diseñan experiencias de enseñanza y se evalúan los aprendizajes. Herramientas como <span>ChatGPT</span>, <span>Gemini</span>, <span>Deepseek </span>o <span>Copilot </span>se han incorporado de manera vertiginosa al entorno digital de docentes y estudiantes, ofreciendo nuevas posibilidades pero también desafíos éticos, pedagógicos y profesionales que requieren una formación especializada para su aprovechamiento efectivo.</p>
+<p>Este diploma propone una <span>formación que combina el desarrollo de habilidades prácticas con una reflexión crítica sobre el lugar de la IA en la enseñanza</span>. A través de tres módulos estructurados, los participantes explorarán los fundamentos de la IA generativa y su potencial educativo, aprenderán a utilizarla como asistente pedagógico en la planificación, diseño y evaluación de propuestas didácticas, y analizarán las implicancias éticas y los desafíos que plantea su implementación en el nivel superior. <span>La formación culmina con un trabajo final práctico que promueve la aplicación contextualizada de los saberes adquiridos en la mejora concreta de una práctica de enseñanza propia</span>.</p>
+<p>El diploma se desarrolla en modalidad en línea durante <span>3 meses y medio, con una carga horaria total de 112 horas</span> que incluye actividades asincrónicas en plataforma virtual y cuatro encuentros sincrónicos distribuidos a lo largo del trayecto formativo. La propuesta combina el trabajo autónomo con instancias de intercambio, exploración práctica y reflexión crítica, promoviendo una construcción activa del conocimiento con énfasis en el análisis de la propia práctica docente y la experimentación directa con herramientas de Inteligencia Artificial generativa.</p></div>
+<details class="group"><summary><span class="doc-i"><i class="bi bi-laptop" aria-hidden="true"></i></span><span class="g"><strong>Modalidad de cursada</strong></span><i class="bi bi-chevron-down chev" aria-hidden="true"></i></summary><div class="body">En línea, con actividades asincrónicas en plataforma virtual y cuatro encuentros sincrónicos.</div></details><details class="group"><summary><span class="doc-i"><i class="bi bi-person-check" aria-hidden="true"></i></span><span class="g"><strong>Perfil de ingreso</strong></span><i class="bi bi-chevron-down chev" aria-hidden="true"></i></summary><div class="body">Dirigido a docentes en ejercicio o en formación de niveles medio y superior, con interés en integrar herramientas de Inteligencia Artificial generativa en sus prácticas de enseñanza, desde una perspectiva pedagógica, ética y situada.</div></details><details class="group"><summary><span class="doc-i"><i class="bi bi-mortarboard" aria-hidden="true"></i></span><span class="g"><strong>Perfil de egreso</strong></span><i class="bi bi-chevron-down chev" aria-hidden="true"></i></summary><div class="body">Al finalizar el diploma, los y las participantes serán capaces de:
+
+
+
+
+<ul>
+ 	<li>
+<ul>
+ 	<li>Comprender los fundamentos y aplicaciones de la IA generativa en contextos educativos.</li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul>
+ 	<li>
+<ul>
+ 	<li>Utilizar herramientas de IA generativa para diseñar, planificar y evaluar propuestas pedagógicas.</li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul>
+ 	<li>
+<ul>
+ 	<li>Formular instrucciones (prompts) efectivos para obtener resultados pertinentes a sus necesidades docentes.</li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul>
+ 	<li>
+<ul>
+ 	<li>Identificar las oportunidades y los riesgos del uso de IA en la educación desde una mirada ética y crítica.</li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul>
+ 	<li>
+<ul>
+ 	<li>Aplicar los conocimientos adquiridos en la mejora concreta de una práctica de enseñanza propia.</li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul>
+ 	<li>
+<ul>
+ 	<li>Contribuir al debate institucional y profesional sobre el rol de la IA en el ámbito educativo.</li>
+</ul>
+</li>
+</ul></div></details><details class="group"><summary><span class="doc-i"><i class="bi bi-list-check" aria-hidden="true"></i></span><span class="g"><strong>Requisitos de egreso</strong></span><i class="bi bi-chevron-down chev" aria-hidden="true"></i></summary><div class="body"><ul>
+ 	<li>
+<ul>
+ 	<li>La realización de las tres actividades obligatorias correspondientes a cada módulo.</li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul>
+ 	<li>
+<ul>
+ 	<li>Asistencia del 67% a los encuentros sincrónicos.</li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul>
+ 	<li>
+<ul>
+ 	<li>La presentación y aprobación del trabajo final integrado</li>
+</ul>
+</li>
+</ul></div></details></section>
+<section aria-labelledby="mas"><h2 id="mas">Más información</h2><div class="mores"><div class="more"><span class="doc-i"><i class="bi bi-award" aria-hidden="true"></i></span><h3>Trayectoria Académica</h3><p>Nuestra <strong>Facultad de Posgrados</strong> busca formar a sus estudiantes a nivel <strong>académico, profesional y laboral</strong>. Nos distinguen <strong>20 años de trayectoria</strong> a nivel nacional y más de <strong>65 años a nivel internacional</strong>. Además, más de <strong>7000 personas egresadas</strong> de FLACSO Uruguay trabajan en el ámbito público y privado.</p></div><div class="more"><span class="doc-i"><i class="bi bi-gear" aria-hidden="true"></i></span><h3>Gestión Académica</h3><p>Nos distingue un sistema de <strong>gestión académica eficiente y cercano</strong>, que acompaña de forma <strong>personalizada</strong> a cada estudiante y garantiza <strong>altos niveles de egreso, superiores al 90%</strong>.</p></div></div></section>
+</div>
+<aside class="side" aria-label="Preinscripción y contacto">
+<div><a class="btn" href="https://preinscripciones.flacso.edu.uy/oferta/diploma-en-ia-y-practicas-de-ensenanza/">Preinscribirme</a></div>
+<div class="side-contact"><h2>¿Dudas?</h2>
+<div class="who"><img src="https://flacso.edu.uy/wp-content/uploads/2026/08/captura-desde-2026-08-28-09-16-11-editado-240x300.png" alt=""><div><strong>Lanfang Li</strong><span>Asistente Académica</span></div></div>
+<ul><li><a href="mailto:iape@flacso.edu.uy"><i class="bi bi-envelope" aria-hidden="true"></i><span>iape@flacso.edu.uy</span></a></li>
+<li><a href="tel:+59824817459"><i class="bi bi-telephone" aria-hidden="true"></i><span>+598 2481 7459</span></a></li></ul></div>
+<a class="side-more" href="https://flacso.edu.uy/formacion/diplomas/diploma-en-ia-y-practicas-de-ensenanza/"><i class="bi bi-journal-text" aria-hidden="true"></i>Ver la propuesta completa</a>
+</aside>
+</div>
+</main>
+<a class="btn float" href="https://preinscripciones.flacso.edu.uy/oferta/diploma-en-ia-y-practicas-de-ensenanza/">Preinscribirme</a>
+<script>const f=document.querySelector('.float'),seen=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.isIntersecting?'add':'delete'](e.target));f.hidden=seen.size>0});
+document.querySelectorAll('main .btn').forEach(b=>io.observe(b));
+const r=document.getElementById('rail'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let pos=0,x=null,touching=false,last=0;
+const go=v=>{const h=r.querySelector('ul').offsetWidth;r.scrollLeft=pos=still.matches?v:((v%h)+h)%h};
+r.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.button)return;e.preventDefault();x=e.clientX;r.setPointerCapture(e.pointerId);r.classList.add('dragging')};
+r.onpointermove=e=>{if(x===null)return;go(r.scrollLeft+x-e.clientX);x=e.clientX};
+r.onlostpointercapture=()=>{x=null;r.classList.remove('dragging')};
+r.addEventListener('touchstart',()=>touching=true,{passive:true});
+r.ontouchend=r.ontouchcancel=()=>touching=false;
+requestAnimationFrame(function tick(t){const dt=Math.min(t-last,50);last=t;
+if(still.matches||touching||x!==null||r.matches(':hover,:focus-visible'))pos=r.scrollLeft;else go(pos+dt*.09);
+requestAnimationFrame(tick)});</script>
+</body></html>
