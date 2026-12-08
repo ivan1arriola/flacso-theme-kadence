@@ -105,14 +105,6 @@ function flacso_theme_carta_texts(string $anio, array $academic): array {
         'badge_iin' => $text('carta_badge_iin'),
         'badge_presenciales' => $text('carta_badge_presenciales'),
 
-        'pago_dolares' => $text('carta_pago_dolares'),
-        'pago_pesos' => $text('carta_pago_pesos'),
-        'vencimiento_cuotas' => $text('carta_vencimiento_cuotas'),
-        'titulo_exterior' => $text('carta_titulo_exterior'),
-        'titulo_sin_costo' => $text('carta_titulo_sin_costo'),
-        'envio_titulos' => $text('carta_envio_titulos'),
-        'financiacion_label' => $text('carta_financiacion_label'),
-
         'mas_info_titulo_seccion' => $text('carta_mas_info_section_title'),
         'mas_info_trayectoria_titulo' => $text('carta_mas_info_trayectoria_title'),
         'mas_info_trayectoria_html' => $text('carta_mas_info_trayectoria_html'),
@@ -346,6 +338,9 @@ function flacso_theme_get_carta_view(array $context): array {
 
         'hay_distintivos' => $textos['badge_mec'] !== '' || $textos['badge_apostilla'] !== '' || $textos['badge_red'] !== '',
         'textos' => $textos,
+        'info_practica' => function_exists('flacso_carta_info_items')
+            ? flacso_carta_info_items($post_id, ['{anio}' => $anio])
+            : [],
         'contacto' => $contacto,
         'carta_cta_titulo' => __('Comenzá el año cursando un posgrado en FLACSO Uruguay', 'flacso-uruguay'),
     ];

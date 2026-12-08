@@ -15,7 +15,11 @@ agregalos a EXTRA_ICONS.
 """
 import os, re, subprocess, sys
 
-EXTRA_ICONS = set()   # iconos usados solo desde contenido de WordPress
+# iconos usados solo desde contenido de WordPress
+# Los de «Información práctica de la carta» (FLACSO_Carta_Info::ICONS del plugin) se eligen en wp-admin.
+EXTRA_ICONS = set('''info-circle exclamation-circle currency-dollar currency-exchange credit-card calendar-check
+calendar-event clock award mortarboard shield-check file-earmark-text truck globe-americas envelope telephone
+chat-dots laptop geo-alt people book link-45deg'''.split())
 IGNORE = set()        # coincidencias `bi-*` que no son iconos
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_DIR = os.path.join(ROOT, 'assets/vendor/bootstrap-icons/font')

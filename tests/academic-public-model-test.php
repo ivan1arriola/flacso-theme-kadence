@@ -700,10 +700,8 @@ assert_same(true, strpos($carta_template, "carta_badge_presenciales") !== false,
 assert_same(false, strpos($carta_template, 'if ($mostrar_instancias_presenciales ||') !== false, "La bandera no debe convertir una modalidad virtual en híbrida");
 assert_same(true, strpos($carta_template, "Modalidad a confirmar") !== false, "Sin modalidad clara no se inventa cursada híbrida ni virtual");
 assert_same(true, strpos($carta_template, "carta_badge_red") !== false, "La carta usa la opción independiente de reconocimiento de red (regla en el plugin)");
-assert_same(true, strpos($carta_template, 'carta_envio_titulos') !== false && strpos($carta_template, "\$textos['envio_titulos']") !== false, "El texto de envío viene de los ajustes del plugin");
+assert_same(true, strpos($carta_template, 'flacso_carta_info_items') !== false, "La información práctica (envío y expedición del título) sale de los ítems del plugin");
 assert_same(false, strpos($carta_template, "USD 30") !== false, "La carta no publica tarifas fijas de envío");
-assert_same(true, strpos($carta_template, 'carta_titulo_exterior') !== false, "La expedición del título viene de los ajustes del plugin");
-assert_same(true, strpos($carta_template, "\$textos['titulo_exterior']") !== false && strpos($carta_template, "\$textos['titulo_sin_costo']") !== false, "La carta muestra la emisión del título con costo o sin costo según su regla");
 assert_same(true, strpos($carta_template, 'FLACSO_Carta_Settings::visible_text') !== false, "Los textos institucionales salen de FLACSO_Carta_Settings");
 assert_same(false, strpos($carta_template, 'if ($mostrar_expedicion)') !== false, "No puede condicionarse la expedición a una opción");
 assert_same(true, strpos($offer_template, "Apostillado de La Haya") !== false, "La página pública identifica por separado la titulación apostillada");
