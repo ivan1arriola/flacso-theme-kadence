@@ -879,6 +879,13 @@ $render_coordinador = static function ($docente_id, $rol = '') {
                                 <div class="contact">
                                     <div class="contact__head">
                                         <h3><?php esc_html_e('Más Información', 'flacso-uruguay'); ?></h3>
+                                        <p><?php echo esc_html(flacso_theme_info_request_lead(
+                                            $has_preinscription_cta,
+                                            function_exists('flacso_intro_con_articulo') ? flacso_intro_con_articulo($title) : $title,
+                                            !empty($instance['tabla_precio']),
+                                            !empty($academic['malla_curricular_url']),
+                                            !empty($instance['fecha_inicio']) || !empty($academic['calendario_pdf_url'])
+                                        )); ?></p>
                                     </div>
                                     <div class="contact__body">
                                         <?php
@@ -1089,7 +1096,9 @@ $render_coordinador = static function ($docente_id, $rol = '') {
                     <nav class="flacso-mobile-actions" aria-label="<?php esc_attr_e('Acciones de la Oferta Académica', 'flacso-uruguay'); ?>">
                         <button type="button" class="flacso-mobile-actions__info" aria-expanded="false" aria-controls="flacso-oa-consulta">
                             <svg class="flacso-mobile-actions__info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                            <?php esc_html_e('Más Información', 'flacso-uruguay'); ?>
+                            <?php echo esc_html($has_preinscription_cta && !empty($instance['tabla_precio'])
+                                ? __('Ver costos e info', 'flacso-uruguay')
+                                : __('Más Información', 'flacso-uruguay')); ?>
                         </button>
                         <?php if ($has_preinscription_cta) : ?>
                             <a class="flacso-mobile-actions__register" href="<?php echo esc_url($preinscripcion_url); ?>" data-flacso-preinscription-cta="1">
