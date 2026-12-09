@@ -1,5 +1,10 @@
 /* Carta de oferta académica. Referencia: docs/diseno/carta/. */
 
+/* Kadence separa .content-area del encabezado por debajo del escritorio; la portada va pegada. */
+.content-area.flacso-carta-virtual {
+    margin-block: 0;
+}
+
 .flacso-carta-virtual {
     --fc-brand: var(--global-palette1);
     --fc-brand-contrast: var(--global-palette9);
