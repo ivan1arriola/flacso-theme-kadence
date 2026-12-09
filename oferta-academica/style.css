@@ -2284,6 +2284,7 @@
 
 .flacso-oferta-responsive .badge-open {
     /* El verde de campaña con texto blanco da 2,5:1; mezclado con el azul oscuro supera 4,5:1. */
+    background: var(--global-palette3);
     background: color-mix(in srgb, var(--campaign-green) 60%, var(--global-palette3));
     color: #fff;
 }

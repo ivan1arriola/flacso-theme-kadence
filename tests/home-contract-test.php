@@ -240,6 +240,7 @@ check(strpos($css, '@font-face') === false && strpos($css, '.ttf') === false, 'f
 check(!is_dir($root . '/assets/fonts/roboto'), 'los 4 archivos TTF locales de Roboto se eliminaron');
 $about_tpl = (string) file_get_contents($root . '/template-parts/home/about.php');
 check(strpos($about_tpl, '/assets/img/logo-flacso-claro.png') !== false && strpos($about_tpl, 'wp-content/uploads') === false, 'about.php carga el logo local del tema');
+check(strpos($about_tpl, 'text-align') !== false && strpos($about_tpl, 'justify') !== false && strpos($about_tpl, 'preg_replace') !== false, 'about.php quita el justificado en línea del contenido guardado');
 check(is_file($root . '/assets/img/logo-flacso-claro.png'), 'existe assets/img/logo-flacso-claro.png');
 $featured_js = (string) file_get_contents($root . '/assets/js/featured-images.js');
 check(strpos($featured_js, 'observer.disconnect()') !== false, 'featured-images.js desconecta el MutationObserver tras load');

@@ -96,10 +96,13 @@
     }
 
     // Mientras corre la transición de visibility, focus() no hace nada: se reintenta hasta que el botón se vea.
-    function focusWhenVisible(element, tries) {
+    // stillWanted evita seguir reintentando si el panel cambió de estado mientras tanto (abrir y cerrar rápido).
+    function focusWhenVisible(element, tries, stillWanted) {
         element.focus({preventScroll: true});
         if (document.activeElement !== element && tries > 0) {
-            setTimeout(function() { focusWhenVisible(element, tries - 1); }, 40);
+            setTimeout(function() {
+                if (stillWanted()) focusWhenVisible(element, tries - 1, stillWanted);
+            }, 40);
         }
     }
 
@@ -138,7 +141,7 @@
         setClosedAccessibility();
         restoreBody();
         if (focusBack !== false && returnFocus && returnFocus.isConnected) {
-            focusWhenVisible(returnFocus, 10);
+            focusWhenVisible(returnFocus, 10, function() { return !isOpen; });
         }
         if (historyEntry) {
             historyEntry = false;
@@ -183,7 +186,7 @@
         showInTopLayer();
         openButton.setAttribute('aria-expanded', 'true');
         aside.scrollTop = 0;
-        focusWhenVisible(closeButton, 10);
+        focusWhenVisible(closeButton, 10, function() { return isOpen; });
     }
 
     function syncMode() {

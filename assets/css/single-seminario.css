@@ -1400,6 +1400,8 @@
 
         .seminario-hero-media-wrap {
             width: min(100%, 520px);
+            /* El título va antes que la imagen: así no queda bajo la barra fija de preinscripción. */
+            order: 1;
         }
 
         .seminario-hero-media {
