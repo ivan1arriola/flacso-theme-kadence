@@ -31,7 +31,7 @@ f0_check(flacso_child_demote_content_h1('<h2>A</h2><h3>B</h3>') === '<h2>A</h2><
 
 // 3) Espacio para la barra fija.
 $css = str_replace("\r\n", "\n", (string) file_get_contents($root . '/oferta-academica/style.css'));
-f0_check(preg_match('/body:has\(\.flacso-mobile-sheet-ready\)\s*\{[^}]*padding-bottom:\s*calc\(/', $css) === 1, 'el espacio de la barra fija se reserva en body (el pie no queda tapado)');
+f0_check(preg_match('/body:has\(\.flacso-mobile-sheet-ready\)\s*\{[^}]*padding-bottom:\s*var\(--oa-bar-height,\s*calc\(/', $css) === 1, 'el espacio de la barra fija se reserva en body (el pie no queda tapado)');
 $post_css = str_replace("
 ", "
 ", (string) file_get_contents($root . '/assets/css/single-post.css'));

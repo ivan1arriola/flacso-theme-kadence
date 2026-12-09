@@ -133,7 +133,7 @@
 }
 
 .flacso-seminarios-page .seminarios-btn--primary:hover {
-    background: #0b95d1;
+    background: var(--global-palette3);
 }
 
 .flacso-seminarios-page .seminarios-btn--ghost:hover {
@@ -700,7 +700,8 @@
 }
 
 .flacso-seminarios-page .seminarios-contacto .seminarios-btn--primary {
-    background: var(--seminario-sky);
+    background: var(--global-palette9);
+    color: var(--global-palette1);
 }
 
 .flacso-seminarios-page .seminarios-contacto .seminarios-btn--ghost {
@@ -861,7 +862,7 @@
     --seminario-primary: #163a72;
     --seminario-primary-rgb: 22, 58, 114;
     --seminario-dark: #0e2d5c;
-    --seminario-sky: #278c3b;
+    --seminario-sky: var(--global-palette1);
     --seminario-warning: #fed022;
     --seminario-bg: #f6f8fb;
     --seminario-text: #172b4d;
@@ -1146,7 +1147,7 @@
 }
 
 .flacso-seminarios-page .seminario-card__cta {
-    color: #278c3b;
+    color: var(--seminario-sky);
     font-weight: 800;
 }
 

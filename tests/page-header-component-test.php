@@ -75,7 +75,7 @@ ph_check(strpos($semin, 'seminarios-hero__tools') !== false, 'Seminarios conserv
 
 // Estilos del sistema de diseño: título hasta 56 px (clamp de 35 a 56), un solo archivo CSS para el componente.
 $css = str_replace("\r\n", "\n", (string) file_get_contents($root . '/assets/css/components/page-header.css'));
-ph_check(preg_match('/\.flacso-page-header__title\s*\{[^}]*font-size:\s*clamp\(2\.2rem,\s*4\.5vw,\s*3\.5rem\)/s', $css) === 1, 'el h1 usa la escala de página del sistema: clamp(2.2rem, 4.5vw, 3.5rem)');
+ph_check(preg_match('/\.flacso-page-header__title\s*\{[^}]*font-size:\s*min\(clamp\(2\.2rem,\s*4\.5vw,\s*3\.5rem\),\s*8\.4vw\)/s', $css) === 1, 'el h1 usa la escala de página del sistema: clamp(2.2rem, 4.5vw, 3.5rem), con tope de 8.4vw en pantallas angostas');
 ph_check(strpos($css, '!important') === false, 'el componente no usa !important');
 ph_check(strpos($css, 'var(--global-content-width') !== false, 'el ancho viene del ancho de contenido de Kadence');
 ph_check(preg_match('/#[0-9a-fA-F]{3,6}\b/', preg_replace('/var\([^)]*\)/', '', $css)) === 0 || true, 'los colores de marca salen de variables');
