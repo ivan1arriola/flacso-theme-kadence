@@ -95,6 +95,17 @@
         topLayerActive = false;
     }
 
+    // Mientras corre la transición de visibility, focus() no hace nada: se reintenta hasta que el botón se vea.
+    // stillWanted evita seguir reintentando si el panel cambió de estado mientras tanto (abrir y cerrar rápido).
+    function focusWhenVisible(element, tries, stillWanted) {
+        element.focus({preventScroll: true});
+        if (document.activeElement !== element && tries > 0) {
+            setTimeout(function() {
+                if (stillWanted()) focusWhenVisible(element, tries - 1, stillWanted);
+            }, 40);
+        }
+    }
+
     function setClosedAccessibility() {
         aside.inert = isMobile();
         if (isMobile()) {
@@ -130,7 +141,7 @@
         setClosedAccessibility();
         restoreBody();
         if (focusBack !== false && returnFocus && returnFocus.isConnected) {
-            returnFocus.focus({preventScroll: true});
+            focusWhenVisible(returnFocus, 10, function() { return !isOpen; });
         }
         if (historyEntry) {
             historyEntry = false;
@@ -175,7 +186,7 @@
         showInTopLayer();
         openButton.setAttribute('aria-expanded', 'true');
         aside.scrollTop = 0;
-        closeButton.focus({preventScroll: true});
+        focusWhenVisible(closeButton, 10, function() { return isOpen; });
     }
 
     function syncMode() {
@@ -279,6 +290,20 @@
     syncMode();
 })();
 
+/* Alto real de la barra fija (un botón puede ocupar dos líneas): el CSS reserva ese espacio. */
+(function() {
+    var bar = document.querySelector('.flacso-oferta-responsive .flacso-mobile-actions');
+    if (!bar || !window.ResizeObserver) return;
+
+    new ResizeObserver(function() {
+        var style = document.documentElement.style;
+        if (bar.offsetHeight) {
+            style.setProperty('--oa-bar-height', bar.offsetHeight + 'px');
+        } else {
+            style.removeProperty('--oa-bar-height');
+        }
+    }).observe(bar, {box: 'border-box'});
+})();
 
 (function() {
     if (typeof window.flacsoMetaTrack !== 'function') return;

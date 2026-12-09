@@ -41,4 +41,9 @@ foreach (['/oferta-academica/page.php', '/template-parts/carta/cta.php'] as $f) 
 foreach (['Preinscripción %s', 'Iniciar preinscripción', 'Formulario de Preinscripción', 'Abrir formulario de preinscripción'] as $vieja) {
     bar_check(strpos($labels, $vieja) === false, 'el llamado a preinscribirse dice «Preinscribirme», no «' . $vieja . '»');
 }
+// El espacio reservado sigue el alto real de la barra, y el desplazamiento al foco se define en el elemento que hace scroll.
+$js = (string) file_get_contents($root . '/oferta-academica/script.js');
+bar_check(strpos($js, "setProperty('--oa-bar-height'") !== false, 'script.js publica el alto real de la barra en --oa-bar-height');
+bar_check(preg_match('/body:has\(\.flacso-mobile-sheet-ready\)\s*\{[^}]*padding-bottom:\s*var\(--oa-bar-height,/', $css) === 1, 'el padding inferior de body usa --oa-bar-height');
+bar_check(preg_match('/html:has\(\.flacso-mobile-sheet-ready\)\s*\{[^}]*scroll-padding-bottom:\s*calc\(var\(--oa-bar-height,/', $css) === 1, 'scroll-padding-bottom está en html, que es quien hace scroll');
 echo "OK barra fija inferior en móvil\n";

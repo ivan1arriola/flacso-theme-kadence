@@ -2283,7 +2283,9 @@
 }
 
 .flacso-oferta-responsive .badge-open {
-    background: var(--campaign-green);
+    /* El verde de campaña con texto blanco da 2,5:1; mezclado con el azul oscuro supera 4,5:1. */
+    background: var(--global-palette3);
+    background: color-mix(in srgb, var(--campaign-green) 60%, var(--global-palette3));
     color: #fff;
 }
 
@@ -3065,7 +3067,7 @@
 .flacso-oferta-responsive .flacso-oa-aside-person__info small {
     display: block;
     margin-top: 2px;
-    color: #6f7f93;
+    color: var(--global-palette5);
     font-size: 0.75rem;
     line-height: 1.3;
 }
@@ -3175,7 +3177,7 @@
 .flacso-oferta-responsive .contact__body textarea,
 .flacso-oferta-responsive .contact__body select {
     background: #f8fafc !important;
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid var(--global-palette5) !important;
     border-radius: 10px !important;
     color: #1e293b !important;
     font-size: 0.92rem !important;
@@ -4955,11 +4957,11 @@
     }
 
     body:has(.flacso-mobile-sheet-ready) {
-        padding-bottom: calc(83px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: var(--oa-bar-height, calc(96px + env(safe-area-inset-bottom, 0px)));
     }
 
-    .flacso-oferta-responsive.flacso-mobile-sheet-ready {
-        scroll-padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+    html:has(.flacso-mobile-sheet-ready) {
+        scroll-padding-bottom: calc(var(--oa-bar-height, calc(96px + env(safe-area-inset-bottom, 0px))) + 16px);
     }
 
     .flacso-oferta-responsive.flacso-mobile-sheet-ready .flacso-mobile-actions {

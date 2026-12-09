@@ -240,6 +240,10 @@ check(strpos($css, '@font-face') === false && strpos($css, '.ttf') === false, 'f
 check(!is_dir($root . '/assets/fonts/roboto'), 'los 4 archivos TTF locales de Roboto se eliminaron');
 $about_tpl = (string) file_get_contents($root . '/template-parts/home/about.php');
 check(strpos($about_tpl, '/assets/img/logo-flacso-claro.png') !== false && strpos($about_tpl, 'wp-content/uploads') === false, 'about.php carga el logo local del tema');
+if (preg_match("/preg_replace\('([^']+)'/", $about_tpl, $m)) {
+    $limpio = preg_replace($m[1], '', '<p style="text-align: justify !important;">a</p><p style="color:red;text-align:JUSTIFY">b</p><p style="text-align:center">c</p>');
+    check(stripos($limpio, 'justify') === false && strpos($limpio, 'text-align:center') !== false && strpos($limpio, '!important') === false, 'about.php quita el justificado en línea y respeta otras alineaciones');
+} else { check(false, 'about.php quita el justificado en línea'); }
 check(is_file($root . '/assets/img/logo-flacso-claro.png'), 'existe assets/img/logo-flacso-claro.png');
 $featured_js = (string) file_get_contents($root . '/assets/js/featured-images.js');
 check(strpos($featured_js, 'observer.disconnect()') !== false, 'featured-images.js desconecta el MutationObserver tras load');

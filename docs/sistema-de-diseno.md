@@ -50,7 +50,7 @@ Los roles visuales de tarjetas y navegación pueden usar un paso menor sin cambi
 |---|---|
 | Ancho | `--flacso-w-general: var(--global-content-width, 1180px)`; `--flacso-w-lectura: min(1080px, var(--flacso-w-general))`; margen lateral único |
 | Color | marca = `palette1`, acento = `palette2`, oscuro = `palette3`, texto = `palette4`, secundario = `palette5`, fondo claro = `palette8`, blanco = `palette9`; estados ok, aviso y error como tokens |
-| Tipografía | familia heredada de Kadence (sin Inter ni Arial fijos); H1 de portada, H1 de página (`clamp(2.2rem, 4.5vw, 3.5rem)`), H2, H3 y cuerpo con una escala única |
+| Tipografía | familia heredada de Kadence (sin Inter ni Arial fijos); H1 de portada, H1 de página (`min(clamp(2.2rem, 4.5vw, 3.5rem), 8.4vw)`), H2, H3 y cuerpo con una escala única |
 | Radio | 8, 12, 16, 22 y pastilla (999) |
 | Sombra | pequeña, media (`--flacso-shadow-card`) y grande |
 | Foco | anillo de dos tonos de `style.css` (azul `palette1` y franja blanca): ya vigente |

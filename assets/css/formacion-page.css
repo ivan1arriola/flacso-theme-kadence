@@ -537,6 +537,8 @@
     font-size: 0.92rem;
     line-height: 1.2;
     font-weight: 750;
+    /* Con el espaciado de texto ampliado (WCAG 1.4.12) «Especializaciones» no entra en su columna. */
+    overflow-wrap: anywhere;
 }
 
 .flacso-formacion-nav__count {
@@ -882,16 +884,28 @@
     }
 }
 
+/* La imagen de la tarjeta mide entre 106 y 140 px: la etiqueta en mayúsculas no entra. */
+@media (max-width: 420px) {
+    .flacso-formacion-card__badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.2rem 0.15rem;
+        left: 0.15rem;
+        top: 0.35rem;
+        max-width: calc(100% - 0.3rem);
+        overflow-wrap: anywhere;
+        text-transform: none;
+        letter-spacing: 0;
+    }
+
+    .flacso-formacion-card--accented .flacso-formacion-card__badge {
+        padding-left: 0.4rem;
+    }
+}
+
 @media (max-width: 370px) {
     .flacso-formacion-card {
         grid-template-columns: minmax(0, 39%) minmax(0, 61%);
-    }
-
-    .flacso-formacion-card__badge {
-        font-size: 0.75rem;
-        padding: 0.2rem 0.4rem;
-        left: 0.35rem;
-        top: 0.35rem;
     }
 
     .flacso-formacion-card__body {
