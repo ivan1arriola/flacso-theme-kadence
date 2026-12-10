@@ -760,7 +760,6 @@ $main_content_cards = $build_main_content_cards($main_content_html);
                                             $has_preinscription_cta,
                                             function_exists('flacso_intro_con_articulo') ? flacso_intro_con_articulo($title) : $title,
                                             !empty($instance['tabla_precio']),
-                                            !empty($academic['malla_curricular_url']),
                                             !empty($instance['fecha_inicio']) || !empty($academic['calendario_pdf_url'])
                                         )); ?></p>
                                     </div>

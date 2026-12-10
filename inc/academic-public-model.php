@@ -1063,16 +1063,15 @@ function flacso_theme_format_modality($modality): string {
 }
 
 /**
- * Frase sobre el formulario de más información: promete solo lo que la oferta tiene cargado.
+ * Frase sobre el formulario de más información: promete solo lo que llega por correo: la malla ya está en la página de la oferta, así que no se menciona.
  */
-function flacso_theme_info_request_lead(bool $open, string $offer_phrase, bool $has_prices, bool $has_plan, bool $has_dates): string {
+function flacso_theme_info_request_lead(bool $open, string $offer_phrase, bool $has_prices, bool $has_dates): string {
     if (!$open) {
         return 'Las preinscripciones no están abiertas por el momento. Podés dejarnos tus datos.';
     }
 
     $items = array_merge(
         $has_prices ? ['los costos', 'las formas de pago'] : [],
-        $has_plan ? ['el plan de estudios'] : [],
         $has_dates ? ['las fechas'] : []
     );
     $last = array_pop($items);
