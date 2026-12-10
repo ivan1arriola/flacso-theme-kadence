@@ -31,7 +31,7 @@ function flacso_child_register_kadence_compat( $wp_customize ): void {
         'flacso_kadence_compat',
         array(
             'title'       => __( 'Integración con Kadence', 'kadence-child-flacso' ),
-            'description' => __( 'Los colores, las fuentes y los botones usan las opciones globales de Kadence. Podés activar también los constructores nativos de cabecera y pie. Aviso de accesibilidad: el texto atenuado usa la paleta 5 de Kadence; mantené al menos 4,5:1 de contraste sobre blanco (#7a8696 da 3,7:1 y no alcanza; #64748b da 4,8:1).', 'kadence-child-flacso' ),
+            'description' => __( 'Los CTA institucionales usan la paleta de Kadence: fondo palette2, texto palette3, borde y foco palette1, halo palette9. Ajustá esos roles en Personalizar → Colores y fuentes → Paleta. El texto se adapta al fondo con contrast-color() en navegadores compatibles; en otros se usa palette3. Antes de cambiar la paleta, comprobá al menos 4,5:1 en texto y 3:1 en bordes y foco; el tema no valida cada combinación. El texto atenuado usa palette5; mantené al menos 4,5:1 sobre blanco. También podés activar los constructores nativos de cabecera y pie.', 'kadence-child-flacso' ),
             'priority'    => 32,
         )
     );

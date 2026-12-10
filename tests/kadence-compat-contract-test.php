@@ -39,7 +39,9 @@ bridge_check( isset( $customizer->sections['flacso_kadence_compat'] ), 'sección
 bridge_check( isset( $customizer->controls['flacso_use_kadence_chrome'] ), 'opción reversible disponible' );
 bridge_check( $customizer->settings['flacso_use_kadence_chrome']['default'] === false, 'el modo nativo requiere activación' );
 $section_help = $customizer->sections['flacso_kadence_compat']['description'];
-bridge_check( strpos( $section_help, 'paleta 5' ) !== false && strpos( $section_help, '4,5:1' ) !== false, 'el Customizer advierte el contraste mínimo del texto atenuado' );
+bridge_check( strpos( $section_help, 'palette5' ) !== false && strpos( $section_help, '4,5:1' ) !== false, 'el Customizer advierte el contraste mínimo del texto atenuado' );
+bridge_check( strpos( $section_help, 'palette2' ) !== false && strpos( $section_help, 'palette3' ) !== false && strpos( $section_help, 'palette1' ) !== false && strpos( $section_help, 'palette9' ) !== false, 'el Customizer documenta los roles de color CTA y foco' );
+bridge_check( strpos( $section_help, 'el tema no valida cada combinación' ) !== false, 'el Customizer advierte que las paletas editadas requieren comprobación de contraste' );
 
 $header = file_get_contents( $root . '/header.php' );
 $footer = file_get_contents( $root . '/footer.php' );
@@ -51,15 +53,41 @@ bridge_check( strpos( $footer, "get_template_directory() . '/footer.php'" ) !== 
 $base = file_get_contents( $root . '/style.css' );
 $chrome = file_get_contents( $root . '/assets/css/site-chrome.css' );
 $home = file_get_contents( $root . '/assets/css/front-page.css' );
+$offer = file_get_contents( $root . '/oferta-academica/style.css' );
 bridge_check( strpos( $base, 'var(--global-palette1' ) !== false, 'paleta Kadence aplicada a tokens base' );
+bridge_check( strpos( $base, '--flacso-color-cta-background: var(--global-palette2)' ) !== false && strpos( $base, '--flacso-color-cta-foreground: var(--global-palette3)' ) !== false, 'los roles semánticos del CTA derivan de palette2 y palette3' );
+bridge_check( strpos( $base, '--flacso-color-cta-border: var(--global-palette1)' ) !== false && strpos( $base, '--flacso-color-focus-halo: var(--global-palette9)' ) !== false, 'el borde y el halo de foco derivan de palette1 y palette9' );
+bridge_check( strpos( $base, 'contrast-color(var(--flacso-color-cta-background))' ) !== false, 'el texto se adapta a cambios de fondo en navegadores compatibles' );
 bridge_check( strpos( $chrome, 'var(--global-content-width' ) !== false, 'ancho institucional de Kadence' );
 // Los CTA de marca (cabecera y hero) siguen la paleta global de Kadence (palette2, amarillo), no el botón de Kadence (verde, de los formularios).
 bridge_check( strpos( $chrome, 'var(--global-palette2' ) !== false, 'el CTA de cabecera usa el acento de la paleta Kadence' );
 bridge_check( strpos( $chrome, 'palette-btn' ) === false, 'la cabecera no depende del botón de Kadence' );
 bridge_check( strpos( $home, 'var(--global-body-font-family' ) !== false, 'la portada usa la fuente base Kadence' );
 bridge_check( strpos( $home, 'var(--global-heading-font-family' ) !== false, 'la portada usa títulos Kadence' );
-bridge_check( strpos( $home, 'var(--global-palette2' ) !== false, 'el CTA del hero usa el acento de la paleta Kadence' );
+bridge_check( strpos( $home, 'var(--flacso-color-cta-background)' ) !== false, 'el CTA del hero usa el token semántico de acento' );
 bridge_check( strpos( $home, 'palette-btn' ) === false, 'la portada no depende del botón de Kadence' );
+$home_primary = '';
+if ( preg_match( '/\.flacso-home \.primary\{([^}]*)\}/', $home, $primary_match ) ) {
+    $home_primary = $primary_match[1];
+}
+bridge_check( $home_primary !== '' && strpos( $home_primary, 'var(--flacso-color-cta-background)' ) !== false && strpos( $home_primary, '#' ) === false, 'el CTA primario de portada usa tokens sin colores fijos' );
+$home_cta = '';
+if ( preg_match( '/\.flacso-home \.hero-cta\s*\{([^}]*)\}/', $home, $cta_match ) ) {
+    $home_cta = $cta_match[1];
+}
+bridge_check( $home_cta !== '' && strpos( $home_cta, 'var(--flacso-color-cta-background)' ) !== false && strpos( $home_cta, 'var(--flacso-color-cta-border)' ) !== false, 'el CTA de portada consume los roles semánticos' );
+bridge_check( strpos( $home_cta, '#' ) === false, 'el CTA de portada no contiene colores fijos' );
+bridge_check( strpos( $offer, 'var(--flacso-color-cta-background)' ) !== false && strpos( $offer, 'var(--flacso-color-cta-border)' ) !== false && strpos( $offer, 'var(--flacso-color-cta-foreground)' ) !== false, 'los CTA de ficha consumen los roles semánticos' );
+$offer_primary = '';
+if ( preg_match( '/\.flacso-oferta-responsive \.btn--primary\s*\{([^}]*)\}/', $offer, $primary_match ) ) {
+    $offer_primary = $primary_match[1];
+}
+$offer_hero = '';
+if ( preg_match( '/\.flacso-oferta-responsive \.flacso-academic-hero__cta:visited\s*\{([^}]*)\}/', $offer, $hero_match ) ) {
+    $offer_hero = $hero_match[1];
+}
+bridge_check( $offer_primary !== '' && strpos( $offer_primary, 'var(--flacso-color-cta-background)' ) !== false && strpos( $offer_primary, '#' ) === false, 'el CTA final de ficha hereda roles sin colores fijos' );
+bridge_check( $offer_hero !== '' && strpos( $offer_hero, 'var(--flacso-color-cta-border)' ) !== false && strpos( $offer_hero, '#' ) === false, 'el CTA principal de ficha no depende del color de la oferta ni de hexes' );
 bridge_check( ! flacso_child_modular_typography_enabled(), 'la escala nueva es reversible y no cambia el sitio sin activación' );
 bridge_check( isset( $customizer->settings['flacso_modular_typography'] ), 'control para la escala modular' );
 $font = array( 'size' => array( 'desktop' => 16, 'tablet' => 15, 'mobile' => 14 ), 'family' => 'Roboto', 'color' => 'palette4', 'weight' => '700' );
