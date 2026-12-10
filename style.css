@@ -13,11 +13,17 @@ Updated: 2026-08-23 12:50:00
 */
 
 :root {
-    --flacso-color-primary: var(--global-palette1, #163970);
-    --flacso-color-primary-dark: var(--global-palette3, #051938);
+    --flacso-color-primary: var(--global-palette1);
+    --flacso-color-primary-dark: var(--global-palette3);
     --flacso-color-accent: var(--global-palette2, #fcd116);
     --flacso-color-text: var(--global-palette4, #1f2937);
     --flacso-color-muted: var(--global-palette5, #64748b);
+    --flacso-color-cta-background: var(--global-palette2);
+    --flacso-color-cta-foreground: var(--global-palette3);
+    --flacso-color-cta-border: var(--global-palette1);
+    --flacso-color-cta-info-background: var(--global-palette9);
+    --flacso-color-cta-info-foreground: var(--global-palette3);
+    --flacso-color-focus-halo: var(--global-palette9);
     --flacso-color-surface: var(--global-palette9, #ffffff);
     --flacso-color-background: var(--global-palette8, #f8fafc);
     --flacso-radius-sm: 0.5rem;
@@ -27,13 +33,39 @@ Updated: 2026-08-23 12:50:00
     --flacso-content-width: var(--global-content-width, 1200px);
 }
 
+@supports (color: color-mix(in srgb, red, blue)) {
+    :root {
+        --flacso-color-cta-info-background: color-mix(in srgb, var(--flacso-color-cta-border) 9%, var(--global-palette9));
+    }
+}
+
+@supports (color: contrast-color(red)) {
+    :root {
+        --flacso-color-cta-foreground: contrast-color(var(--flacso-color-cta-background));
+        --flacso-color-cta-info-foreground: contrast-color(var(--flacso-color-cta-info-background));
+    }
+}
+
 .site .btn:focus-visible,
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-    /* Anillo de dos tonos: azul (palette1) sobre fondo claro y franja blanca sobre fondo oscuro. */
     /* .btn va aparte porque Bootstrap le quita el contorno con más especificidad que :where(). */
     outline: 3px solid var(--flacso-color-primary);
     outline-offset: 3px;
-    box-shadow: 0 0 0 3px #fff;
+    box-shadow: 0 0 0 3px var(--flacso-color-focus-halo);
+}
+
+body.hide-focus-outline :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--flacso-color-primary);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--flacso-color-focus-halo);
+}
+
+@media (forced-colors: active) {
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible,
+    body.hide-focus-outline :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline-color: Highlight;
+        box-shadow: none;
+    }
 }
 
 /*

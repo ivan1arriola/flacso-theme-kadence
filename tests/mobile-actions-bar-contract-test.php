@@ -19,8 +19,9 @@ function bar_rule(string $css, string $selector): string {
 
 $bar = bar_rule($css, '.flacso-oferta-responsive.flacso-mobile-sheet-ready .flacso-mobile-actions');
 bar_check($bar !== '', 'existe la regla de la barra fija');
-bar_check(preg_match('/border-top:\s*[3-9]px solid var\(--oa-brand\)/', $bar) === 1, 'el borde superior es grueso y usa el color de la oferta');
-bar_check(preg_match('/background:\s*#fff\s*;/', $bar) === 1, 'el fondo es sólido (sin transparencia)');
+bar_check(preg_match('/border-top:\s*[3-9]px solid var\(--flacso-color-cta-border\)/', $bar) === 1, 'el borde superior usa el color institucional de Kadence');
+bar_check(preg_match('/background:\s*var\(--global-palette9\)\s*;/', $bar) === 1, 'el fondo sólido usa palette9');
+bar_check(strpos($bar, 'color-mix(in srgb, var(--flacso-color-cta-border)') !== false, 'la sombra deriva del color institucional configurado');
 bar_check(strpos($bar, 'backdrop-filter') === false, 'no usa desenfoque de fondo (la barra no se confunde con el contenido)');
 bar_check(preg_match('/box-shadow:\s*0 -(1[2-9]|[2-9]\d)px/', $bar) === 1, 'la sombra superior es marcada');
 bar_check(preg_match('/align-items:\s*stretch/', $bar) === 1, 'los dos botones tienen el mismo alto');
@@ -28,6 +29,16 @@ bar_check(preg_match('/align-items:\s*stretch/', $bar) === 1, 'los dos botones t
 $botones = bar_rule($css, ".flacso-oferta-responsive .flacso-mobile-actions__info,\n    .flacso-oferta-responsive .flacso-mobile-actions__register");
 bar_check(preg_match('/min-height:\s*(5[6-9]|[6-9]\d)px/', $botones) === 1, 'los botones miden al menos 56px');
 bar_check(preg_match('/font-size:\s*clamp\(1rem,/', $botones) === 1, 'el texto de los botones es de al menos 1rem (16px)');
+bar_check(strpos($botones, 'var(--flacso-color-cta-border)') !== false, 'el borde de ambos botones sigue la paleta Kadence');
+
+$info = bar_rule($css, '.flacso-oferta-responsive .flacso-mobile-actions__info');
+$register = bar_rule($css, '.flacso-oferta-responsive .flacso-mobile-actions__register:visited');
+bar_check(strpos($info, 'var(--flacso-color-cta-info-background)') !== false && strpos($info, 'var(--flacso-color-cta-info-foreground)') !== false, 'el botón informativo usa roles configurables');
+bar_check(strpos($register, 'var(--flacso-color-cta-background)') !== false && strpos($register, 'var(--flacso-color-cta-foreground)') !== false, 'Preinscribirme usa los roles configurables de CTA');
+bar_check(strpos($bar, '#') === false && strpos($info, '#') === false && strpos($register, '#') === false, 'la barra móvil y sus botones no contienen colores fijos');
+
+bar_check(preg_match('/html:has\([^{}]*flacso-mobile-sheet-ready[^{}]*\)\s*\{[^}]*scroll-padding-bottom:\s*calc\(var\(--oa-bar-height,[^}]*safe-area-inset-bottom/s', $css) === 1, 'el scroll padding del foco pertenece al viewport, sigue el alto de la barra y contempla el área segura');
+bar_check(!preg_match('/\.flacso-oferta-responsive\.flacso-mobile-sheet-ready\s*\{\s*scroll-padding-bottom/s', $css), 'el scroll padding no queda limitado al componente');
 
 // Ninguna regla para pantallas angostas debe volver a achicar el texto por debajo de 16px.
 bar_check(!preg_match('/@media \(max-width: 385px\)\s*\{[^@]*?flacso-mobile-actions[^}]*font-size/s', $css), 'ningún bloque de pantallas angostas fija un tamaño de texto menor');

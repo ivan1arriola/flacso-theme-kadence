@@ -1,6 +1,6 @@
 # Sistema de diseño de FLACSO Uruguay (tema hijo de Kadence)
 
-**Estado:** decisiones del dueño vigentes desde el 22 de noviembre de 2026. Los tokens y los componentes de este documento **todavía no están implementados**: se construyen por pasos (ver «Ejecución»). Hasta entonces, este documento es la regla para todo cambio nuevo de interfaz.
+**Estado:** decisiones del dueño vigentes desde el 22 de noviembre de 2026. Los tokens y componentes se migran por pasos. El mapeo semántico de CTA y foco ya está implementado en la portada y la ficha de oferta; las demás familias siguen pendientes. Hasta completar la migración, este documento es la regla para todo cambio nuevo de interfaz.
 
 ## Por qué existe
 
@@ -42,6 +42,8 @@ La fuente de verdad es **Personalizar → Colores y fuentes → Tipografía → 
 
 Los roles visuales de tarjetas y navegación pueden usar un paso menor sin cambiar el nivel semántico HTML. Familia y color siguen bajo Kadence. No introducir grosores nuevos. Los controles H1–H6 nativos son compuestos y se ocultan al activar el modo (recargar el Personalizador); para editar sus otras propiedades, desactivar temporalmente el modo. La fuente base permanece editable; los tamaños y pesos derivados son calculados. 
 
+Los CTA institucionales reutilizan la paleta nativa de Kadence; no agregan selectores de color propios. La pareja de texto y fondo se adapta con `contrast-color()` en navegadores compatibles y usa `palette3` como alternativa. La paleta medida actualmente supera 4,5:1 para el texto y 3:1 para borde y foco; después de cambiarla, hay que comprobar esos mínimos en el Personalizador.
+
 **U1 — primera entrega:** puente de opciones nativas y tokens de escala; piloto en Portada. Las hojas de las demás familias, widgets, bloques y estilos explícitos del editor todavía requieren inventario/migración y regresión visual. No dar por finalizada la adopción global hasta completarla. Verificar también la versión instalada de Kadence, su vista previa, fuentes 400/600 y los breakpoints nativos en entorno de prueba antes de activar.
 
 ## Fundamentos (tokens propuestos)
@@ -53,7 +55,8 @@ Los roles visuales de tarjetas y navegación pueden usar un paso menor sin cambi
 | Tipografía | familia heredada de Kadence (sin Inter ni Arial fijos); H1 de portada, H1 de página (`min(clamp(2.2rem, 4.5vw, 3.5rem), 8.4vw)`), H2, H3 y cuerpo con una escala única |
 | Radio | 8, 12, 16, 22 y pastilla (999) |
 | Sombra | pequeña, media (`--flacso-shadow-card`) y grande |
-| Foco | anillo de dos tonos de `style.css` (azul `palette1` y franja blanca): ya vigente |
+| CTA | fondo `palette2`, texto `palette3` (con `contrast-color()` cuando está disponible), borde `palette1` |
+| Foco | anillo de dos tonos: contorno `palette1` y halo `palette9` |
 | Breakpoints | 480, 767, 992, 1080 (cambio de menú) y 1280; 760, 767.98 y 768 se unifican en 767 |
 | Imágenes | tarjetas 4:5 o 16:9 con `cover`; hero 16:9 con `cover`; `contain` solo para logos y afiches con fondo propio |
 
