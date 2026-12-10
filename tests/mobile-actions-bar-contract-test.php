@@ -37,7 +37,7 @@ bar_check(strpos($info, 'var(--flacso-color-cta-info-background)') !== false && 
 bar_check(strpos($register, 'var(--flacso-color-cta-background)') !== false && strpos($register, 'var(--flacso-color-cta-foreground)') !== false, 'Preinscribirme usa los roles configurables de CTA');
 bar_check(strpos($bar, '#') === false && strpos($info, '#') === false && strpos($register, '#') === false, 'la barra móvil y sus botones no contienen colores fijos');
 
-bar_check(preg_match('/html:has\([^{}]*flacso-mobile-actions[^{}]*\)\s*\{[^}]*scroll-padding-bottom:\s*calc\(8rem \+ env\(safe-area-inset-bottom/s', $css) === 1, 'el scroll padding del foco pertenece al viewport y contempla el área segura');
+bar_check(preg_match('/html:has\([^{}]*flacso-mobile-sheet-ready[^{}]*\)\s*\{[^}]*scroll-padding-bottom:\s*calc\(var\(--oa-bar-height,[^}]*safe-area-inset-bottom/s', $css) === 1, 'el scroll padding del foco pertenece al viewport, sigue el alto de la barra y contempla el área segura');
 bar_check(!preg_match('/\.flacso-oferta-responsive\.flacso-mobile-sheet-ready\s*\{\s*scroll-padding-bottom/s', $css), 'el scroll padding no queda limitado al componente');
 
 // Ninguna regla para pantallas angostas debe volver a achicar el texto por debajo de 16px.
