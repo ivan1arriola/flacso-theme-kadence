@@ -56,7 +56,7 @@ $cover = $carta['thumbnail_id'] > 0 ? wp_get_attachment_image($carta['thumbnail_
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
-            <?php get_template_part('template-parts/carta/cta', null, $args); ?>
+            <?php get_template_part('template-parts/carta/cta', null, $args + ['cta_placement' => 'hero']); ?>
         </div>
         <dl class="fc-facts">
             <?php foreach ($datos as [$nombre, $valor]) : ?>

@@ -10,7 +10,7 @@
 ## 3. Lo que NO debe hacer este repositorio
 - **NO tomar decisiones de negocio ni autorización**.
 - **NO realizar consultas complejas a la base de datos o mutaciones de estado académico**.
-- **NO implementar envíos directos a Meta CAPI o Pixel**. Toda la emisión de eventos de tracking debe consumirse mediante la API central del plugin.
+- **NO implementar envíos directos a Meta CAPI o Pixel**. Toda la emisión de eventos de tracking debe consumirse mediante la API central del plugin. El plan de medición entre sistemas vive en `ops/medicion/plan-de-medicion.md` (raíz del workspace, fuera de este repo). El tema solo aporta atributos `data-*` (`data-flacso-offer-code`, `data-flacso-offer-type`, `data-flacso-offer-name`, `data-flacso-cta-placement` en cada `data-flacso-preinscription-cta`) y llama a las funciones del plugin; nunca envía InitiateCheckout, Pixel ni CAPI por su cuenta.
 - **NO definir selectores CSS globales invasivos sobre etiquetas nativas** (`img`, `a`, `p`, `.card`).
 
 ## 4. Comunicación e Integraciones

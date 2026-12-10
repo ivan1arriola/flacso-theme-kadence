@@ -311,33 +311,28 @@
         window.flacsoMetaTrack('ViewContent', {
             content_name: document.querySelector('.flacso-oferta-responsive').dataset.offerTitle,
             content_category: 'oferta_academica',
-            content_ids: ['oferta-' + document.querySelector('.flacso-oferta-responsive').dataset.offerId],
+            content_ids: [document.querySelector('.flacso-oferta-responsive').dataset.offerCode || 'oferta-' + document.querySelector('.flacso-oferta-responsive').dataset.offerId],
+            offer_code: document.querySelector('.flacso-oferta-responsive').dataset.offerCode || '',
+            offer_type: 'oferta',
             flacso_stage: 'pagina_oferta',
             flacso_offer_type: (location.pathname.split('/')[2] || '')
         });
     } catch (e) {}
 })();
 
-document.addEventListener('click', function(event) {
-    var link = event.target.closest('.flacso-oferta-responsive .final-cta [data-flacso-preinscription-cta]');
-    var root = document.querySelector('.flacso-oferta-responsive');
-    if (!link || !root || typeof window.flacsoMetaTrack !== 'function') return;
-    window.flacsoMetaTrack('InitiateCheckout', {
-        content_name: root.dataset.offerTitle,
-        content_category: 'oferta_academica'
-    });
-});
-
 (function() {
     if (typeof window.flacsoMetaTrackCustom !== 'function') return;
 
     var ofertaTitle = document.querySelector('.flacso-oferta-responsive').dataset.offerTitle;
     var ofertaId = document.querySelector('.flacso-oferta-responsive').dataset.offerId;
+    var ofertaCode = document.querySelector('.flacso-oferta-responsive').dataset.offerCode || '';
     var trackedSections = {};
     var baseParams = {
         content_name: ofertaTitle,
         content_category: 'oferta_academica',
-        content_ids: ['oferta-' + ofertaId],
+        content_ids: [ofertaCode || 'oferta-' + ofertaId],
+        offer_code: ofertaCode,
+        offer_type: 'oferta',
         flacso_offer_type: (location.pathname.split('/')[2] || '')
     };
 

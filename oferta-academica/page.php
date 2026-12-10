@@ -23,6 +23,10 @@ if (empty($context)) {
 }
 
 $post_id       = (int) $context['offer_id'];
+$offer_code    = function_exists('flacso_tracking_offer_code') ? flacso_tracking_offer_code($post_id) : '';
+$offer_cta_attrs = static function (string $placement) use ($offer_code): string {
+    return ' data-flacso-preinscription-cta="1" data-flacso-offer-code="' . esc_attr($offer_code) . '" data-flacso-offer-type="oferta" data-flacso-offer-name="' . esc_attr(get_the_title($post_id)) . '" data-flacso-cta-placement="' . esc_attr($placement) . '"';
+};
 $title         = (string) $context['title'];
 $tipo_oferta   = (string) $context['type_label'];
 $academic      = $context['academic'] ?? [];
@@ -393,7 +397,7 @@ $main_content_cards = $build_main_content_cards($main_content_html);
 
 ?>
 
-<div class="wrap kt-clear flacso-oferta-responsive" style="<?php echo esc_attr($offer_style_vars); ?>" data-offer-title="<?php echo esc_attr($title); ?>" data-offer-id="<?php echo esc_attr((string) $post_id); ?>">
+<div class="wrap kt-clear flacso-oferta-responsive" style="<?php echo esc_attr($offer_style_vars); ?>" data-offer-title="<?php echo esc_attr($title); ?>" data-offer-id="<?php echo esc_attr((string) $post_id); ?>" data-offer-code="<?php echo esc_attr($offer_code); ?>">
     <div id="primary" class="content-area">
         <div class="content-container">
             <<?php echo flacso_child_main_tag(); ?> id="main" class="site-main">
@@ -426,7 +430,7 @@ $main_content_cards = $build_main_content_cards($main_content_html);
                                     <span class="flacso-academic-hero__title-main"><?php echo esc_html($title_main); ?></span>
                                 </h1>
                                 <div class="flacso-academic-hero__actions">
-                                    <a href="<?php echo esc_url($hero_primary_url); ?>"<?php echo $has_preinscription_cta ? ' data-flacso-preinscription-cta="1"' : ''; ?> class="flacso-academic-hero__cta">
+                                    <a href="<?php echo esc_url($hero_primary_url); ?>"<?php echo $has_preinscription_cta ? $offer_cta_attrs('hero') : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?> class="flacso-academic-hero__cta">
                                         <span><?php echo esc_html($hero_primary_label); ?></span>
                                         <i class="bi bi-arrow-right flacso-academic-hero__arrow" aria-hidden="true"></i>
                                     </a>
@@ -736,7 +740,7 @@ $main_content_cards = $build_main_content_cards($main_content_html);
                                         <div class="final-cta__text">
                                             <h3><?php esc_html_e('¿Querés postularte a la próxima cohorte?', 'flacso-uruguay'); ?></h3>
                                         </div>
-                                        <a class="btn btn--primary" href="<?php echo esc_url($preinscripcion_url); ?>" data-flacso-preinscription-cta="1">
+                                        <a class="btn btn--primary" href="<?php echo esc_url($preinscripcion_url); ?>"<?php echo $offer_cta_attrs('final'); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
                                             <?php esc_html_e('Preinscribirme', 'flacso-uruguay'); ?> <i class="bi bi-arrow-right" aria-hidden="true"></i>
                                         </a>
                                     </section>
@@ -827,7 +831,7 @@ $main_content_cards = $build_main_content_cards($main_content_html);
                                 : __('Más Información', 'flacso-uruguay')); ?>
                         </button>
                         <?php if ($has_preinscription_cta) : ?>
-                            <a class="flacso-mobile-actions__register" href="<?php echo esc_url($preinscripcion_url); ?>" data-flacso-preinscription-cta="1">
+                            <a class="flacso-mobile-actions__register" href="<?php echo esc_url($preinscripcion_url); ?>"<?php echo $offer_cta_attrs('flotante'); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
                                 <?php esc_html_e('Preinscribirme', 'flacso-uruguay'); ?>
                                 <span aria-hidden="true">→</span>
                             </a>

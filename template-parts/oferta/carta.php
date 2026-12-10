@@ -41,6 +41,7 @@ flacso_child_enqueue_carta_assets(true);
 
 <div id="primary" class="content-area flacso-carta-virtual"
     data-fc-offer-id="<?php echo esc_attr((string) $carta['post_id']); ?>"
+    data-fc-offer-code="<?php echo esc_attr(function_exists('flacso_tracking_offer_code') ? flacso_tracking_offer_code((int) $carta['post_id']) : ''); ?>"
     data-fc-offer-title="<?php echo esc_attr($carta['titulo']); ?>"
     <?php if ($carta['inline_brand_styles'] !== '') : ?>style="<?php echo esc_attr($carta['inline_brand_styles']); ?>"<?php endif; ?>>
     <<?php echo flacso_child_main_tag(); ?> id="main" class="site-main" aria-labelledby="fc-carta-title">

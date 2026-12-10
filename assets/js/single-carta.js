@@ -5,7 +5,9 @@
         const datos = {
             content_name: carta.dataset.fcOfferTitle,
             content_category: 'oferta_academica',
-            content_ids: ['oferta-' + carta.dataset.fcOfferId],
+            content_ids: [carta.dataset.fcOfferCode || 'oferta-' + carta.dataset.fcOfferId],
+            offer_code: carta.dataset.fcOfferCode || '',
+            offer_type: 'oferta',
             flacso_offer_type: window.location.pathname.split('/')[2] || '',
         };
         try {
