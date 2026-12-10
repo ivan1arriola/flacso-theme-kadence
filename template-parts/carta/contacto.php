@@ -15,7 +15,7 @@ $contacto = $carta['contacto'];
 <aside class="fc-sidebar" aria-labelledby="fc-contact-title">
     <div class="fc-sidebar__card">
         <div class="fc-sidebar__cta">
-            <?php get_template_part('template-parts/carta/cta', null, $args); ?>
+            <?php get_template_part('template-parts/carta/cta', null, $args + ['cta_placement' => 'sidebar']); ?>
         </div>
         <div class="fc-sidebar__contact">
             <h2 id="fc-contact-title"><?php esc_html_e('¿Dudas?', 'flacso-uruguay'); ?></h2>

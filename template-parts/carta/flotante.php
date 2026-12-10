@@ -10,5 +10,5 @@ if (!defined('ABSPATH') || !isset($args['carta'])) {
 }
 ?>
 <div class="fc-floating-cta" data-fc-floating-cta hidden>
-    <?php get_template_part('template-parts/carta/cta', null, $args); ?>
+    <?php get_template_part('template-parts/carta/cta', null, $args + ['cta_placement' => 'flotante']); ?>
 </div>

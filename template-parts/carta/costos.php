@@ -97,6 +97,6 @@ $render_precio = static function (string $importe, bool $destacado): void {
         </a>
     </div>
     <div class="fc-pricing-cta">
-        <?php get_template_part('template-parts/carta/cta', null, $args); ?>
+        <?php get_template_part('template-parts/carta/cta', null, $args + ['cta_placement' => 'costos']); ?>
     </div>
 </section>

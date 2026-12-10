@@ -16,13 +16,16 @@
     var bodyClass = document.body ? document.body.className : "";
     var postIdMatch = bodyClass.match(/\bpostid-(\d+)\b/);
     var seminarId = postIdMatch ? postIdMatch[1] : "";
+    var offerCode = page.getAttribute("data-offer-code") || "";
     var sentViews = {};
 
     function baseParams() {
         return {
             content_type: "seminario",
             content_name: seminarTitle,
-            content_ids: seminarId ? [seminarId] : [],
+            content_ids: offerCode ? [offerCode] : (seminarId ? ["seminario-" + seminarId] : []),
+            offer_code: offerCode,
+            offer_type: "seminario",
             seminario_id: seminarId,
             seminario_nombre: seminarTitle,
             page_location: window.location.href
@@ -115,40 +118,30 @@
         }, collectPrices(investmentSection))
     );
 
+    // La preinscripción la mide el plugin (data-flacso-preinscription-cta); acá solo "ver información".
     document.addEventListener("click", function (event) {
         var target = event.target && typeof event.target.closest === "function"
-            ? event.target.closest(".flacso-seminario-page [data-seminario-action], .flacso-seminario-page a, .flacso-seminario-page button")
+            ? event.target.closest(".flacso-seminario-page a:not([data-flacso-preinscription-cta])")
             : null;
 
         if (!target) {
             return;
         }
 
-        var isPrimary = target.classList.contains("seminario-btn-primary");
-        var isSecondary = target.classList.contains("seminario-btn-secondary");
-        var isButtonLike = target.hasAttribute("data-seminario-action") || isPrimary || isSecondary || target.getAttribute("role") === "button" || target.tagName === "BUTTON";
-
-        if (!isButtonLike) {
-            return;
-        }
-
         var label = String(target.getAttribute("aria-label") || target.textContent || "").replace(/\s+/g, " ").trim();
-        var href = target.tagName === "A" ? target.href : "";
-        var placement = target.getAttribute("data-seminario-placement") || (target.closest(".seminario-hero-actions") ? "hero" : "body");
-        var action = target.getAttribute("data-seminario-action") || "button";
+        var href = target.href || "";
+        var action = target.getAttribute("data-seminario-action") || "";
 
-        if (action === "button" && (isPrimary || /preinscripcion|inscrib/i.test(href + " " + label))) {
-            action = "preinscripcion";
-        } else if (action === "button" && (/informaci[oó]n/i.test(label) || href.indexOf("#informacion") !== -1)) {
-            action = "ver_informacion";
+        if (action !== "ver_informacion" && !(/informaci[oó]n/i.test(label) || href.indexOf("#informacion") !== -1)) {
+            return;
         }
 
         trackMetaAndGoogle("seminario_cta_click", {
             event_category: "seminario",
             event_label: label,
-            cta_action: action,
+            cta_action: "ver_informacion",
             cta_label: label,
-            cta_placement: placement,
+            cta_placement: target.getAttribute("data-seminario-placement") || (target.closest(".seminario-hero-actions") ? "hero" : "body"),
             destination_url: href
         });
     }, true);

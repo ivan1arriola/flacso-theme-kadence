@@ -23,6 +23,10 @@ if (empty($context)) {
 }
 
 $post_id          = (int) $context['offer_id'];
+$offer_code       = function_exists('flacso_tracking_offer_code') ? flacso_tracking_offer_code($post_id) : '';
+$offer_cta_attrs  = static function (string $placement) use ($offer_code, $post_id): string {
+    return ' data-flacso-offer-code="' . esc_attr($offer_code) . '" data-flacso-offer-type="seminario" data-flacso-offer-name="' . esc_attr(get_the_title($post_id)) . '" data-flacso-cta-placement="' . esc_attr($placement) . '"';
+};
 $title            = (string) $context['title'];
 $academic         = $context['academic'] ?? [];
 $instance         = $context['instance'] ?? [];
@@ -89,7 +93,7 @@ if (!empty($instance['modalidad']) || !empty($instance['es_asincronico'])) {
 }
 ?>
 
-<<?php echo flacso_child_main_tag(); ?> id="main" class="site-main flacso-seminario-page">
+<<?php echo flacso_child_main_tag(); ?> id="main" class="site-main flacso-seminario-page" data-offer-code="<?php echo esc_attr($offer_code); ?>">
     <div class="flacso-seminario-shell">
         <nav class="seminario-breadcrumb-wrap" aria-label="<?php esc_attr_e('Migas de pan', 'flacso-uruguay'); ?>">
             <ol class="seminario-breadcrumb">
@@ -176,7 +180,8 @@ if (!empty($instance['modalidad']) || !empty($instance['es_asincronico'])) {
                     <div class="seminario-hero-actions">
                         <a
                             href="<?php echo esc_url($preinscripcion_url); ?>"
-                            data-flacso-preinscription-cta="1"
+                            data-flacso-preinscription-cta="1"<?php echo $offer_cta_attrs('hero'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+
                             data-seminario-action="preinscripcion" data-seminario-placement="hero"
                             class="seminario-btn-primary"
                         >
@@ -555,7 +560,8 @@ if (!empty($instance['modalidad']) || !empty($instance['es_asincronico'])) {
                 </div>
                 <a
                     href="<?php echo esc_url($preinscripcion_url); ?>"
-                    data-flacso-preinscription-cta="1"
+                    data-flacso-preinscription-cta="1"<?php echo $offer_cta_attrs('final'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+
                     data-seminario-action="preinscripcion" data-seminario-placement="footer"
                     class="seminario-btn-primary"
                 >
@@ -574,7 +580,7 @@ if (!empty($instance['modalidad']) || !empty($instance['es_asincronico'])) {
     </div>
     <?php if ($can_register) : ?>
         <div class="seminario-mobile-cta">
-            <a href="<?php echo esc_url($preinscripcion_url); ?>" class="seminario-btn-primary" data-flacso-preinscription-cta="1" data-seminario-action="preinscripcion" data-seminario-placement="mobile_sticky"><?php echo esc_html($integrado_padre ? __('Preinscribirme a la propuesta integrada', 'flacso-uruguay') : __('Preinscribirme', 'flacso-uruguay')); ?></a>
+            <a href="<?php echo esc_url($preinscripcion_url); ?>" class="seminario-btn-primary" data-flacso-preinscription-cta="1"<?php echo $offer_cta_attrs('flotante'); // phpcs:ignore WordPress.Security.EscapeOutput ?> data-seminario-action="preinscripcion" data-seminario-placement="mobile_sticky"><?php echo esc_html($integrado_padre ? __('Preinscribirme a la propuesta integrada', 'flacso-uruguay') : __('Preinscribirme', 'flacso-uruguay')); ?></a>
         </div>
     <?php endif; ?>
 </<?php echo flacso_child_main_tag(); ?>>
@@ -589,7 +595,9 @@ if (!empty($instance['modalidad']) || !empty($instance['es_asincronico'])) {
         window.flacsoMetaTrack('ViewContent', {
             content_name: <?php echo wp_json_encode($title); ?>,
             content_category: 'seminario',
-            content_ids: ['seminario-' + <?php echo (int) $post_id; ?>],
+            content_ids: [<?php echo wp_json_encode($offer_code !== '' ? $offer_code : 'seminario-' . $post_id); ?>],
+            offer_code: <?php echo wp_json_encode($offer_code); ?>,
+            offer_type: 'seminario',
             flacso_stage: 'pagina_seminario'
         });
     } catch (e) {
