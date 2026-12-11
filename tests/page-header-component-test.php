@@ -87,6 +87,17 @@ ph_check(preg_match("/get_template_part\(\s*'template-parts\/components\/page-he
 ph_check(strpos($single, 'flacso-post-hero') === false && substr_count($single, '<h1') === 0, 'las noticias ya no tienen encabezado propio');
 ph_check(strpos($css, 'flacso-page-header--reading') !== false && strpos($css, '--flacso-w-lectura') !== false, 'el componente tiene la variante de lectura (1080)');
 
+// Las imágenes editoriales pueden ser afiches verticales con texto y logotipo.
+ph_check(preg_match('/\\.flacso-page-header--reading \\.flacso-page-header__image\\s*\\{[^}]*aspect-ratio:\\s*auto;[^}]*object-fit:\\s*contain;/s', $css) === 1, 'el encabezado de noticias conserva la imagen completa y su proporción original');
+$news_css = (string) file_get_contents($root . '/assets/css/category-novedades.css');
+ph_check(preg_match('/\\.flacso-archive-card-thumb\\s*\\{[^}]*aspect-ratio:\\s*4\\s*\\/\\s*5;/s', $news_css) === 1, 'el marco de Novedades conserva la proporción 4:5');
+ph_check(preg_match('/\\.flacso-archive-card-thumb img\\s*\\{[^}]*object-fit:\\s*contain;/s', $news_css) === 1, 'las tarjetas no recortan ni sin JavaScript');
+ph_check(strpos($news_css, '.flacso-archive-card:hover .flacso-archive-card-thumb img') === false, 'el hover no amplía ni recorta la placa');
+$sidebar_css = (string) file_get_contents($root . '/assets/css/single-post.css');
+ph_check(preg_match('/\\.flacso-sidebar-thumb img\\s*\\{[^}]*object-fit:\\s*contain;/s', $sidebar_css) === 1, 'las miniaturas laterales mantienen la imagen completa');
+$event = (string) file_get_contents($root . '/single-evento.php');
+ph_check(strpos($single, "the_post_thumbnail('medium');") !== false && strpos($event, "the_post_thumbnail('medium');") !== false, 'las miniaturas laterales no solicitan el tamaño thumbnail recortado');
+
 $mobile = substr($css, (int) strpos($css, '@media (max-width: 767px)'));
 ph_check(strpos($mobile, '.flacso-page-header--reading.flacso-page-header--has-media { grid-template-columns: 1fr; }') !== false, 'en móvil la variante de lectura con imagen pasa a una columna (si no, el título queda en una columna de 0 px)');
 
