@@ -148,7 +148,7 @@ while (have_posts()) :
                             <li class="flacso-sidebar-item">
                                 <a href="<?php the_permalink(); ?>" class="flacso-sidebar-link">
                                     <?php if (has_post_thumbnail()) : ?>
-                                        <span class="flacso-sidebar-thumb"><?php the_post_thumbnail('thumbnail'); ?></span>
+                                        <span class="flacso-sidebar-thumb"><?php the_post_thumbnail('medium'); ?></span>
                                     <?php endif; ?>
                                     <span class="flacso-sidebar-text">
                                         <span class="flacso-sidebar-date">
