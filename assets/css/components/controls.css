@@ -1,0 +1,108 @@
+/* Controles compartidos: botón, buscador, filtro y tarjeta de persona. Colores solo de la paleta de Kadence. */
+.flacso-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .45rem;
+	min-height: 48px;
+	padding: .5rem 1.5rem;
+	border: 2px solid transparent;
+	border-radius: 999px;
+	box-shadow: none;
+	font: inherit;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+}
+.flacso-btn.flacso-btn--cta { background: var(--global-palette2); color: var(--global-palette3); }
+.flacso-btn.flacso-btn--cta:hover { background: var(--global-palette3); color: var(--global-palette9); }
+.flacso-btn.flacso-btn--outline { border-color: var(--global-palette1); background: var(--global-palette9); color: var(--global-palette1); }
+.flacso-btn.flacso-btn--outline:hover { background: var(--global-palette7); color: var(--global-palette1); box-shadow: none; }
+
+/* Buscador: etiqueta visible, caja con lupa y estado. */
+.flacso-search-label { display: block; margin: 0 0 .25rem; color: var(--global-palette3); font-size: 1.0625rem; font-weight: 600; }
+/* En la franja, el primer control se separa del encabezado. */
+.flacso-page-header + .flacso-search-label { margin-top: 1.5rem; }
+.flacso-search { position: relative; width: min(720px, 100%); }
+.flacso-search > :is(svg, .bi) { position: absolute; inset-inline-start: 16px; top: 50%; width: 20px; height: 20px; color: var(--global-palette5); font-size: 20px; line-height: 1; transform: translateY(-50%); pointer-events: none; }
+.flacso-search > input { box-sizing: border-box; width: 100%; height: 56px; padding: 0 16px 0 48px; border: 2px solid var(--global-palette5); border-radius: var(--flacso-radius-sm); background: var(--global-palette9); color: var(--global-palette4); font: inherit; font-size: 1.125rem; appearance: none; }
+.flacso-search > input::placeholder { color: var(--global-palette5); }
+.flacso-search > input:hover { border-color: var(--global-palette4); }
+.flacso-search > input:focus-visible { border-color: var(--global-palette1); outline: 3px solid var(--global-palette1); outline-offset: 3px; }
+.flacso-search-status { min-height: 1.5em; margin: .5rem 0 0; color: var(--global-palette4); font-size: .9375rem; }
+
+/* Filtro: enlaces, botones o pestañas. El estado activo sale de ARIA. */
+.flacso-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1.25rem; }
+.flacso-filter__item {
+	display: inline-flex;
+	align-items: center;
+	gap: .4rem;
+	min-height: 44px;
+	padding: .5rem 1rem;
+	border: 1px solid var(--global-palette1);
+	border-radius: 999px;
+	background: var(--global-palette9);
+	box-shadow: none;
+	color: var(--global-palette1);
+	font: inherit;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+.flacso-filter__item:hover { background: var(--global-palette7); box-shadow: none; color: var(--global-palette3); }
+.flacso-filter__item:is([aria-current="page"], [aria-pressed="true"], [aria-selected="true"]) {
+	background: var(--global-palette1);
+	color: var(--global-palette9);
+	text-decoration: underline;
+	text-underline-offset: .2em;
+}
+.flacso-filter__count { font-size: .875rem; font-weight: 400; }
+
+/* Persona: directorio del equipo y autoridades. */
+.flacso-person {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	height: 100%;
+	padding: clamp(1.25rem, 3vw, 2rem);
+	border: 1px solid var(--global-palette6);
+	border-radius: var(--flacso-radius-md);
+	background: var(--global-palette9);
+	color: var(--global-palette4);
+	text-align: center;
+}
+.flacso-person:has(.flacso-person__link:hover) { border-color: var(--global-palette1); }
+.flacso-person__avatar {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 112px;
+	height: 112px;
+	margin: 0 auto 1.25rem;
+	overflow: hidden;
+	border-radius: var(--flacso-radius-md);
+	background: var(--global-palette1);
+	color: var(--global-palette9);
+	font-size: 2rem;
+	font-weight: 800;
+}
+.flacso-person__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Envoltorio de dp_avatar_markup() del plugin. */
+.flacso-person__avatar > div { display: grid; place-items: center; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; }
+.flacso-person__name { margin: 0 0 .35rem; color: var(--global-palette1); font-size: 1.3rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.flacso-person__link { color: inherit; text-decoration: none; }
+.flacso-person__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.flacso-person__link:hover { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.flacso-person__role { margin: 0 0 .35rem; color: var(--global-palette4); font-weight: 700; }
+.flacso-person__meta { margin: 0 0 .5rem; color: var(--global-palette5); }
+.flacso-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin-bottom: .75rem; }
+.flacso-badge { padding: .25rem .6rem; border-radius: var(--flacso-radius-sm); background: var(--global-palette7); color: var(--global-palette3); font-size: .8rem; font-weight: 700; }
+
+@media (max-width: 767px) {
+	.flacso-search > input { height: 52px; font-size: 1rem; }
+}

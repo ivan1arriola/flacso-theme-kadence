@@ -241,7 +241,7 @@ $seminarios_total = count($seminarios_catalogo);
 
 <div class="content-area flacso-seminarios-page">
     <<?php echo flacso_child_main_tag(); ?> id="main" class="site-main">
-        <div class="flacso-catalog-heading">
+        <div class="flacso-page-band">
         <?php
         get_template_part(
             'template-parts/components/page-header',
@@ -266,31 +266,25 @@ $seminarios_total = count($seminarios_catalogo);
         );
         ?>
 
-        </div>
-        <div class="site-container seminarios-hero seminarios-hero--tools">
-                <div class="seminarios-hero__tools">
-                    <div class="seminarios-hero__search">
+                    <label class="flacso-search-label" for="seminarios-catalog-search"><?php esc_html_e('Buscar seminarios', 'flacso-uruguay'); ?></label>
+                    <div class="flacso-search">
                         <i class="bi bi-search" aria-hidden="true"></i>
-                        <label class="screen-reader-text" for="seminarios-catalog-search"><?php esc_html_e('Buscar seminarios', 'flacso-uruguay'); ?></label>
-                        <input id="seminarios-catalog-search" type="search" placeholder="<?php esc_attr_e('Buscar por seminario, modalidad o palabra clave', 'flacso-uruguay'); ?>" autocomplete="off" data-seminar-search>
+                        <input id="seminarios-catalog-search" type="search" placeholder="<?php esc_attr_e('Seminario, modalidad o palabra clave', 'flacso-uruguay'); ?>" autocomplete="off" data-seminar-search>
                     </div>
-                    <div class="seminarios-hero__search-meta">
-                        <span class="seminarios-hero__search-count" data-seminar-search-count aria-live="polite"></span>
-                    </div>
+                    <p class="flacso-search-status" data-seminar-search-count aria-live="polite"></p>
 
                     <?php if (!empty($seminarios_agrupados)) : ?>
-                        <nav class="seminarios-hero__months" aria-label="<?php esc_attr_e('Filtrar seminarios por mes', 'flacso-uruguay'); ?>">
-                            <button class="is-active" type="button" data-seminar-month="all" aria-pressed="true"><?php esc_html_e('Todos', 'flacso-uruguay'); ?></button>
+                        <nav class="flacso-filter" aria-label="<?php esc_attr_e('Filtrar seminarios por mes', 'flacso-uruguay'); ?>">
+                            <button class="flacso-filter__item" type="button" data-seminar-month="all" aria-pressed="true"><?php esc_html_e('Todos', 'flacso-uruguay'); ?></button>
                             <?php foreach ($seminarios_agrupados as $month_key => $grupo) : ?>
-                                <button type="button" data-seminar-month="<?php echo esc_attr($month_key); ?>" aria-pressed="false"><?php echo esc_html($grupo['month_label']); ?></button>
+                                <button class="flacso-filter__item" type="button" data-seminar-month="<?php echo esc_attr($month_key); ?>" aria-pressed="false"><?php echo esc_html($grupo['month_label']); ?></button>
                             <?php endforeach; ?>
                         </nav>
                     <?php endif; ?>
-                </div>
         </div>
 
         <section id="seminarios-destacados" class="seminarios-main" aria-labelledby="seminarios-destacados-titulo">
-            <div class="site-container">
+            <div class="flacso-page-shell">
                 <?php if ($seminario_destacado) : ?>
                     <?php
                     $featured_badge = __('Fecha a confirmar', 'flacso-uruguay');
@@ -578,7 +572,7 @@ $seminarios_total = count($seminarios_catalogo);
         </section>
 
         <section class="seminarios-contacto" aria-labelledby="seminarios-contacto-titulo">
-            <div class="site-container">
+            <div class="flacso-page-shell">
                 <div class="seminarios-contacto__panel">
                     <div class="seminarios-contacto__text">
                         <p class="seminarios-contacto__kicker"><?php esc_html_e('Contacto', 'flacso-uruguay'); ?></p>

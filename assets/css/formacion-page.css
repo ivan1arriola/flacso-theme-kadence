@@ -4,95 +4,8 @@
  * @package kadence-child-flacso
  */
 
-.flacso-formacion-hero {
-    background: linear-gradient(135deg, var(--global-palette1) 0%, var(--global-palette3) 100%);
-    color: var(--global-palette9);
-    padding: clamp(3rem, 6vw, 5rem) 1.5rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.flacso-formacion-hero::before {
-    content: "";
-    position: absolute;
-    top: -50%;
-    right: -20%;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, color-mix(in srgb, var(--global-palette2) 12%, transparent) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.flacso-formacion-hero__inner {
-    max-width: 900px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-}
-
-.flacso-formacion-hero__kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--global-palette2);
-    margin-bottom: 0.75rem;
-}
-
-.flacso-formacion-hero__title {
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    font-weight: 800;
-    line-height: 1.15;
-    color: var(--global-palette9);
-    margin: 0 0 1rem;
-}
-
-.flacso-formacion-hero__lead {
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
-    color: color-mix(in srgb, var(--global-palette9) 88%, transparent);
-    margin: 0 auto 2rem;
-    line-height: 1.5;
-    max-width: 720px;
-}
-
-.flacso-formacion-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-}
-
-.flacso-formacion-nav__link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    background: color-mix(in srgb, var(--global-palette9) 12%, transparent);
-    color: var(--global-palette9);
-    text-decoration: none;
-    font-size: 0.875rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-    border: 1px solid color-mix(in srgb, var(--global-palette9) 20%, transparent);
-}
-
-.flacso-formacion-nav__link:hover,
-.flacso-formacion-nav__link:focus-visible {
-    background: var(--global-palette2);
-    color: var(--global-palette1);
-    border-color: var(--global-palette2);
-}
-
 .flacso-formacion-catalog {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: clamp(2.5rem, 5vw, 4.5rem) 1.5rem;
+    padding-block: clamp(2rem, 4vw, 3.2rem) 2rem;
 }
 
 .flacso-formacion-group {
@@ -333,34 +246,6 @@
 /* Gestos cromáticos derivados de cada Oferta Académica.
    Usar color como señal decorativa: títulos, estados y llamadas a la
    acción mantienen colores legibles aunque el acento sea muy claro. */
-.flacso-formacion-hero__palette,
-.flacso-formacion-group__palette {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    pointer-events: none;
-}
-
-.flacso-formacion-hero__palette {
-    justify-content: center;
-    min-height: 5px;
-    margin: -0.75rem auto 1.5rem;
-}
-
-.flacso-formacion-hero__palette span,
-.flacso-formacion-group__palette span {
-    display: block;
-    flex: 0 0 auto;
-    height: 5px;
-    width: 27px;
-    background-color: var(--offer-accent, var(--global-palette1));
-    border-radius: 2px;
-}
-
-.flacso-formacion-hero__palette span {
-    height: 6px;
-    width: 36px;
-}
 
 .flacso-formacion-group__heading {
     display: flex;
@@ -402,10 +287,6 @@
         gap: 1.25rem;
     }
 
-    .flacso-formacion-hero__palette span {
-        width: 25px;
-    }
-
     .flacso-formacion-group__header {
         align-items: flex-start;
     }
@@ -429,163 +310,6 @@
    color estructural. Las imágenes académicas son 4:5 sin recortes. */
 .flacso-formacion-page {
     background: var(--global-palette8);
-}
-
-.flacso-formacion-hero {
-    background: linear-gradient(120deg, var(--global-palette3) 0%, var(--global-palette1) 59%, var(--global-palette1) 100%);
-    padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.75rem);
-    text-align: left;
-}
-
-.flacso-formacion-hero::before {
-    border-radius: 0;
-    width: min(48vw, 520px);
-    height: 100%;
-    right: -10%;
-    top: 0;
-    background: linear-gradient(130deg, transparent 30%, color-mix(in srgb, var(--global-palette9) 5.5%, transparent));
-    transform: skewX(-15deg);
-}
-
-.flacso-formacion-hero__inner {
-    max-width: 1240px;
-}
-
-.flacso-formacion-hero__intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(230px, 330px);
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 4.5rem);
-    margin-bottom: clamp(1.4rem, 3vw, 2.4rem);
-}
-
-.flacso-formacion-hero__copy {
-    min-width: 0;
-}
-
-.flacso-formacion-hero__title {
-    max-width: 700px;
-    font-size: clamp(2.5rem, 4.8vw, 4.4rem);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-}
-
-.flacso-formacion-hero__lead {
-    margin: 0;
-    max-width: 640px;
-    line-height: 1.7;
-}
-
-.flacso-formacion-hero__palette {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    align-items: end;
-    justify-content: stretch;
-    gap: 7px;
-    height: clamp(130px, 17vw, 195px);
-    min-height: 0;
-    margin: 0;
-    transform: skewX(-7deg);
-}
-
-.flacso-formacion-hero__palette span {
-    height: 100%;
-    width: auto;
-    min-width: 0;
-    border-radius: 0;
-    background-color: var(--offer-accent);
-    box-shadow: 6px 7px 0 color-mix(in srgb, var(--global-palette3) 15%, transparent);
-    opacity: 0.97;
-}
-
-.flacso-formacion-hero__palette span:nth-child(3n + 1) {
-    height: 75%;
-}
-
-.flacso-formacion-hero__palette span:nth-child(3n + 2) {
-    height: 92%;
-}
-
-.flacso-formacion-hero__palette span:nth-child(4n + 1) {
-    height: 58%;
-}
-
-.flacso-formacion-nav {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.6rem;
-    margin: 0;
-}
-
-.flacso-formacion-nav__link {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0.15rem;
-    min-width: 0;
-    min-height: 75px;
-    border: 1px solid color-mix(in srgb, var(--global-palette9) 22%, transparent);
-    border-radius: 5px;
-    background: color-mix(in srgb, var(--global-palette9) 8.5%, transparent);
-    padding: 0.8rem 0.95rem;
-    box-shadow: inset 0 1px color-mix(in srgb, var(--global-palette9) 9%, transparent);
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.flacso-formacion-nav__name {
-    font-size: 0.92rem;
-    line-height: 1.2;
-    font-weight: 750;
-    /* Con el espaciado de texto ampliado (WCAG 1.4.12) «Especializaciones» no entra en su columna. */
-    overflow-wrap: anywhere;
-}
-
-.flacso-formacion-nav__count {
-    color: color-mix(in srgb, var(--global-palette9) 76%, transparent);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.35;
-}
-
-.flacso-formacion-nav__colors {
-    display: flex;
-    width: 100%;
-    gap: 3px;
-    align-items: center;
-    min-height: 4px;
-    margin-top: 0.45rem;
-}
-
-.flacso-formacion-nav__colors i {
-    flex: 1 1 0;
-    max-width: 40px;
-    min-width: 5px;
-    height: 4px;
-    background: var(--offer-accent);
-    display: block;
-}
-
-.flacso-formacion-nav__link--seminars {
-    border-style: dashed;
-}
-
-.flacso-formacion-nav__link:hover,
-.flacso-formacion-nav__link:focus-visible {
-    background: color-mix(in srgb, var(--global-palette9) 19%, transparent);
-    color: var(--global-palette9);
-    border-color: var(--global-palette2);
-}
-
-.flacso-formacion-nav__link:focus-visible {
-    outline: 2px solid var(--global-palette2);
-    outline-offset: 3px;
-}
-
-.flacso-formacion-catalog {
-    max-width: 1280px;
-    padding-top: clamp(2rem, 4vw, 3.2rem);
-    padding-bottom: 2rem;
 }
 
 .flacso-formacion-group {
@@ -617,16 +341,6 @@
     color: var(--global-palette5);
     font-size: 0.91rem;
     line-height: 1.5;
-}
-
-.flacso-formacion-group__palette {
-    margin-top: 0.2rem;
-}
-
-.flacso-formacion-group__palette span {
-    height: 4px;
-    width: 26px;
-    border-radius: 0;
 }
 
 .flacso-formacion-group__more {
@@ -771,13 +485,6 @@
 }
 
 @media (max-width: 1120px) {
-    .flacso-formacion-hero__intro {
-        grid-template-columns: minmax(0, 1fr) minmax(160px, 245px);
-    }
-
-    .flacso-formacion-nav {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
 
     .flacso-formacion-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -789,54 +496,6 @@
 }
 
 @media (max-width: 720px) {
-    .flacso-formacion-hero {
-        padding: 2.2rem 1rem 1.5rem;
-    }
-
-    .flacso-formacion-hero__intro {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.2rem;
-    }
-
-    .flacso-formacion-hero__title {
-        font-size: clamp(2.2rem, 9vw, 3.2rem);
-    }
-
-    .flacso-formacion-hero__palette {
-        height: 18px;
-        display: flex;
-        gap: 4px;
-        transform: none;
-        justify-content: stretch;
-    }
-
-    .flacso-formacion-hero__palette span,
-    .flacso-formacion-hero__palette span:nth-child(n) {
-        flex: 1 1 0;
-        width: 0;
-        height: 9px;
-        max-width: 54px;
-        box-shadow: none;
-    }
-
-    .flacso-formacion-nav {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.45rem;
-    }
-
-    .flacso-formacion-nav__link {
-        padding: 0.7rem 0.8rem;
-        min-height: 64px;
-    }
-
-    .flacso-formacion-nav__link--seminars {
-        grid-column: 1 / -1;
-    }
-
-    .flacso-formacion-catalog {
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
 
     .flacso-formacion-group__header {
         flex-direction: column;
@@ -914,7 +573,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .flacso-formacion-nav__link,
     .flacso-formacion-card {
         transition: none;
     }
@@ -929,29 +587,6 @@
     --f-ink: var(--global-palette1);
     --f-rule: var(--global-palette6);
 }
-.flacso-formacion-hero {
-    background: var(--f-ink);
-    text-align: left;
-    padding-block: clamp(2.5rem, 5vw, 4rem);
-}
-.flacso-formacion-hero::before,
-.flacso-formacion-hero__palette,
-.flacso-formacion-nav__colors,
-.flacso-formacion-group__palette { display: none; }
-.flacso-formacion-hero__title { letter-spacing: -.03em; }
-.flacso-formacion-nav { gap: 0; border-top: 1px solid color-mix(in srgb, var(--global-palette9) 28%, transparent); margin-top: 1.75rem; }
-.flacso-formacion-nav__link {
-    min-height: 0;
-    padding: 1rem 1.1rem 1rem 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-}
-.flacso-formacion-nav__link + .flacso-formacion-nav__link { padding-left: 1.1rem; border-left: 1px solid color-mix(in srgb, var(--global-palette9) 20%, transparent); }
-.flacso-formacion-nav__link--seminars { border-style: solid; }
-.flacso-formacion-nav__link:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--global-palette9) 6%, transparent); }
-.flacso-formacion-nav__name { font-size: 1.02rem; }
 
 .flacso-formacion-group__header {
     padding-top: 1rem;
@@ -994,15 +629,6 @@
 @media (min-width: 1000px) {
     .flacso-formacion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 720px) {
-    .flacso-formacion-nav__link,
-    .flacso-formacion-nav__link + .flacso-formacion-nav__link {
-        min-height: 44px;
-        padding: .85rem .5rem .85rem 0;
-        border-left: 0;
-        border-bottom: 1px solid color-mix(in srgb, var(--global-palette9) 18%, transparent);
-    }
-}
 
 @media (max-width: 782px) {
     .flacso-formacion-group__more {
@@ -1010,40 +636,6 @@
         align-items: center;
         min-height: 44px;
     }
-}
-
-/* Cabecera y accesos del cat?logo */
-.flacso-formacion-hero {
-    background: var(--global-palette7);
-    color: var(--global-palette4);
-    padding-block: 1.5rem 2.25rem;
-    border-bottom: 1px solid var(--global-palette6);
-}
-.flacso-formacion-hero__inner,
-.flacso-formacion-catalog {
-    max-width: var(--global-content-width, 1180px);
-}
-.flacso-formacion-hero .flacso-formacion-nav {
-    border-top-color: var(--global-palette6);
-}
-.flacso-formacion-hero .flacso-formacion-nav__link {
-    min-height: 44px;
-    color: var(--global-palette1);
-}
-.flacso-formacion-hero .flacso-formacion-nav__link + .flacso-formacion-nav__link,
-.flacso-formacion-hero .flacso-formacion-nav__link {
-    border-color: var(--global-palette6);
-}
-.flacso-formacion-hero .flacso-formacion-nav__count {
-    color: var(--global-palette5);
-}
-.flacso-formacion-hero .flacso-formacion-nav__link:is(:hover, :focus-visible) {
-    background: var(--global-palette9);
-    color: var(--global-palette1);
-}
-.flacso-formacion-hero .flacso-formacion-nav__link:focus-visible {
-    outline: 2px solid var(--global-palette1);
-    outline-offset: 2px;
 }
 .flacso-formacion-page .flacso-formacion-card__status.is-open {
     color: var(--global-palette11);

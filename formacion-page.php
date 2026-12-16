@@ -90,8 +90,7 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
 
 <<?php echo flacso_child_main_tag(); ?> id="main" class="site-main flacso-formacion-page">
 
-    <section class="flacso-formacion-hero">
-        <div class="flacso-formacion-hero__inner">
+    <div class="flacso-page-band">
             <?php
             get_template_part('template-parts/components/page-header', null, [
                 'modifier' => 'light',
@@ -104,23 +103,22 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
             ]);
             ?>
 
-            <nav class="flacso-formacion-nav" aria-label="<?php esc_attr_e('Tipos de formación', 'flacso-uruguay'); ?>">
+            <nav class="flacso-filter" aria-label="<?php esc_attr_e('Tipos de formación', 'flacso-uruguay'); ?>">
                 <?php foreach ($tipos_oferta as $slug => $info) : ?>
                     <?php if (!empty($ofertas_por_tipo[$slug])) : ?>
-                        <a href="#<?php echo esc_attr($slug); ?>" class="flacso-formacion-nav__link">
-                            <span class="flacso-formacion-nav__name"><?php echo esc_html($info['label']); ?></span>
+                        <a href="#<?php echo esc_attr($slug); ?>" class="flacso-filter__item">
+                            <?php echo esc_html($info['label']); ?>
                             <?php $nav_open = count(array_filter($ofertas_por_tipo[$slug], static fn($o) => !empty($o['registration']['is_open']))); ?>
-                            <span class="flacso-formacion-nav__count"><?php echo esc_html($nav_open > 0 ? sprintf(__('%d con inscripción abierta', 'flacso-uruguay'), $nav_open) : sprintf(_n('%d propuesta', '%d propuestas', count($ofertas_por_tipo[$slug]), 'flacso-uruguay'), count($ofertas_por_tipo[$slug]))); ?></span>
+                            <span class="flacso-filter__count"><?php echo esc_html($nav_open > 0 ? sprintf(__('%d con inscripción abierta', 'flacso-uruguay'), $nav_open) : sprintf(_n('%d propuesta', '%d propuestas', count($ofertas_por_tipo[$slug]), 'flacso-uruguay'), count($ofertas_por_tipo[$slug]))); ?></span>
                         </a>
                     <?php endif; ?>
                 <?php endforeach; ?>
-                <a href="<?php echo esc_url(home_url('/formacion/seminarios/')); ?>" class="flacso-formacion-nav__link flacso-formacion-nav__link--seminars">
-                    <span class="flacso-formacion-nav__name"><?php esc_html_e('Seminarios', 'flacso-uruguay'); ?></span>
-                    <span class="flacso-formacion-nav__count"><?php esc_html_e('Formación continua', 'flacso-uruguay'); ?></span>
+                <a href="<?php echo esc_url(home_url('/formacion/seminarios/')); ?>" class="flacso-filter__item">
+                    <?php esc_html_e('Seminarios', 'flacso-uruguay'); ?>
+                    <span class="flacso-filter__count"><?php esc_html_e('Formación continua', 'flacso-uruguay'); ?></span>
                 </a>
             </nav>
-        </div>
-    </section>
+    </div>
 
     <?php
     $flacso_formacion_card_sizes = '(max-width: 600px) 40vw, (max-width: 900px) 46vw, (max-width: 1100px) 31vw, 400px';
@@ -157,7 +155,7 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
     };
     ?>
 
-    <div class="flacso-formacion-catalog">
+    <div class="flacso-page-shell flacso-formacion-catalog">
 
         <?php foreach ($tipos_oferta as $slug => $info) : ?>
             <?php if (!empty($ofertas_por_tipo[$slug])) :

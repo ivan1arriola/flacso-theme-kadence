@@ -274,23 +274,30 @@ function flacso_child_enqueue_template_assets() {
         );
     }
 
-    $public_header_paths = array(
-        'formacion',
-        'formacion/maestrias/maestria-en-genero',
-        'formacion/seminarios',
-        'sobre-nosotros/autoridades',
-        'preguntas-frecuentes',
-        'equipo',
-        'equipo/agustina-gradin',
+    // Plantillas que usan el encabezado y los controles compartidos (tests/shared-components-contract-test.php).
+    $component_templates = array(
+        'archive-convenio.php',
+        'single-convenio.php',
+        'archive-docente.php',
+        'single-docente.php',
+        'archive-seminario.php',
+        'page-autoridades.php',
+        'page-contacto.php',
+        'page-formacion.php',
+        'page-preguntas-frecuentes.php',
+        'single.php',
+        'taxonomy-tipo-oferta-academica.php',
     );
-    if ( in_array( $active_template, array( 'taxonomy-tipo-oferta-academica.php', 'single.php', 'archive-convenio.php', 'page-contacto.php' ), true )
-        || in_array( $request_path, $public_header_paths, true ) ) {
-        wp_enqueue_style(
-            'flacso-page-header',
-            get_stylesheet_directory_uri() . '/assets/css/components/page-header.css',
-            array( 'chld_thm_cfg_child' ),
-            flacso_child_asset_version( 'assets/css/components/page-header.css' )
-        );
+    if ( in_array( $active_template, $component_templates, true ) ) {
+        foreach ( array( 'page-header', 'controls' ) as $component ) {
+            $component_path = 'assets/css/components/' . $component . '.css';
+            wp_enqueue_style(
+                'flacso-' . $component,
+                get_stylesheet_directory_uri() . '/' . $component_path,
+                array( 'chld_thm_cfg_child' ),
+                flacso_child_asset_version( $component_path )
+            );
+        }
     }
 
     foreach ( $template_assets as $template_file => $asset ) {

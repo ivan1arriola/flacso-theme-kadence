@@ -27,7 +27,7 @@ check_formacion_color(strpos($styles, 'grid-template-columns: minmax(0, 1fr);') 
 check_formacion_color(strpos($styles, 'prefers-reduced-motion: reduce') !== false, 'respeto por movimiento reducido');
 
 check_formacion_color(strpos($template, "'modifier' => 'light'") !== false && strpos($template, 'template-parts/components/page-header') !== false, 'cabecera clara compartida');
-check_formacion_color(strpos($template, 'flacso-formacion-nav__count') !== false, 'navegación con cantidad de propuestas');
+check_formacion_color(strpos($template, 'flacso-filter__count') !== false, 'navegación con cantidad de propuestas');
 check_formacion_color(strpos($template, 'flacso-formacion-group__description') !== false, 'descripción académica por grupo');
 check_formacion_color(strpos($template, '(float) $carga_horaria > 0') !== false, 'no presenta horas en cero');
 check_formacion_color(strpos($styles, 'aspect-ratio: 4 / 5;') !== false, 'imágenes académicas 4:5');

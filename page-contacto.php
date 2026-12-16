@@ -25,8 +25,7 @@ $telefono_tel = preg_replace('/\D/', '', $telefono);
 ?>
 
 <<?php echo flacso_child_main_tag(); ?> class="flacso-contact-page" id="main">
-    <div class="flacso-contact-band">
-        <div class="flacso-contact-wrap">
+    <div class="flacso-page-band flacso-page-band--reading">
             <?php
             get_template_part('template-parts/components/page-header', null, array(
                 'modifier'   => 'light',
@@ -38,10 +37,9 @@ $telefono_tel = preg_replace('/\D/', '', $telefono);
                 'lede'       => __('Comunicate con Secretaría, enviá tu consulta o encontrá los datos de referencia de nuestras áreas.', 'kadence-child-flacso'),
             ));
             ?>
-        </div>
     </div>
 
-    <div class="flacso-contact-wrap flacso-contact-shell">
+    <div class="flacso-page-shell flacso-page-shell--reading flacso-contact-shell">
         <section class="flacso-contact-main" aria-label="Formulario y datos de contacto">
             <div class="flacso-contact-form-card">
                 <div class="flacso-contact-section-head">

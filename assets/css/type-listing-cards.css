@@ -1,7 +1,4 @@
 /* Las páginas por tipo comparten la retícula y el lenguaje de tarjetas de /formacion. */
-.flacso-taxonomy-container {
-    width: min(100% - 2rem, 1180px);
-}
 
 .flacso-taxonomy-oferta .flacso-ofertas-grid.flacso-formacion-grid,
 .flacso-seminarios-page .seminarios-grid.flacso-formacion-grid {

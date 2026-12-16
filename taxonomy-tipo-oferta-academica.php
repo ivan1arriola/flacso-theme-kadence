@@ -178,7 +178,7 @@ get_header();
     $term_image_id = (int) get_term_meta((int) get_queried_object_id(), 'thumbnail_id', true);
     $lede_is_short = '' !== $term_lede && mb_strlen($term_lede) <= 260;
     ?>
-    <div class="flacso-catalog-heading">
+    <div class="flacso-page-band">
     <?php
     get_template_part(
         'template-parts/components/page-header',
@@ -198,7 +198,7 @@ get_header();
     );
     ?>
     </div>
-    <div class="flacso-taxonomy-container">
+    <div class="flacso-page-shell">
 
 
         <div id="flacso-listado-ofertas"></div>

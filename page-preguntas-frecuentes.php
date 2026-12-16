@@ -17,8 +17,7 @@ $faq_intro = __('Encontrá respuestas sobre la oferta educativa de FLACSO Urugua
 get_header();
 ?>
 <<?php echo flacso_child_main_tag(); ?> class="flacso-faq-page" id="main">
-    <div class="flacso-faq-page__band">
-        <div class="flacso-faq-page__shell">
+    <div class="flacso-page-band flacso-page-band--reading">
             <?php get_template_part('template-parts/components/page-header', null, [
                 'modifier' => 'light',
                 'title' => $faq_title,
@@ -28,9 +27,8 @@ get_header();
                     ['label' => $faq_title],
                 ],
             ]); ?>
-        </div>
     </div>
-    <div class="flacso-faq-page__shell flacso-faq-page__content">
+    <div class="flacso-page-shell flacso-page-shell--reading flacso-faq-page__content">
 
         <?php
         if (class_exists('FLACSO_Preguntas_Frecuentes')) {

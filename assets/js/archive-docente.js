@@ -13,11 +13,9 @@ document.addEventListener('DOMContentLoaded', function () {
     };
     items.forEach(function (item) { item.dataset.norm = normalize(item.getAttribute('data-search')); });
 
-    if (stats) { stats.setAttribute('aria-live', 'polite'); }
-
     var more = document.createElement('div');
     more.className = 'flacso-load-more';
-    more.innerHTML = '<button type="button" class="btn-profile" id="archive-more"></button>';
+    more.innerHTML = '<button type="button" class="flacso-btn flacso-btn--outline" id="archive-more"></button>';
     grid.parentNode.insertBefore(more, grid.nextSibling);
     var moreButton = more.querySelector('button');
 

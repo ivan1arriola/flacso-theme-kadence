@@ -1,4 +1,21 @@
-/* Encabezado de página compartido (C1): Seminarios y tipos de oferta. Hereda familia y colores de Kadence. */
+/* Encabezado de página compartido (C1). Hereda familia y colores de Kadence. */
+
+/* Franja a todo el ancho que contiene el encabezado y, si hay, el buscador y los filtros. */
+.flacso-page-band {
+	box-sizing: border-box;
+	padding: 1.5rem max(var(--global-content-edge-padding, 1rem), calc((100% - var(--flacso-page-width, var(--global-content-width, 1180px))) / 2)) 2.25rem;
+	border-bottom: 1px solid var(--global-palette6);
+	background: var(--global-palette7);
+	color: var(--global-palette4);
+}
+/* Contenido de la página, alineado con la franja. */
+.flacso-page-shell {
+	width: min(100% - 2 * var(--global-content-edge-padding, 1rem), var(--flacso-page-width, var(--global-content-width, 1180px)));
+	margin-inline: auto;
+}
+.flacso-page-shell--reading,
+.flacso-page-band--reading { --flacso-page-width: var(--flacso-w-lectura, 1080px); }
+
 .flacso-page-header {
 	box-sizing: border-box;
 	display: grid;
@@ -14,7 +31,9 @@
 }
 .flacso-page-header--has-media { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); align-items: center; }
 .flacso-page-header__body { min-width: 0; }
-.flacso-page-header__breadcrumb { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1.25rem; font-size: .85rem; }
+.flacso-page-header__breadcrumb { margin: 0 0 1.25rem; font-size: .85rem; }
+.flacso-page-header__breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.flacso-page-header__breadcrumb li { display: inline-flex; align-items: center; gap: .35rem; margin: 0; }
 .flacso-page-header a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .flacso-page-header__breadcrumb a { opacity: .85; }
 .flacso-page-header__kicker {
@@ -54,7 +73,13 @@
 .flacso-page-header--reading.flacso-page-header--has-media { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
 .flacso-page-header--reading .flacso-page-header__image { aspect-ratio: 3 / 2; }
 
-/* Variante clara: sin caja; la página aporta la banda de fondo. */
+/* Perfil: retrato cuadrado, o iniciales, en la columna de imagen. */
+.flacso-page-header--portrait.flacso-page-header--has-media { grid-template-columns: minmax(0, 1fr) 200px; }
+.flacso-page-header--portrait .flacso-page-header__image,
+.flacso-page-header__initials { aspect-ratio: 1; border-radius: var(--flacso-radius-md); }
+.flacso-page-header__initials { display: grid; place-items: center; background: var(--global-palette1); color: var(--global-palette9); font-size: 3.5rem; font-weight: 800; }
+
+/* Variante clara: sin caja; la franja aporta el fondo. */
 .flacso-page-header--light-reading,
 .flacso-page-header--light {
 	width: auto;
@@ -69,7 +94,6 @@
 	margin-inline: auto;
 }
 :is(.flacso-page-header--light, .flacso-page-header--light-reading) .flacso-page-header__breadcrumb {
-	align-items: center;
 	margin: 0 0 .75rem;
 	font-size: .9rem;
 	color: var(--global-palette4);
@@ -104,10 +128,14 @@
 }
 
 @media (max-width: 767px) {
+	.flacso-page-band { padding-block: .75rem 1.75rem; }
 	.flacso-page-header__breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
 	.flacso-page-header--light .flacso-page-header__breadcrumb a { min-width: 44px; }
 	/* La variante de lectura con imagen tiene mayor especificidad que .--has-media: también debe pasar a una columna. */
 	.flacso-page-header--has-media,
 	.flacso-page-header--reading.flacso-page-header--has-media { grid-template-columns: 1fr; }
 	.flacso-page-header__image { aspect-ratio: 16 / 9; }
+	.flacso-page-header--portrait.flacso-page-header--has-media { grid-template-columns: minmax(0, 1fr); }
+	.flacso-page-header--portrait .flacso-page-header__media { width: 112px; }
+	.flacso-page-header__initials { font-size: 2.25rem; }
 }

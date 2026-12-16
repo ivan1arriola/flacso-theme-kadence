@@ -74,10 +74,7 @@ $total_count  = (int) $equipo_query->post_count;
 ?>
 
 <<?php echo flacso_child_main_tag(); ?> class="flacso-docentes-archive" id="main">
-    <!-- Hero Section con selector de pestañas y buscador -->
-    <header class="archive-hero">
-        <div class="site-container">
-            <div class="hero-content">
+    <div class="flacso-page-band">
                 <?php get_template_part('template-parts/components/page-header', null, [
                     'modifier' => 'light',
                     'breadcrumb' => [
@@ -89,34 +86,30 @@ $total_count  = (int) $equipo_query->post_count;
                 ]); ?>
 
                 <!-- Pestañas de navegación por rol -->
-                <nav class="flacso-equipo-tabs" aria-label="<?php esc_attr_e('Filtrar equipo por rol', 'flacso-uruguay'); ?>">
-                    <a href="<?php echo esc_url(home_url('/equipo/')); ?>" class="flacso-equipo-tab<?php echo $active_view === 'all' ? ' is-active' : ''; ?>"<?php echo $active_view === 'all' ? ' aria-current="page"' : ''; ?>>
+                <nav class="flacso-filter" aria-label="<?php esc_attr_e('Filtrar equipo por rol', 'flacso-uruguay'); ?>">
+                    <a href="<?php echo esc_url(home_url('/equipo/')); ?>" class="flacso-filter__item"<?php echo $active_view === 'all' ? ' aria-current="page"' : ''; ?>>
                         <i class="bi bi-people-fill" aria-hidden="true"></i> <?php esc_html_e('Todo el Equipo', 'flacso-uruguay'); ?>
                     </a>
-                    <a href="<?php echo esc_url(home_url('/equipo/docentes/')); ?>" class="flacso-equipo-tab<?php echo $active_view === 'docentes' ? ' is-active' : ''; ?>"<?php echo $active_view === 'docentes' ? ' aria-current="page"' : ''; ?>>
+                    <a href="<?php echo esc_url(home_url('/equipo/docentes/')); ?>" class="flacso-filter__item"<?php echo $active_view === 'docentes' ? ' aria-current="page"' : ''; ?>>
                         <i class="bi bi-mortarboard-fill" aria-hidden="true"></i> <?php esc_html_e('Cuerpo Docente', 'flacso-uruguay'); ?>
                     </a>
-                    <a href="<?php echo esc_url(home_url('/equipo/administrativo/')); ?>" class="flacso-equipo-tab<?php echo $active_view === 'administrativo' ? ' is-active' : ''; ?>"<?php echo $active_view === 'administrativo' ? ' aria-current="page"' : ''; ?>>
+                    <a href="<?php echo esc_url(home_url('/equipo/administrativo/')); ?>" class="flacso-filter__item"<?php echo $active_view === 'administrativo' ? ' aria-current="page"' : ''; ?>>
                         <i class="bi bi-briefcase-fill" aria-hidden="true"></i> <?php esc_html_e('Equipo Administrativo', 'flacso-uruguay'); ?>
                     </a>
                 </nav>
 
-                <div class="search-container">
-                    <label class="search-label" for="archive-search"><?php esc_html_e('Buscar en el equipo', 'flacso-uruguay'); ?></label>
-                    <div class="search-box">
-                        <span class="search-icon" aria-hidden="true">🔍</span>
+                    <label class="flacso-search-label" for="archive-search"><?php esc_html_e('Buscar en el equipo', 'flacso-uruguay'); ?></label>
+                    <div class="flacso-search">
+                        <i class="bi bi-search" aria-hidden="true"></i>
                         <input type="search" id="archive-search" placeholder="<?php echo esc_attr($search_placeholder); ?>">
                     </div>
-                    <div class="search-stats" id="search-stats">
+                    <p class="flacso-search-status" id="search-stats" aria-live="polite">
                         <?php printf(esc_html__('Mostrando %d perfiles', 'flacso-uruguay'), $total_count); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+                    </p>
+    </div>
 
     <div class="archive-main">
-        <div class="site-container">
+        <div class="flacso-page-shell">
             <div id="docentes-grid" class="docentes-grid">
                 <?php if ($equipo_query->have_posts()) : ?>
                     <?php while ($equipo_query->have_posts()) : $equipo_query->the_post(); ?>
@@ -136,49 +129,34 @@ $total_count  = (int) $equipo_query->post_count;
                         $iniciales = function_exists('dp_iniciales') ? dp_iniciales($nombre, $apellido, 'D') : 'FL';
                         ?>
 
-                        <article class="docente-card-mini docente-item" data-search="<?php echo esc_attr(strtolower($nombre_completo . ' ' . $titulo_academico . ' ' . $cargo)); ?>">
-                            <div class="card-inner">
-                                <div class="card-avatar">
-                                    <?php if (has_post_thumbnail()) : ?>
-                                        <?php the_post_thumbnail('thumbnail', ['class' => 'avatar-img', 'sizes' => '100px']); // se ve a 100 px: no cargar 300 px ?>
-                                    <?php else : ?>
-                                        <div class="avatar-fallback"><?php echo esc_html($iniciales); ?></div>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-meta">
-                                        <?php if (!empty($roles)) : ?>
-                                            <div class="flacso-equipo-card__badges">
-                                                <?php if (in_array('docente', $roles, true)) : ?>
-                                                    <span class="flacso-badge flacso-badge--docente"><?php esc_html_e('Docente', 'flacso-uruguay'); ?></span>
-                                                <?php endif; ?>
-                                                <?php if (in_array('administrativo', $roles, true)) : ?>
-                                                    <span class="flacso-badge flacso-badge--administrativo"><?php esc_html_e('Gestión / Equipo', 'flacso-uruguay'); ?></span>
-                                                <?php endif; ?>
-                                            </div>
-                                        <?php endif; ?>
-
-                                        <?php if ($prefijo_abrev) : ?>
-                                            <span class="prefijo"><?php echo esc_html($prefijo_abrev); ?></span>
-                                        <?php endif; ?>
-                                        <h2 class="nombre"><?php echo esc_html($nombre_completo); ?></h2>
-
-                                        <?php if ($cargo) : ?>
-                                            <p class="flacso-equipo-card__cargo"><strong><?php echo esc_html($cargo); ?></strong></p>
-                                        <?php endif; ?>
-
-                                        <?php if ($titulo_academico) : ?>
-                                            <p class="titulo"><?php echo esc_html($titulo_academico); ?></p>
-                                        <?php endif; ?>
-                                    </div>
-                                    <?php if ($resumen) : ?>
-                                        <p class="resumen"><?php echo esc_html($resumen); ?></p>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="card-footer">
-                                    <a href="<?php the_permalink(); ?>" class="btn-profile"><?php esc_html_e('Ver Perfil', 'flacso-uruguay'); ?></a>
-                                </div>
+                        <article class="flacso-person docente-item" data-search="<?php echo esc_attr(mb_strtolower($nombre_completo . ' ' . $titulo_academico . ' ' . $cargo)); ?>">
+                            <div class="flacso-person__avatar" aria-hidden="true">
+                                <?php if (has_post_thumbnail()) : ?>
+                                    <?php the_post_thumbnail('thumbnail', ['alt' => '', 'sizes' => '112px']); // se ve a 112 px: no cargar 300 px ?>
+                                <?php else : ?>
+                                    <?php echo esc_html($iniciales); ?>
+                                <?php endif; ?>
                             </div>
+                            <?php if (!empty($roles)) : ?>
+                                <div class="flacso-badges">
+                                    <?php if (in_array('docente', $roles, true)) : ?>
+                                        <span class="flacso-badge"><?php esc_html_e('Docente', 'flacso-uruguay'); ?></span>
+                                    <?php endif; ?>
+                                    <?php if (in_array('administrativo', $roles, true)) : ?>
+                                        <span class="flacso-badge"><?php esc_html_e('Gestión / Equipo', 'flacso-uruguay'); ?></span>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+                            <h2 class="flacso-person__name"><a class="flacso-person__link" href="<?php the_permalink(); ?>"><?php echo esc_html($prefijo_abrev && !str_contains($nombre_completo, $prefijo_abrev) ? $prefijo_abrev . ' ' . $nombre_completo : $nombre_completo); ?></a></h2>
+                            <?php if ($cargo) : ?>
+                                <p class="flacso-person__role"><?php echo esc_html($cargo); ?></p>
+                            <?php endif; ?>
+                            <?php if ($titulo_academico) : ?>
+                                <p class="flacso-person__meta"><?php echo esc_html($titulo_academico); ?></p>
+                            <?php endif; ?>
+                            <?php if ($resumen) : ?>
+                                <p class="flacso-person__meta"><?php echo esc_html($resumen); ?></p>
+                            <?php endif; ?>
                         </article>
                     <?php endwhile; wp_reset_postdata(); ?>
                 <?php else : ?>

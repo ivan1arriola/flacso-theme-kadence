@@ -22,6 +22,7 @@ while (have_posts()) :
     ?>
 
     <<?php echo flacso_child_main_tag(); ?> class="flacso-single-post" id="main">
+        <div class="flacso-page-band flacso-page-band--reading">
         <?php
         get_template_part(
             'template-parts/components/page-header',
@@ -43,6 +44,7 @@ while (have_posts()) :
             ]
         );
         ?>
+        </div>
 
         <div class="flacso-single-container">
 

@@ -46,71 +46,36 @@ while (have_posts()) :
     ?>
 
     <<?php echo flacso_child_main_tag(); ?> class="flacso-docente-page" id="main">
-        <div class="docente-container">
-
-            <!-- Breadcrumb Moderno -->
-            <nav class="docente-breadcrumb flacso-page-header__breadcrumb" aria-label="<?php esc_attr_e('Navegación', 'flacso-uruguay'); ?>">
-                <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Inicio', 'flacso-uruguay'); ?></a>
-                <span class="sep">/</span>
-                <a href="<?php echo esc_url(home_url('/equipo/')); ?>"><?php esc_html_e('Equipo', 'flacso-uruguay'); ?></a>
-                <span class="sep">/</span>
-                <a href="<?php echo esc_url($archive_url); ?>"><?php echo esc_html($archive_label); ?></a>
-                <span class="sep">/</span>
-                <span class="current"><?php echo esc_html($nombre_completo); ?></span>
-            </nav>
-
-            <!-- Hero Section Premium -->
-            <header class="docente-hero flacso-page-header flacso-page-header--light">
-                <div class="hero-content">
-                    <div class="hero-main">
-                        <div class="hero-avatar-wrapper">
-                            <?php if (has_post_thumbnail($docente_id)) : ?>
-                                <?php echo get_the_post_thumbnail($docente_id, 'large', ['class' => 'hero-avatar-img']); ?>
-                            <?php else : ?>
-                                <div class="hero-avatar-fallback"><?php echo esc_html($iniciales); ?></div>
-                            <?php endif; ?>
-                        </div>
-                        <div class="hero-text">
-                            <div class="hero-badges">
-                                <?php if (in_array('docente', $roles, true)) : ?>
-                                    <span class="hero-badge">
-                                        <?php esc_html_e('Cuerpo Docente', 'flacso-uruguay'); ?>
-                                    </span>
-                                <?php endif; ?>
-                                <?php if (in_array('administrativo', $roles, true)) : ?>
-                                    <span class="hero-badge">
-                                        <?php esc_html_e('Equipo de Gestión / Administrativo', 'flacso-uruguay'); ?>
-                                    </span>
-                                <?php endif; ?>
-                            </div>
-
-                            <h1 class="hero-name flacso-page-header__title"><?php echo esc_html($nombre_completo); ?></h1>
-
-                            <?php if ($cargo) : ?>
-                                <p class="hero-cargo">
-                                    <?php echo esc_html($cargo); ?>
-                                </p>
-                            <?php endif; ?>
-
-                            <?php if ($titulo_academico) : ?>
-                                <p class="hero-title"><?php echo esc_html($titulo_academico); ?></p>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                    <div class="hero-actions">
-                        <a href="<?php echo esc_url($archive_url); ?>" class="btn-back">
-                            <span class="icon">←</span> <?php printf(esc_html__('Volver a %s', 'flacso-uruguay'), esc_html($archive_label)); ?>
-                        </a>
-                    </div>
-                </div>
-            </header>
+        <div class="flacso-page-band">
+            <?php
+            get_template_part('template-parts/components/page-header', null, [
+                'modifier'    => 'light',
+                'breadcrumb'  => array_values(array_filter([
+                    ['label' => __('Inicio', 'flacso-uruguay'), 'url' => home_url('/')],
+                    ['label' => __('Equipo', 'flacso-uruguay'), 'url' => home_url('/equipo/')],
+                    $archive_url !== home_url('/equipo/') ? ['label' => $archive_label, 'url' => $archive_url] : null,
+                    ['label' => $nombre_completo],
+                ])),
+                'title'       => $nombre_completo,
+                'lede'        => implode('. ', array_filter([$cargo, $titulo_academico])),
+                'facts'       => array_values(array_filter([
+                    in_array('docente', $roles, true) ? __('Cuerpo Docente', 'flacso-uruguay') : '',
+                    in_array('administrativo', $roles, true) ? __('Equipo de Gestión / Administrativo', 'flacso-uruguay') : '',
+                ])),
+                'image_id'    => (int) get_post_thumbnail_id($docente_id),
+                'image_size'  => 'medium',
+                'image_sizes' => '200px',
+                'initials'    => $iniciales,
+            ]);
+            ?>
+        </div>
+        <div class="flacso-page-shell docente-content">
 
             <div class="docente-grid">
                 <!-- Columna Principal: CV -->
                 <div class="docente-main">
                     <section class="docente-card profile-section">
                         <div class="card-header">
-                            <span class="icon">📜</span>
                             <h2><?php esc_html_e('Trayectoria Profesional', 'flacso-uruguay'); ?></h2>
                         </div>
                         <div class="cv-content">
@@ -128,7 +93,7 @@ while (have_posts()) :
                     <?php if (!empty($docente_redes)) : ?>
                         <section class="docente-card contact-section">
                             <div class="card-header">
-                                <h3><?php esc_html_e('Redes y Enlaces', 'flacso-uruguay'); ?></h3>
+                                <h2><?php esc_html_e('Redes y Enlaces', 'flacso-uruguay'); ?></h2>
                             </div>
                             <div class="social-grid">
                                 <?php foreach ($docente_redes as $red) :
@@ -136,7 +101,7 @@ while (have_posts()) :
                                     if (!$url) continue;
                                     $label = !empty($red['label']) ? $red['label'] : __('Perfil', 'flacso-uruguay');
                                 ?>
-                                    <a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener noreferrer" class="social-btn">
+                                    <a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener noreferrer" class="flacso-btn flacso-btn--outline">
                                         <?php echo esc_html($label); ?>
                                     </a>
                                 <?php endforeach; ?>
@@ -145,9 +110,9 @@ while (have_posts()) :
                     <?php endif; ?>
 
                     <?php if (current_user_can('edit_post', $docente_id)) : ?>
-                        <div class="admin-notice">
+                        <div class="docente-card">
                             <p><?php esc_html_e('Estás viendo este perfil como administrador.', 'flacso-uruguay'); ?></p>
-                            <a href="<?php echo esc_url(get_edit_post_link()); ?>" class="btn-admin"><?php esc_html_e('Editar en WordPress', 'flacso-uruguay'); ?></a>
+                            <a href="<?php echo esc_url(get_edit_post_link()); ?>" class="flacso-btn flacso-btn--outline"><?php esc_html_e('Editar en WordPress', 'flacso-uruguay'); ?></a>
                         </div>
                     <?php endif; ?>
                 </aside>

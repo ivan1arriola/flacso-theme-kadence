@@ -1,190 +1,31 @@
-        .flacso-docente-page {
-            --slate-50: var(--global-palette8);
-            --slate-100: var(--global-palette7);
-            --slate-200: var(--global-palette6);
-            --slate-300: var(--global-palette6);
-            --slate-400: var(--global-palette5);
-            --slate-600: var(--global-palette5);
-            --slate-700: var(--global-palette4);
-            --slate-800: var(--global-palette4);
-            --slate-900: var(--global-palette3);
-            --primary: var(--global-palette1);
-            --accent: var(--global-palette2);
-            
-            background-color: var(--slate-50);
-            min-height: 100vh;
-            padding-bottom: 5rem;
-            color: var(--slate-800);
-        }
+/* Perfil del equipo. El encabezado y los botones son los compartidos. */
+.flacso-docente-page {
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+    background: var(--global-palette8);
+    color: var(--global-palette4);
+}
+.docente-content { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.docente-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 340px);
+    align-items: start;
+    gap: 2rem;
+}
+.docente-card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--global-palette6);
+    border-radius: var(--flacso-radius-md);
+    background: var(--global-palette9);
+}
+.docente-card h2 { margin: 0 0 1rem; color: var(--global-palette1); font-size: 1.5rem; font-weight: 700; }
+.cv-content { font-size: 1.0625rem; line-height: 1.7; }
+.cv-content p { margin-bottom: 1.25rem; }
+.docente-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+.docente-sidebar h2 { font-size: 1.1rem; }
+.social-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* Sin redes cargadas la trayectoria ocupa todo el ancho. */
+.docente-grid:not(:has(.docente-sidebar > *)) { grid-template-columns: minmax(0, 1fr); }
 
-        .docente-container {
-            width: min(calc(100% - 2 * var(--global-content-edge-padding, 1rem)), var(--global-content-width));
-            margin: 0 auto;
-        }
-
-        /* Breadcrumb */
-        .docente-breadcrumb {
-            padding: 1.5rem 0;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--slate-400);
-        }
-        .docente-breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .docente-breadcrumb .current { color: var(--slate-600); }
-
-        /* Hero Section */
-        .docente-hero {
-            position: relative;
-            border-radius: 24px;
-            overflow: hidden;
-            margin-bottom: 2rem;
-            background: var(--global-palette7);
-            border: 1px solid var(--global-palette6);
-        }
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            padding: 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 2rem;
-        }
-        .hero-main {
-            display: flex;
-            align-items: center;
-            gap: 2.5rem;
-        }
-        .hero-avatar-wrapper {
-            width: 160px;
-            height: 160px;
-            border-radius: 20%;
-            overflow: hidden;
-            border: 1px solid var(--global-palette6);
-            background: var(--global-palette9);
-        }
-        .hero-avatar-img { width: 100%; height: 100%; object-fit: cover; }
-        .hero-avatar-fallback {
-            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-            font-size: 3rem; font-weight: 800; color: var(--global-palette9); background: var(--primary);
-        }
-        .hero-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
-        .hero-cargo { color: var(--global-palette4); margin: .35rem 0; }
-        .hero-badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            background: var(--global-palette9);
-            color: var(--global-palette3);
-            border: 1px solid var(--global-palette6);
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-        }
-        .hero-name {
-            color: var(--global-palette1);
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin: 0;
-            font-weight: 800;
-            line-height: 1.1;
-        }
-        .hero-title {
-            color: var(--global-palette5);
-            font-size: 1.2rem;
-            margin-top: 0.5rem;
-        }
-
-        .btn-back {
-            background: var(--global-palette9);
-            color: var(--global-palette1);
-            display: inline-flex;
-            align-items: center;
-            gap: .4rem;
-            min-height: 44px;
-            border: 1px solid var(--global-palette1);
-            padding: 0.75rem 1.5rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        .btn-back:hover { background: var(--global-palette7); color: var(--global-palette3); }
-
-        /* Grid */
-        .docente-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(16rem, 340px);
-            gap: 2rem;
-        }
-
-        /* Cards */
-        .docente-card {
-            background: var(--global-palette9);
-            border-radius: 1rem;
-            padding: 2.5rem;
-            border: 1px solid var(--slate-200);
-        }
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--slate-100);
-        }
-        .card-header h2, .card-header h3 { margin: 0; color: var(--primary); font-size: 1.5rem; font-weight: 700; }
-        .card-header h3 { font-size: 1.1rem; }
-
-        .cv-content { line-height: 1.8; color: var(--slate-700); font-size: 1.1rem; }
-        .cv-content p { margin-bottom: 1.25rem; }
-
-        /* Sidebar */
-        .docente-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
-        .contact-methods { display: flex; flex-direction: column; gap: 1rem; }
-        .contact-item {
-            background: var(--slate-50);
-            padding: 1rem;
-            border-radius: 12px;
-            border: 1px solid var(--slate-200);
-        }
-        .contact-item .label { display: block; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; font-weight: 700; margin-bottom: 0.25rem; }
-        .contact-item .value { color: var(--primary); text-decoration: none; font-weight: 600; word-break: break-all; }
-        
-        .social-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-        .social-btn {
-            background: var(--global-palette9);
-            border: 1px solid var(--slate-200);
-            padding: 0.5rem 1rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            text-decoration: none;
-            color: var(--slate-700);
-            transition: all 0.2s ease;
-        }
-        .social-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--slate-50); }
-
-        .admin-notice {
-            background: var(--primary);
-            color: var(--global-palette9);
-            padding: 1.5rem;
-            border-radius: 16px;
-            text-align: center;
-        }
-        .admin-notice p { margin-bottom: 1rem; font-size: 0.9rem; opacity: 0.9; }
-        .btn-admin { background: var(--accent); color: var(--slate-900); padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.85rem; display: block; }
-
-        /* Responsive */
-        @media (max-width: 992px) {
-            .docente-grid { grid-template-columns: 1fr; }
-            .hero-content { flex-direction: column; text-align: center; padding: 2rem; }
-            .hero-main { flex-direction: column; gap: 1.5rem; }
-            .docente-card { padding: 1.5rem; }
-        }
+@media (max-width: 992px) {
+    .docente-grid { grid-template-columns: minmax(0, 1fr); }
+}

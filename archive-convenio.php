@@ -37,8 +37,7 @@ foreach ($items as $item) {
 }
 ?>
 <<?php echo flacso_child_main_tag(); ?> class="flacso-convenios-archive" id="main">
-    <div class="flacso-convenios-band">
-        <div class="flacso-wrap">
+    <div class="flacso-page-band">
             <?php
             get_template_part('template-parts/components/page-header', null, [
                 'modifier'   => 'light',
@@ -70,7 +69,7 @@ foreach ($items as $item) {
                             <button class="flacso-convenios-search__clear" type="button" data-convenios-clear hidden><?php esc_html_e('Limpiar filtros', 'kadence-child-flacso'); ?></button>
                         </span>
                     </div>
-                    <div class="flacso-convenios-search__control">
+                    <div class="flacso-search">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
                         <input id="convenios-search" type="search" placeholder="<?php esc_attr_e('Nombre o sigla', 'kadence-child-flacso'); ?>" autocomplete="off" data-convenios-search>
                     </div>
@@ -88,10 +87,9 @@ foreach ($items as $item) {
                     </ul>
                 </nav>
             <?php endif; ?>
-        </div>
     </div>
 
-    <div class="flacso-wrap flacso-convenios-listing">
+    <div class="flacso-page-shell flacso-convenios-listing">
         <?php if ($groups) : ?>
             <h2 id="convenios-listado" tabindex="-1"><?php esc_html_e('Instituciones con convenio', 'kadence-child-flacso'); ?></h2>
             <?php foreach ($groups as $letter => $group) : ?>

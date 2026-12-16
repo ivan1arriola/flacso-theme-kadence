@@ -2,15 +2,6 @@
   background: var(--global-palette8);
   color: var(--global-palette4);
 }
-.flacso-contact-wrap {
-  width: min(100% - 2 * var(--flacso-gutter, var(--global-content-edge-padding)), var(--flacso-w-lectura, var(--global-content-width)));
-  margin-inline: auto;
-}
-.flacso-contact-band {
-  background: var(--global-palette7);
-  border-bottom: 1px solid var(--global-palette6);
-  padding-block: 1.5rem 2.25rem;
-}
 .flacso-contact-shell {
   padding-block: 2rem 3.5rem;
   display: grid;
@@ -243,9 +234,6 @@
   font-size: 0.9rem;
 }
 @media (max-width: 767px) {
-  .flacso-contact-band {
-    padding-block: 0.85rem 1.75rem;
-  }
   .flacso-contact-shell {
     padding-block: 1.5rem 2.5rem;
     gap: 1.5rem;
