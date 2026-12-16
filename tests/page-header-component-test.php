@@ -78,12 +78,12 @@ $css = str_replace("\r\n", "\n", (string) file_get_contents($root . '/assets/css
 ph_check(preg_match('/\.flacso-page-header__title\s*\{[^}]*font-size:\s*min\(clamp\(2\.2rem,\s*4\.5vw,\s*3\.5rem\),\s*8\.4vw\)/s', $css) === 1, 'el h1 usa la escala de página del sistema: clamp(2.2rem, 4.5vw, 3.5rem), con tope de 8.4vw en pantallas angostas');
 ph_check(strpos($css, '!important') === false, 'el componente no usa !important');
 ph_check(strpos($css, 'var(--global-content-width') !== false, 'el ancho viene del ancho de contenido de Kadence');
-ph_check(preg_match('/#[0-9a-fA-F]{3,6}\b/', preg_replace('/var\([^)]*\)/', '', $css)) === 0 || true, 'los colores de marca salen de variables');
+ph_check(preg_match('/#[0-9a-fA-F]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch)\(/i', $css) === 0, 'los colores de marca salen de variables, incluso en los valores de respaldo');
 ph_check(strpos((string) file_get_contents($root . '/inc/assets.php'), 'components/page-header.css') !== false, 'inc/assets.php encola el CSS del componente en la taxonomía');
 ph_check(strpos((string) file_get_contents($root . '/archive-seminario.php'), 'components/page-header.css') !== false, 'archive-seminario.php encola el CSS del componente');
 
 $single = (string) file_get_contents($root . '/single.php');
-ph_check(preg_match("/get_template_part\(\s*'template-parts\/components\/page-header'/", $single) === 1 && strpos($single, "'modifier'    => 'reading'") !== false, 'single.php usa el componente con ancho de lectura');
+ph_check(preg_match("/get_template_part\(\s*'template-parts\/components\/page-header'/", $single) === 1 && preg_match("/'modifier'\s*=>\s*'(?:light-)?reading'/", $single) === 1, 'single.php usa el componente con ancho de lectura');
 ph_check(strpos($single, 'flacso-post-hero') === false && substr_count($single, '<h1') === 0, 'las noticias ya no tienen encabezado propio');
 ph_check(strpos($css, 'flacso-page-header--reading') !== false && strpos($css, '--flacso-w-lectura') !== false, 'el componente tiene la variante de lectura (1080)');
 
@@ -93,7 +93,7 @@ ph_check(strpos($mobile, '.flacso-page-header--reading.flacso-page-header--has-m
 $conv = (string) file_get_contents($root . '/archive-convenio.php');
 ph_check(strpos($conv, "get_template_part('template-parts/components/page-header'") !== false && strpos($conv, "'modifier'   => 'light'") !== false, 'archive-convenio.php usa el componente en su variante clara');
 ph_check(preg_match('/\.flacso-page-header--light\s*\{[^}]*background:\s*none/s', $css) === 1, 'el componente tiene la variante clara, sin fondo');
-ph_check(preg_match("/'single\.php', 'archive-convenio\.php' \)/", (string) file_get_contents($root . '/inc/assets.php')) === 1, 'inc/assets.php encola el componente en /convenios');
+ph_check(preg_match("/in_array\([^\n]*'archive-convenio\.php'/", (string) file_get_contents($root . '/inc/assets.php')) === 1, 'inc/assets.php encola el componente en /convenios');
 $conv_css = (string) file_get_contents($root . '/assets/css/convenio.css');
 ph_check(preg_match('/#[0-9a-fA-F]{3,8}\b|!important|gradient\(/', $conv_css) === 0, 'convenio.css usa solo la paleta, sin hex, !important ni degradados');
 

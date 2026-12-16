@@ -27,7 +27,7 @@ while (have_posts()) :
             'template-parts/components/page-header',
             null,
             [
-                'modifier'    => 'reading',
+                'modifier'    => 'light-reading',
                 'breadcrumb'  => [
                     ['label' => __('Inicio', 'flacso-uruguay'), 'url' => home_url('/')],
                     ['label' => __('Noticias', 'flacso-uruguay'), 'url' => $blog_url],

@@ -1,11 +1,11 @@
 .flacso-taxonomy-oferta {
-    --flacso-blue: #1d3a72;
-    --flacso-blue-dark: #0f1a2d;
-    --flacso-yellow: #fed222;
-    --flacso-text: #1f2937;
-    --flacso-muted: #64748b;
-    --flacso-border: #e2e8f0;
-    --flacso-bg: #f8fafc;
+    --flacso-blue: var(--global-palette1);
+    --flacso-blue-dark: var(--global-palette3);
+    --flacso-yellow: var(--global-palette2);
+    --flacso-text: var(--global-palette3);
+    --flacso-muted: var(--global-palette5);
+    --flacso-border: var(--global-palette7);
+    --flacso-bg: var(--global-palette8);
 
     background: var(--flacso-bg);
     color: var(--flacso-text);
@@ -24,11 +24,11 @@
     gap: 0.45rem;
     padding: 0 0 1rem;
     font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--global-palette9) 70%, transparent);
 }
 
 .flacso-taxonomy-breadcrumb a {
-    color: #ffffff;
+    color: var(--global-palette9);
     text-decoration: none;
     font-weight: 500;
 }
@@ -38,7 +38,7 @@
 }
 
 .flacso-taxonomy-breadcrumb span {
-    color: rgba(255, 255, 255, 0.6);
+    color: color-mix(in srgb, var(--global-palette9) 60%, transparent);
 }
 
 .flacso-ofertas-group + .flacso-ofertas-group {
@@ -47,13 +47,13 @@
 
 .flacso-taxonomy-hero {
     background:
-        radial-gradient(circle at top right, rgba(254, 210, 34, 0.16), transparent 34%),
+        radial-gradient(circle at top right, color-mix(in srgb, var(--global-palette2) 16%, transparent), transparent 34%),
         linear-gradient(135deg, var(--flacso-blue-dark), var(--flacso-blue));
-    color: #ffffff;
+    color: var(--global-palette9);
     border-radius: 22px;
     padding: clamp(2rem, 4vw, 3.25rem);
     margin-bottom: 2rem;
-    box-shadow: 0 18px 45px rgba(15, 26, 45, 0.14);
+    box-shadow: 0 18px 45px color-mix(in srgb, var(--global-palette3) 14%, transparent);
     display: flex;
     gap: 2rem;
     align-items: center;
@@ -65,7 +65,7 @@
 }
 
 .flacso-taxonomy-hero__title {
-    color: #ffffff;
+    color: var(--global-palette9);
     font-size: clamp(2rem, 4.2vw, 3.4rem);
     line-height: 1.08;
     letter-spacing: -0.035em;
@@ -76,7 +76,7 @@
 .flacso-taxonomy-hero__description {
     margin-top: 1rem;
     font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.85);
+    color: color-mix(in srgb, var(--global-palette9) 85%, transparent);
     line-height: 1.6;
     max-width: 680px;
 }
@@ -86,7 +86,7 @@
     margin: 0;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--global-palette3) 25%, transparent);
 }
 
 .flacso-taxonomy-hero__image {
@@ -120,11 +120,11 @@
 }
 
 .flacso-premium-card {
-    background: #ffffff;
+    background: var(--global-palette9);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--global-palette3) 5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--global-palette3) 4%, transparent);
     display: flex;
     flex-direction: column;
     transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -134,14 +134,14 @@
 
 .flacso-premium-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(5, 25, 56, 0.12);
+    box-shadow: 0 15px 35px color-mix(in srgb, var(--global-palette3) 12%, transparent);
 }
 
 .flacso-premium-card__image-wrap {
     position: relative;
     height: 220px;
     overflow: hidden;
-    background: #f1f5f9;
+    background: var(--global-palette8);
 }
 
 .flacso-premium-card__img {
@@ -161,7 +161,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #cbd5e1;
+    color: var(--global-palette6);
 }
 
 .flacso-premium-card__badges {
@@ -181,7 +181,7 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--global-palette3) 15%, transparent);
 }
 
 .flacso-badge--open {
@@ -202,7 +202,7 @@
     gap: 16px;
     margin-bottom: 12px;
     font-size: 0.8rem;
-    color: #64748b;
+    color: var(--global-palette5);
     font-weight: 600;
 }
 
@@ -238,7 +238,7 @@
 .flacso-premium-card__excerpt {
     font-size: 0.9rem;
     line-height: 1.6;
-    color: #475569;
+    color: var(--global-palette5);
     margin-bottom: 24px;
     flex-grow: 1;
 }
@@ -246,7 +246,7 @@
 .flacso-premium-card__footer {
     margin-top: auto;
     padding-top: 16px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid var(--global-palette8);
 }
 
 .flacso-premium-card__cta {
@@ -277,7 +277,7 @@
     position: absolute;
     inset: 0;
     border-radius: 16px;
-    background: linear-gradient(135deg, rgba(22, 57, 112, 0.22), rgba(5, 25, 56, 0.08));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--global-palette1) 22%, transparent), color-mix(in srgb, var(--global-palette3) 8%, transparent));
     pointer-events: none;
 }
 
@@ -288,23 +288,23 @@
     padding: 12px 14px;
     border-radius: 12px;
     background: var(--flacso-blue-light);
-    color: #ffffff;
+    color: var(--global-palette9);
     font-weight: 900;
     text-align: center;
 }
 
 .flacso-premium-card__cta svg {
-    fill: #ffffff;
+    fill: var(--global-palette9);
 }
 
 .flacso-premium-card:hover .flacso-premium-card__cta {
     gap: 8px;
-    color: #ffffff;
+    color: var(--global-palette9);
     background: var(--flacso-blue-dark);
 }
 
 .flacso-premium-card:hover .flacso-premium-card__cta svg {
-    fill: #ffffff;
+    fill: var(--global-palette9);
 }
 
 @media (max-width: 767px) {
@@ -333,8 +333,8 @@
         z-index: 3;
         margin-bottom: 1rem;
         font-size: 1rem;
-        background: #ffffff;
-        box-shadow: 0 6px 16px rgba(5, 25, 56, 0.08);
+        background: var(--global-palette9);
+        box-shadow: 0 6px 16px color-mix(in srgb, var(--global-palette3) 8%, transparent);
     }
 
     .flacso-ofertas-grid {
@@ -344,7 +344,7 @@
 
     .flacso-premium-card {
         border-radius: 14px;
-        box-shadow: 0 6px 18px rgba(5, 25, 56, 0.08);
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--global-palette3) 8%, transparent);
     }
 
     .flacso-premium-card__image-wrap {
@@ -380,7 +380,7 @@
     }
 }
 .flacso-badge--soon {
-    background: #e9edf2;
+    background: var(--global-palette7);
     color: var(--flacso-blue-dark);
 }
 .flacso-premium-card--link {
@@ -409,18 +409,18 @@
 }
 
 .flacso-premium-card__cta--open {
-    background: #248138;
-    color: #ffffff;
-    box-shadow: 0 8px 18px rgba(36, 129, 56, 0.22);
+    background: var(--global-palette11);
+    color: var(--global-palette9);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--global-palette11) 22%, transparent);
 }
 
 .flacso-premium-card:hover .flacso-premium-card__cta--open {
-    background: #1b6d2b;
-    color: #ffffff;
+    background: var(--global-palette11);
+    color: var(--global-palette9);
 }
 
 .flacso-premium-card:hover .flacso-premium-card__cta--open svg {
-    fill: #ffffff;
+    fill: var(--global-palette9);
 }
 
 @media (max-width: 767px) {
@@ -452,20 +452,20 @@
     gap: 0.5rem;
     margin: 0 0 1.5rem;
     padding: 1.15rem 1.35rem;
-    border: 1px solid rgba(5, 25, 56, 0.08);
+    border: 1px solid color-mix(in srgb, var(--global-palette3) 8%, transparent);
     border-left: 5px solid var(--flacso-yellow);
     border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 0 8px 22px rgba(5, 25, 56, 0.05);
+    background: var(--global-palette9);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--global-palette3) 5%, transparent);
 }
 
 .flacso-ofertas-toolbar--open {
-    border-left-color: #16a34a;
+    border-left-color: var(--global-palette11);
 }
 
 .flacso-ofertas-toolbar--soon {
-    border-left-color: #64748b;
-    background: #f8fafc;
+    border-left-color: var(--global-palette5);
+    background: var(--global-palette8);
 }
 
 .flacso-ofertas-toolbar__header {
@@ -499,20 +499,20 @@
 }
 
 .flacso-ofertas-toolbar__count--open {
-    background: #dcfce7;
-    color: #15803d;
-    border: 1px solid rgba(22, 163, 74, 0.25);
+    background: color-mix(in srgb, var(--global-palette11) 14%, var(--global-palette9));
+    color: var(--global-palette11);
+    border: 1px solid color-mix(in srgb, var(--global-palette11) 25%, transparent);
 }
 
 .flacso-ofertas-toolbar__count--soon {
-    background: #e2e8f0;
-    color: #475569;
-    border: 1px solid rgba(100, 116, 139, 0.25);
+    background: var(--global-palette7);
+    color: var(--global-palette5);
+    border: 1px solid color-mix(in srgb, var(--global-palette5) 25%, transparent);
 }
 
 .flacso-ofertas-toolbar__note {
     margin: 0;
-    color: #64748b;
+    color: var(--global-palette5);
     font-size: 0.925rem;
     line-height: 1.45;
 }
@@ -520,7 +520,7 @@
 .flacso-meta-item--start {
     padding: 0.28rem 0.5rem;
     border-radius: 999px;
-    background: #f1f5f9;
+    background: var(--global-palette8);
     color: var(--flacso-blue-dark);
 }
 
@@ -546,9 +546,9 @@
 
 .flacso-taxonomy-oferta {
     background:
-        radial-gradient(circle at 92% 8%, rgba(39,185,200,.05), transparent 18rem),
-        radial-gradient(circle at 8% 92%, rgba(122,43,189,.04), transparent 16rem),
-        #f6f8fb;
+        radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--global-palette1) 5%, transparent), transparent 18rem),
+        radial-gradient(circle at 8% 92%, color-mix(in srgb, var(--global-palette1) 4%, transparent), transparent 16rem),
+        var(--global-palette8);
 }
 
 .flacso-taxonomy-container {
@@ -563,9 +563,9 @@
     padding: clamp(2.2rem, 4.5vw, 4rem);
     border-radius: 28px;
     background:
-        radial-gradient(circle at 90% 10%, rgba(255,209,47,.12), transparent 16rem),
-        linear-gradient(145deg, #123f7d, #082b60);
-    box-shadow: 0 24px 56px rgba(8,43,96,.14);
+        radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--global-palette2) 12%, transparent), transparent 16rem),
+        linear-gradient(145deg, var(--global-palette1), var(--global-palette1));
+    box-shadow: 0 24px 56px color-mix(in srgb, var(--global-palette1) 14%, transparent);
 }
 
 .flacso-taxonomy-hero::after {
@@ -576,8 +576,8 @@
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: #0f78d3;
-    box-shadow: 30px 0 0 #7a2bbd, 60px 0 0 #1eb98f;
+    background: var(--global-palette1);
+    box-shadow: 30px 0 0 var(--global-palette1), 60px 0 0 var(--global-palette1);
 }
 
 .flacso-taxonomy-hero__kicker {
@@ -585,8 +585,8 @@
     margin-bottom: .85rem;
     padding: .42rem .7rem;
     border-radius: 999px;
-    background: #ffd12f;
-    color: #082b60;
+    background: var(--global-palette2);
+    color: var(--global-palette1);
     font-size: 0.75rem;
     font-weight: 900;
     letter-spacing: .06em;
@@ -608,18 +608,18 @@
 
 /* Toolbars como piezas editoriales discretas */
 .flacso-ofertas-toolbar {
-    border: 1px solid rgba(8,43,96,.08);
+    border: 1px solid color-mix(in srgb, var(--global-palette1) 8%, transparent);
     border-left: 0;
     border-radius: 18px;
-    box-shadow: 0 10px 26px rgba(8,43,96,.05);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--global-palette1) 5%, transparent);
 }
 
 .flacso-ofertas-toolbar--open {
-    box-shadow: inset 5px 0 0 #16a34a, 0 10px 26px rgba(8,43,96,.05);
+    box-shadow: inset 5px 0 0 var(--global-palette11), 0 10px 26px color-mix(in srgb, var(--global-palette1) 5%, transparent);
 }
 
 .flacso-ofertas-toolbar--soon {
-    box-shadow: inset 5px 0 0 #8b98aa, 0 10px 26px rgba(8,43,96,.04);
+    box-shadow: inset 5px 0 0 var(--global-palette5), 0 10px 26px color-mix(in srgb, var(--global-palette1) 4%, transparent);
 }
 
 /* Cards */
@@ -629,11 +629,11 @@
 }
 
 .flacso-premium-card {
-    --offer-accent: #0a3470;
+    --offer-accent: var(--global-palette1);
     border: 0;
     border-radius: 20px;
-    background: #fff;
-    box-shadow: 0 12px 28px rgba(8,43,96,.07);
+    background: var(--global-palette9);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--global-palette1) 7%, transparent);
     transition: transform .2s ease, box-shadow .2s ease;
 }
 
@@ -649,7 +649,7 @@
 
 .flacso-premium-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 36px rgba(8,43,96,.11);
+    box-shadow: 0 18px 36px color-mix(in srgb, var(--global-palette1) 11%, transparent);
 }
 
 /* Proporción 4:5 estricta: si la fuente no es 4:5, se recorta. */
@@ -660,7 +660,7 @@
     min-height: 0 !important;
     aspect-ratio: 4 / 5 !important;
     overflow: hidden;
-    background: #e8edf4;
+    background: var(--global-palette7);
 }
 
 .flacso-premium-card__img,
@@ -691,7 +691,7 @@
 
 .flacso-badge {
     border-radius: 999px;
-    box-shadow: 0 6px 16px rgba(8,43,96,.12);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--global-palette1) 12%, transparent);
 }
 
 .flacso-premium-card__body {
@@ -704,25 +704,25 @@
 }
 
 .flacso-premium-card__title {
-    color: #0a3470;
+    color: var(--global-palette1);
     font-size: 1.15rem;
     line-height: 1.24;
 }
 
 .flacso-premium-card__excerpt {
     margin-bottom: 1rem;
-    color: #526277;
+    color: var(--global-palette5);
     line-height: 1.55;
 }
 
 .flacso-premium-card__cta {
     min-height: 42px;
     border-radius: 999px;
-    background: #0a3470;
+    background: var(--global-palette1);
 }
 
 .flacso-premium-card__cta--open {
-    background: #21873b;
+    background: var(--global-palette11);
 }
 
 .flacso-premium-card:hover .flacso-premium-card__cta {
@@ -771,7 +771,7 @@
         right: 16px;
         width: 13px;
         height: 13px;
-        box-shadow: 18px 0 0 #7a2bbd, 36px 0 0 #1eb98f;
+        box-shadow: 18px 0 0 var(--global-palette1), 36px 0 0 var(--global-palette1);
     }
 
     .flacso-ofertas-toolbar {
@@ -896,7 +896,7 @@
     height: 100% !important;
     aspect-ratio: 4 / 5 !important;
     overflow: hidden !important;
-    background: #e8edf4 !important;
+    background: var(--global-palette7) !important;
 }
 
 .flacso-taxonomy-oferta .flacso-premium-card__image-wrap .flacso-featured-image-45::before,
@@ -927,14 +927,14 @@
 .flacso-taxonomy-oferta .flacso-taxonomy-hero::after {
     right: 145px;
     box-shadow:
-        30px 0 0 #7a2bbd,
-        60px 0 0 #1eb98f,
-        90px 0 0 #e4a629,
-        120px 0 0 #5083bf;
+        30px 0 0 var(--global-palette1),
+        60px 0 0 var(--global-palette1),
+        90px 0 0 var(--global-palette14),
+        120px 0 0 var(--global-palette12);
 }
 .flacso-taxonomy-oferta .flacso-premium-card__image-wrap {
     aspect-ratio: 4 / 5 !important;
-    background: #e8edf4;
+    background: var(--global-palette7);
 }
 .flacso-taxonomy-oferta .flacso-premium-card__img,
 .flacso-taxonomy-oferta .flacso-premium-card__image-wrap > img,
@@ -957,10 +957,10 @@
         width: 13px;
         height: 13px;
         box-shadow:
-            19px 0 0 #7a2bbd,
-            38px 0 0 #1eb98f,
-            57px 0 0 #e4a629,
-            76px 0 0 #5083bf;
+            19px 0 0 var(--global-palette1),
+            38px 0 0 var(--global-palette1),
+            57px 0 0 var(--global-palette14),
+            76px 0 0 var(--global-palette12);
     }
     /* En vez de alargar la foto, ampliamos su ancho para que 4:5 ocupe
        más alto de la tarjeta sin deformarse ni recortarse. */
@@ -996,4 +996,14 @@
     .flacso-taxonomy-oferta .flacso-premium-card__body {
         padding: .65rem;
     }
+}
+
+.flacso-taxonomy-oferta .flacso-catalog-heading {
+    background: var(--global-palette7);
+    border-bottom: 1px solid var(--global-palette6);
+    padding: 1.5rem max(var(--global-content-edge-padding, 1rem), calc((100% - var(--global-content-width, 1180px)) / 2)) 2.25rem;
+}
+.flacso-taxonomy-oferta .flacso-ofertas-toolbar--open .text-success,
+.flacso-taxonomy-oferta .flacso-ofertas-toolbar__count--open {
+    color: var(--global-palette11);
 }

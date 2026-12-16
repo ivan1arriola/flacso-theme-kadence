@@ -1,205 +1,171 @@
-    .flacso-docentes-archive {
-        --primary: #1d3a72;
-        --primary-dark: #0f172a;
-        --accent: #fed222;
-        --text-muted: #64748b;
-        --bg-soft: #f8fafc;
-        --border-soft: #e2e8f0;
-        
-        background-color: var(--bg-soft);
-        min-height: 100vh;
-        font-family: 'Inter', system-ui, sans-serif;
-    }
-
-    /* Hero */
-    .archive-hero {
-        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-        padding: 4.5rem 0 6.5rem;
-        color: #fff;
-        text-align: center;
-        clip-path: ellipse(150% 100% at 50% 0%);
-        margin-bottom: -3rem;
-    }
-    .hero-kicker {
-        display: inline-block;
-        color: var(--accent);
-        font-weight: 800;
-        text-transform: uppercase;
-        font-size: 0.8rem;
-        letter-spacing: 0.1em;
-        margin-bottom: 0.75rem;
-    }
-    .hero-title { font-size: clamp(2.2rem, 4.5vw, 3.5rem); font-weight: 900; margin: 0 0 0.75rem; line-height: 1.1; }
-    .hero-desc { font-size: 1.15rem; opacity: 0.9; max-width: 650px; margin: 0 auto 2rem; line-height: 1.5; }
-
-    /* Tabs de navegación por rol */
-    .flacso-equipo-tabs {
-        display: inline-flex;
-        gap: 0.5rem;
-        background: rgba(255, 255, 255, 0.12);
-        padding: 0.4rem;
-        border-radius: 9999px;
-        backdrop-filter: blur(8px);
-        margin-bottom: 2rem;
-        flex-wrap: wrap;
-        justify-content: center;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-    .flacso-equipo-tab {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.6rem 1.25rem;
-        border-radius: 9999px;
-        color: #fff;
-        text-decoration: none;
-        font-size: 0.9rem;
-        font-weight: 600;
-        transition: all 0.2s ease;
-    }
-    .flacso-equipo-tab:hover {
-        background: rgba(255, 255, 255, 0.2);
-        color: #fff;
-    }
-    .flacso-equipo-tab.is-active {
-        background: #fff;
-        color: var(--primary-dark);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    /* Search Bar */
-    .search-container { max-width: 700px; margin: 0 auto; position: relative; z-index: 10; }
-    .search-label { display: block; margin-bottom: 0.5rem; font-size: 0.95rem; font-weight: 600; color: var(--global-palette9); }
-    .search-box {
-        background: #fff;
-        border-radius: 20px;
-        padding: 0.5rem 1.5rem;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-    }
-    /* Foco visible: el anillo global (:where) pierde frente a las reglas de formulario de Kadence; se marca la caja entera sobre el fondo oscuro. */
-    .search-box:focus-within { outline: 3px solid var(--global-palette9); outline-offset: 3px; }
-    .search-icon { font-size: 1.2rem; }
-    .search-box input {
-        border: none;
-        width: 100%;
-        padding: 0.85rem 0;
-        font-size: 1.05rem;
-        color: var(--primary-dark);
-    }
-    .search-stats { margin-top: 1.25rem; font-size: 0.9rem; font-weight: 600; color: rgba(255,255,255,0.75); }
-
-    /* Grid */
-    .archive-main { padding: 4rem 0 6rem; }
-    .docentes-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 2rem;
-    }
-
-    /* Cards */
-    .docente-card-mini { height: 100%; }
-    .card-inner {
-        background: #fff;
-        border-radius: 24px;
-        border: 1px solid var(--border-soft);
-        padding: 2rem;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        text-align: center;
-    }
-    .card-inner:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
-        border-color: var(--primary);
-    }
-
-    .flacso-equipo-card__badges {
-        display: flex;
-        gap: 0.35rem;
-        justify-content: center;
-        flex-wrap: wrap;
-        margin-bottom: 0.75rem;
-    }
-    .flacso-badge {
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        padding: 0.25rem 0.6rem;
-        border-radius: 6px;
-    }
-    .flacso-badge--docente {
-        background: #e0f2fe;
-        color: #0369a1;
-    }
-    .flacso-badge--administrativo {
-        background: #fef3c7;
-        color: #92400e;
-    }
-
-    .card-avatar {
-        width: 100px;
-        height: 100px;
-        border-radius: 24px;
-        margin: 0 auto 1.25rem;
-        overflow: hidden;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-        border: 3px solid #fff;
-    }
-    .avatar-img { width: 100%; height: 100%; object-fit: cover; }
-    .avatar-fallback {
-        width: 100%; height: 100%; background: var(--primary);
-        color: #fff; display: flex; align-items: center; justify-content: center;
-        font-weight: 800; font-size: 2rem;
-    }
-
-    .prefijo {
-        display: block;
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        margin-bottom: 0.25rem;
-    }
-    .nombre { font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); margin: 0 0 0.35rem; line-height: 1.2; }
-    .flacso-equipo-card__cargo {
-        font-size: 0.95rem;
-        color: #0284c7;
-        margin: 0 0 0.35rem;
-        line-height: 1.3;
-    }
-    .titulo { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; margin-bottom: 0.75rem; }
-    .resumen { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 1.25rem; flex-grow: 1; }
-
-    .btn-profile {
-        display: block;
-        padding: 0.75rem 1rem;
-        background: var(--bg-soft);
-        color: var(--primary);
-        border-radius: 12px;
-        text-decoration: none;
-        font-size: 0.85rem;
-        font-weight: 700;
-        transition: all 0.2s ease;
-        border: 1px solid var(--border-soft);
-    }
-    .btn-profile:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .empty-results { grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--text-muted); }
-
-    .site-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-
-    @media (max-width: 768px) {
-        .archive-hero { padding: 3.5rem 0 5.5rem; }
-        .hero-title { font-size: 2.2rem; }
-        .docentes-grid { grid-template-columns: 1fr; }
-        .flacso-equipo-tabs { border-radius: 16px; }
-    }
-
-.flacso-load-more { text-align: center; margin: 2rem 0 1rem; }
-.flacso-load-more[hidden], .empty-results[hidden] { display: none; }
+.flacso-docentes-archive {
+    background: var(--global-palette8);
+    color: var(--global-palette4);
+}
+.flacso-docentes-archive .site-container {
+    width: min(calc(100% - 2 * var(--global-content-edge-padding, 1rem)), var(--global-content-width));
+    margin-inline: auto;
+}
+.flacso-docentes-archive .archive-hero {
+    padding-block: clamp(1.25rem, 3vw, 2.25rem);
+    background: var(--global-palette7);
+    border-bottom: 1px solid var(--global-palette6);
+}
+.flacso-equipo-tabs {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-block: 1.25rem;
+}
+.flacso-equipo-tab,
+.flacso-docentes-archive .btn-profile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 44px;
+    padding: .6rem 1rem;
+    border: 1px solid var(--global-palette1);
+    border-radius: 999px;
+    background: var(--global-palette9);
+    color: var(--global-palette1);
+    font-weight: 700;
+    text-decoration: none;
+}
+.flacso-equipo-tab:hover,
+.flacso-docentes-archive .btn-profile:hover {
+    background: var(--global-palette7);
+    color: var(--global-palette3);
+}
+.flacso-equipo-tab.is-active {
+    background: var(--global-palette1);
+    color: var(--global-palette9);
+}
+.flacso-docentes-archive .search-container {
+    max-width: var(--flacso-w-lectura, 1080px);
+}
+.flacso-docentes-archive .search-label {
+    display: block;
+    margin-bottom: .35rem;
+    font-weight: 700;
+}
+.flacso-docentes-archive .search-box {
+    position: relative;
+}
+.flacso-docentes-archive .search-box:focus-within {
+    outline: 3px solid var(--global-palette1);
+    outline-offset: 3px;
+    border-radius: .5rem;
+}
+.flacso-docentes-archive .search-icon {
+    position: absolute;
+    inset-inline-start: .8rem;
+    top: .65rem;
+    pointer-events: none;
+}
+.flacso-docentes-archive #archive-search {
+    min-height: 44px;
+    width: 100%;
+    padding: .65rem .8rem .65rem 2.4rem;
+    border: 1px solid var(--global-palette5);
+    border-radius: .5rem;
+    font: inherit;
+    background: var(--global-palette9);
+    color: var(--global-palette4);
+}
+.flacso-docentes-archive .search-stats {
+    margin-top: .6rem;
+    color: var(--global-palette5);
+    font-size: .9rem;
+}
+.flacso-docentes-archive .archive-main {
+    padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem);
+}
+.flacso-docentes-archive .docentes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: clamp(1rem, 3vw, 1.75rem);
+}
+.flacso-docentes-archive .card-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--global-palette9);
+    border: 1px solid var(--global-palette6);
+    border-radius: 1rem;
+    text-align: center;
+}
+.flacso-docentes-archive .card-inner:focus-within {
+    border-color: var(--global-palette1);
+}
+.flacso-equipo-card__badges {
+    display: flex;
+    gap: .35rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: .75rem;
+}
+.flacso-docentes-archive .flacso-badge {
+    background: var(--global-palette7);
+    color: var(--global-palette3);
+    padding: .25rem .6rem;
+    border-radius: .5rem;
+    font-size: .8rem;
+    font-weight: 700;
+}
+.flacso-docentes-archive .card-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.25rem;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.flacso-docentes-archive .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.flacso-docentes-archive .avatar-fallback {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background: var(--global-palette1);
+    color: var(--global-palette9);
+    font-weight: 800;
+    font-size: 2rem;
+}
+.flacso-docentes-archive .prefijo,
+.flacso-docentes-archive .titulo,
+.flacso-docentes-archive .resumen {
+    color: var(--global-palette5);
+}
+.flacso-docentes-archive .prefijo {
+    font-size: .85rem;
+}
+.flacso-docentes-archive .nombre {
+    margin: 0 0 .35rem;
+    font-size: 1.3rem;
+    color: var(--global-palette1);
+}
+.flacso-equipo-card__cargo {
+    margin: 0 0 .35rem;
+    color: var(--global-palette4);
+}
+.flacso-docentes-archive .card-footer {
+    margin-top: auto;
+}
+.flacso-docentes-archive .empty-results {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    color: var(--global-palette5);
+    text-align: center;
+}
+.flacso-docentes-archive .flacso-load-more {
+    margin-block: 2rem 1rem;
+    text-align: center;
+}
+.flacso-docentes-archive .flacso-load-more[hidden],
+.flacso-docentes-archive .empty-results[hidden] {
+    display: none;
+}

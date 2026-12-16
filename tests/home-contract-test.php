@@ -164,7 +164,7 @@ check(strpos($html, 'campaignSection') === false && strpos($html, 'Tu próximo p
 check(strpos($html, 'VIDA ACADÉMICA E INSTITUCIONAL') === false && strpos($html, 'ACTUALIDAD INSTITUCIONAL') === false, 'noticias sin antetítulo redundante');
 check(strpos($html, 'Conocer las novedades') === false, 'sin texto retirado');
 check(strpos($html, 'class="news-bento"') !== false && substr_count($html, 'class="news-card') === 5, 'cinco noticias en una sola cuadrícula');
-check(strpos($html, 'class="hero-media"') !== false && strpos($html, 'class="primary hero-cta"') !== false, 'hero con imagen y CTA neumórfico');
+check(strpos($html, 'class="hero-media"') !== false && strpos($html, 'class="primary hero-cta"') !== false, 'hero con imagen y CTA institucional');
 check(strpos($html, 'Explorar investigaciones <span') === false, 'sin enlace al bloque de investigación retirado');
 check(strpos($html, '<p><strong>FLACSO Uruguay</strong> es la sede uruguaya') !== false, 'texto institucional sin <p> se envuelve en párrafos');
 foreach (['hero', 'offer-section', 'news-section', 'about-section'] as $cls) { check(strpos($html, 'class="' . $cls) !== false, "sección $cls"); }
@@ -202,7 +202,7 @@ check(strpos($css, '.news-bento .news-card:first-child{grid-column:span 6;') !==
 check(strpos($css, '.news-bento .news-card:nth-child(4):nth-last-child(2)') !== false, 'cinco noticias completan la última fila');
 check(strpos($css, '.news-bento .news-card:nth-child(4):last-child{grid-column:1/-1}') !== false, 'cuatro noticias no dejan huecos');
 check(strpos($css, '.news-card.news-card--no-image') !== false, 'tarjetas sin imagen no reservan columna');
-check(strpos($css, '.news-bento .news-meta{margin:0 0 9px;font-size:12px;color:#53647e}') !== false, 'metadatos de Bento con contraste reforzado');
+check(strpos($css, '.news-bento .news-meta{margin:0 0 9px;font-size:12px;color:var(--global-palette5)}') !== false, 'metadatos de Bento con el color secundario de Kadence');
 check(strpos($css, '.flacso-home .hero-media img{transform:translate3d(') !== false, 'parallax actúa sobre la imagen real');
 check(strpos($css, '@media(max-width:760px)') !== false && strpos($css, '@media(prefers-reduced-motion:reduce)') !== false, 'adaptación móvil y movimiento reducido');
 check(strpos($css, 'flex-direction:column-reverse') === false, 'hero móvil sigue el orden del DOM: texto antes de imagen');

@@ -20,17 +20,17 @@ if (!$active_view) {
 
 // Configurar textos de la cabecera
 if ($active_view === 'docentes') {
-    $kicker = __('Comunidad Académica', 'flacso-uruguay');
+
     $title  = __('Cuerpo Docente', 'flacso-uruguay');
     $desc   = __('Conocé a las y los docentes, investigadores y especialistas que integran la oferta académica de FLACSO Uruguay.', 'flacso-uruguay');
     $search_placeholder = __('Buscar docentes por nombre o especialidad...', 'flacso-uruguay');
 } elseif ($active_view === 'administrativo') {
-    $kicker = __('Gestión y Coordinación', 'flacso-uruguay');
+
     $title  = __('Equipo Administrativo y de Gestión', 'flacso-uruguay');
     $desc   = __('Conocé al equipo responsable de la coordinación institucional, secretaría académica y administración de FLACSO Uruguay.', 'flacso-uruguay');
     $search_placeholder = __('Buscar en el equipo administrativo...', 'flacso-uruguay');
 } else {
-    $kicker = __('Comunidad FLACSO', 'flacso-uruguay');
+
     $title  = __('Equipo FLACSO Uruguay', 'flacso-uruguay');
     $desc   = __('Conocé a todas las personas que integran el equipo académico, directivo y de gestión de FLACSO Uruguay.', 'flacso-uruguay');
     $search_placeholder = __('Buscar por nombre, cargo o especialidad...', 'flacso-uruguay');
@@ -73,24 +73,30 @@ $equipo_query = new WP_Query($query_args);
 $total_count  = (int) $equipo_query->post_count;
 ?>
 
-<div class="flacso-docentes-archive">
+<<?php echo flacso_child_main_tag(); ?> class="flacso-docentes-archive" id="main">
     <!-- Hero Section con selector de pestañas y buscador -->
     <header class="archive-hero">
         <div class="site-container">
             <div class="hero-content">
-                <span class="hero-kicker"><?php echo esc_html($kicker); ?></span>
-                <h1 class="hero-title"><?php echo esc_html($title); ?></h1>
-                <p class="hero-desc"><?php echo esc_html($desc); ?></p>
+                <?php get_template_part('template-parts/components/page-header', null, [
+                    'modifier' => 'light',
+                    'breadcrumb' => [
+                        ['label' => __('Inicio', 'flacso-uruguay'), 'url' => home_url('/')],
+                        ['label' => $title],
+                    ],
+                    'title' => $title,
+                    'lede' => $desc,
+                ]); ?>
 
                 <!-- Pestañas de navegación por rol -->
                 <nav class="flacso-equipo-tabs" aria-label="<?php esc_attr_e('Filtrar equipo por rol', 'flacso-uruguay'); ?>">
-                    <a href="<?php echo esc_url(home_url('/equipo/')); ?>" class="flacso-equipo-tab<?php echo $active_view === 'all' ? ' is-active' : ''; ?>">
+                    <a href="<?php echo esc_url(home_url('/equipo/')); ?>" class="flacso-equipo-tab<?php echo $active_view === 'all' ? ' is-active' : ''; ?>"<?php echo $active_view === 'all' ? ' aria-current="page"' : ''; ?>>
                         <i class="bi bi-people-fill" aria-hidden="true"></i> <?php esc_html_e('Todo el Equipo', 'flacso-uruguay'); ?>
                     </a>
-                    <a href="<?php echo esc_url(home_url('/equipo/docentes/')); ?>" class="flacso-equipo-tab<?php echo $active_view === 'docentes' ? ' is-active' : ''; ?>">
+                    <a href="<?php echo esc_url(home_url('/equipo/docentes/')); ?>" class="flacso-equipo-tab<?php echo $active_view === 'docentes' ? ' is-active' : ''; ?>"<?php echo $active_view === 'docentes' ? ' aria-current="page"' : ''; ?>>
                         <i class="bi bi-mortarboard-fill" aria-hidden="true"></i> <?php esc_html_e('Cuerpo Docente', 'flacso-uruguay'); ?>
                     </a>
-                    <a href="<?php echo esc_url(home_url('/equipo/administrativo/')); ?>" class="flacso-equipo-tab<?php echo $active_view === 'administrativo' ? ' is-active' : ''; ?>">
+                    <a href="<?php echo esc_url(home_url('/equipo/administrativo/')); ?>" class="flacso-equipo-tab<?php echo $active_view === 'administrativo' ? ' is-active' : ''; ?>"<?php echo $active_view === 'administrativo' ? ' aria-current="page"' : ''; ?>>
                         <i class="bi bi-briefcase-fill" aria-hidden="true"></i> <?php esc_html_e('Equipo Administrativo', 'flacso-uruguay'); ?>
                     </a>
                 </nav>
@@ -109,7 +115,7 @@ $total_count  = (int) $equipo_query->post_count;
         </div>
     </header>
 
-    <<?php echo flacso_child_main_tag(); ?> class="archive-main" id="main">
+    <div class="archive-main">
         <div class="site-container">
             <div id="docentes-grid" class="docentes-grid">
                 <?php if ($equipo_query->have_posts()) : ?>
@@ -182,8 +188,8 @@ $total_count  = (int) $equipo_query->post_count;
                 <?php endif; ?>
             </div>
         </div>
-    </<?php echo flacso_child_main_tag(); ?>>
-</div>
+    </div>
+</<?php echo flacso_child_main_tag(); ?>>
 
 <?php
 get_footer();

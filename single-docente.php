@@ -43,15 +43,13 @@ while (have_posts()) :
 
     $docente_redes = function_exists('dp_get_docente_socials') ? dp_get_docente_socials($docente_id) : [];
 
-    // Gradiente institucional
-    $hero_gradient = 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)';
     ?>
 
-    <div class="flacso-docente-page">
+    <<?php echo flacso_child_main_tag(); ?> class="flacso-docente-page" id="main">
         <div class="docente-container">
 
             <!-- Breadcrumb Moderno -->
-            <nav class="docente-breadcrumb" aria-label="<?php esc_attr_e('Navegación', 'flacso-uruguay'); ?>">
+            <nav class="docente-breadcrumb flacso-page-header__breadcrumb" aria-label="<?php esc_attr_e('Navegación', 'flacso-uruguay'); ?>">
                 <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Inicio', 'flacso-uruguay'); ?></a>
                 <span class="sep">/</span>
                 <a href="<?php echo esc_url(home_url('/equipo/')); ?>"><?php esc_html_e('Equipo', 'flacso-uruguay'); ?></a>
@@ -62,8 +60,7 @@ while (have_posts()) :
             </nav>
 
             <!-- Hero Section Premium -->
-            <header class="docente-hero">
-                <div class="hero-bg" style="background: <?php echo esc_attr($hero_gradient); ?>;"></div>
+            <header class="docente-hero flacso-page-header flacso-page-header--light">
                 <div class="hero-content">
                     <div class="hero-main">
                         <div class="hero-avatar-wrapper">
@@ -74,29 +71,29 @@ while (have_posts()) :
                             <?php endif; ?>
                         </div>
                         <div class="hero-text">
-                            <div class="hero-badges" style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+                            <div class="hero-badges">
                                 <?php if (in_array('docente', $roles, true)) : ?>
-                                    <span class="hero-badge" style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3);">
+                                    <span class="hero-badge">
                                         <?php esc_html_e('Cuerpo Docente', 'flacso-uruguay'); ?>
                                     </span>
                                 <?php endif; ?>
                                 <?php if (in_array('administrativo', $roles, true)) : ?>
-                                    <span class="hero-badge" style="background: rgba(251, 191, 36, 0.2); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.3);">
+                                    <span class="hero-badge">
                                         <?php esc_html_e('Equipo de Gestión / Administrativo', 'flacso-uruguay'); ?>
                                     </span>
                                 <?php endif; ?>
                             </div>
 
-                            <h1 class="hero-name"><?php echo esc_html($nombre_completo); ?></h1>
+                            <h1 class="hero-name flacso-page-header__title"><?php echo esc_html($nombre_completo); ?></h1>
 
                             <?php if ($cargo) : ?>
-                                <p class="hero-cargo" style="font-size: 1.15rem; color: #cbd5e1; font-weight: 500; margin: 4px 0 6px;">
+                                <p class="hero-cargo">
                                     <?php echo esc_html($cargo); ?>
                                 </p>
                             <?php endif; ?>
 
                             <?php if ($titulo_academico) : ?>
-                                <p class="hero-title" style="color: #94a3b8; font-size: 0.95rem;"><?php echo esc_html($titulo_academico); ?></p>
+                                <p class="hero-title"><?php echo esc_html($titulo_academico); ?></p>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -110,7 +107,7 @@ while (have_posts()) :
 
             <div class="docente-grid">
                 <!-- Columna Principal: CV -->
-                <<?php echo flacso_child_main_tag(); ?> class="docente-main" id="main">
+                <div class="docente-main">
                     <section class="docente-card profile-section">
                         <div class="card-header">
                             <span class="icon">📜</span>
@@ -124,7 +121,7 @@ while (have_posts()) :
                             <?php endif; ?>
                         </div>
                     </section>
-                </<?php echo flacso_child_main_tag(); ?>>
+                </div>
 
                 <!-- Sidebar: Redes y Enlaces -->
                 <aside class="docente-sidebar">
@@ -156,7 +153,7 @@ while (have_posts()) :
                 </aside>
             </div>
         </div>
-    </div>
+    </<?php echo flacso_child_main_tag(); ?>>
 
 <?php
 endwhile;

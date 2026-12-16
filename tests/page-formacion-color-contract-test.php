@@ -18,17 +18,15 @@ check_formacion_color(strpos($template, "['color_principal']") !== false, 'color
 check_formacion_color(strpos($template, "['colores_presentacion']['principal']") !== false, 'respaldo de metadatos de la oferta');
 check_formacion_color(strpos($template, "preg_match('/^#[0-9a-fA-F]{6}$/',") !== false, 'validacion de hexadecimal completo');
 check_formacion_color(strpos($card, 'esc_attr( $accent )') !== false, 'CSS variable escapada al imprimir');
-check_formacion_color(strpos($card, 'flacso-formacion-card--accented') !== false && strpos($template, "'accent'      => $accent") !== false, 'acento independiente por tarjeta');
-check_formacion_color(strpos($template, 'flacso-formacion-group__palette') !== false, 'paleta de la sección derivada de sus ofertas');
-check_formacion_color(strpos($template, 'flacso-formacion-hero__palette') !== false, 'paleta de cabecera derivada de ofertas publicadas');
-check_formacion_color(strpos($template, 'array_unique') === false || strpos($template, 'in_array($color, $group_palette, true)') !== false, 'se evita duplicar colores');
+check_formacion_color(strpos($card, 'flacso-formacion-card--accented') !== false && strpos($template, "'accent'      => \$accent") !== false, 'acento independiente por tarjeta');
+check_formacion_color(strpos($template, 'flacso-formacion-group__palette') === false && strpos($template, 'flacso-formacion-hero__palette') === false, 'el acento se limita a la tarjeta de cada oferta');
 check_formacion_color(substr_count($template, "'accent'") === 1, 'seminarios sin falso color institucional de oferta');
 check_formacion_color(strpos($styles, 'var(--offer-accent)') !== false, 'CSS toma el color de cada oferta');
 check_formacion_color(strpos($styles, '.flacso-formacion-card:focus-visible') !== false, 'foco accesible');
 check_formacion_color(strpos($styles, 'grid-template-columns: minmax(0, 1fr);') !== false, 'rejilla móvil sin desborde');
 check_formacion_color(strpos($styles, 'prefers-reduced-motion: reduce') !== false, 'respeto por movimiento reducido');
 
-check_formacion_color(strpos($template, 'flacso-formacion-hero__intro') !== false, 'hero editorial adaptativo');
+check_formacion_color(strpos($template, "'modifier' => 'light'") !== false && strpos($template, 'template-parts/components/page-header') !== false, 'cabecera clara compartida');
 check_formacion_color(strpos($template, 'flacso-formacion-nav__count') !== false, 'navegación con cantidad de propuestas');
 check_formacion_color(strpos($template, 'flacso-formacion-group__description') !== false, 'descripción académica por grupo');
 check_formacion_color(strpos($template, '(float) $carga_horaria > 0') !== false, 'no presenta horas en cero');

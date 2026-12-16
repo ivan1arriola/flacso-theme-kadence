@@ -1,0 +1,49 @@
+/* Presentación de los bloques existentes de la página institucional. */
+.page-id-13649 .entry-content {
+  color: var(--global-palette4);
+  background-color: var(--global-palette8);
+}
+
+.page-id-13649 .kb-row-layout-idflacso_quienes_hero {
+  background-color: var(--global-palette3);
+}
+
+.page-id-13649 .kb-row-layout-idflacso_quienes_hero .kt-row-layout-overlay {
+  background-color: var(--global-palette3);
+  background-image: none;
+}
+
+.page-id-13649 .kb-row-layout-idflacso_quienes_hero :is(h1, p),
+.page-id-13649 .kb-row-layout-idflacso_quienes_cierre :is(h2, p) {
+  color: var(--global-palette9);
+}
+
+.page-id-13649 .kb-row-layout-idflacso_quienes_cierre {
+  background-color: var(--global-palette1);
+}
+
+.page-id-13649 .entry-content [class*="kb-row-layout-idflacso_quienes_card_"] {
+  background-color: var(--global-palette9);
+  border: 1px solid var(--global-palette6);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.page-id-13649 .kb-row-layout-idflacso_quienes_cards a.wp-block-kadence-singlebtn {
+  min-height: 44px;
+  border: 2px solid var(--global-palette1);
+  border-radius: 999px;
+  background-color: var(--global-palette9);
+  color: var(--global-palette1);
+}
+
+.page-id-13649 .kb-row-layout-idflacso_quienes_cards a.wp-block-kadence-singlebtn:is(:hover, :focus-visible) {
+  border-color: var(--global-palette3);
+  background-color: var(--global-palette7);
+  color: var(--global-palette3);
+}
+
+.page-id-13649 .kb-row-layout-idflacso_quienes_cards a.wp-block-kadence-singlebtn:focus-visible {
+  outline: 2px solid var(--global-palette1);
+  outline-offset: 3px;
+}

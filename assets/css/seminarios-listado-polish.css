@@ -12,12 +12,12 @@
 
 .flacso-seminarios-page .seminario-featured,
 .flacso-seminarios-page .seminario-card {
-    border-color: rgba(22, 58, 114, 0.14);
-    box-shadow: 0 10px 28px rgba(17, 45, 91, 0.08);
+    border-color: color-mix(in srgb, var(--global-palette1) 14%, transparent);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--global-palette1) 8%, transparent);
 }
 
 .flacso-seminarios-page .seminario-featured {
-    background: #fff;
+    background: var(--global-palette9);
 }
 
 /*
@@ -28,7 +28,7 @@
 .flacso-seminarios-page .seminario-card__media-link {
     min-height: 0;
     aspect-ratio: 4 / 5 !important;
-    background: #eef2f7;
+    background: var(--global-palette8);
 }
 
 .flacso-seminarios-page .seminario-featured__image,
@@ -37,7 +37,7 @@
     height: 100%;
     object-fit: contain !important;
     object-position: center;
-    background: #eef2f7;
+    background: var(--global-palette8);
 }
 
 .flacso-seminarios-page .seminario-featured__overlay,
@@ -65,11 +65,11 @@
 
 .flacso-seminarios-page .seminario-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 34px rgba(17, 45, 91, 0.12);
+    box-shadow: 0 16px 34px color-mix(in srgb, var(--global-palette1) 12%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-group__header {
-    border-bottom-color: rgba(22, 58, 114, 0.12);
+    border-bottom-color: color-mix(in srgb, var(--global-palette1) 12%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-catalog__lead {
@@ -100,7 +100,7 @@
     .flacso-seminarios-page .seminarios-hero__search {
         min-height: 3.15rem;
         border-radius: 0.72rem;
-        box-shadow: 0 7px 18px rgba(17, 45, 91, 0.07);
+        box-shadow: 0 7px 18px color-mix(in srgb, var(--global-palette1) 7%, transparent);
     }
 
     .flacso-seminarios-page .seminarios-hero__search > i {
@@ -138,7 +138,7 @@
     /* El destacado puede aprovechar el ancho completo manteniendo 4:5. */
     .flacso-seminarios-page .seminario-featured {
         border-radius: 0.85rem;
-        box-shadow: 0 8px 22px rgba(17, 45, 91, 0.08);
+        box-shadow: 0 8px 22px color-mix(in srgb, var(--global-palette1) 8%, transparent);
     }
 
     .flacso-seminarios-page .seminario-featured__media-link {
@@ -249,7 +249,7 @@
         grid-template-columns: minmax(7.2rem, 38%) minmax(0, 1fr);
         align-items: start;
         border-radius: 0.82rem;
-        box-shadow: 0 7px 20px rgba(17, 45, 91, 0.07);
+        box-shadow: 0 7px 20px color-mix(in srgb, var(--global-palette1) 7%, transparent);
     }
 
     .flacso-seminarios-page .seminario-card__media-link {
@@ -334,8 +334,8 @@
 
 .flacso-seminarios-page .seminarios-intro {
     padding: clamp(2.4rem, 5vw, 4.2rem) 0 clamp(1.2rem, 3vw, 2rem);
-    background: #fff;
-    border-bottom: 1px solid rgba(22, 58, 114, 0.08);
+    background: var(--global-palette9);
+    border-bottom: 1px solid color-mix(in srgb, var(--global-palette1) 8%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-intro__grid {
@@ -355,7 +355,7 @@
     align-items: center;
     gap: .5rem;
     margin-bottom: .85rem;
-    color: #1c4f8f;
+    color: var(--global-palette1);
     font-size: .76rem;
     font-weight: 900;
     letter-spacing: .08em;
@@ -367,7 +367,7 @@
     width: 2rem;
     height: .22rem;
     border-radius: 99px;
-    background: #f2c318;
+    background: var(--global-palette2);
 }
 
 .flacso-seminarios-page .seminarios-intro h2 {
@@ -392,10 +392,10 @@
     width: fit-content;
     min-height: 2.15rem;
     padding: .42rem .78rem;
-    border: 1px solid rgba(22, 58, 114, .12);
+    border: 1px solid color-mix(in srgb, var(--global-palette1) 12%, transparent);
     border-radius: 999px;
-    background: #f8fafc;
-    color: #31445f;
+    background: var(--global-palette8);
+    color: var(--global-palette1);
     font-size: .86rem;
     font-weight: 750;
 }
@@ -406,7 +406,7 @@
 
 .flacso-seminarios-page .seminarios-intro__copy {
     max-width: 46rem;
-    color: #41536b;
+    color: var(--global-palette5);
     font-size: 1rem;
     line-height: 1.78;
 }
@@ -421,8 +421,8 @@
     gap: .35rem;
     margin-top: 1.35rem !important;
     padding-top: 1rem;
-    border-top: 1px solid rgba(22, 58, 114, .12);
-    color: #31445f;
+    border-top: 1px solid color-mix(in srgb, var(--global-palette1) 12%, transparent);
+    color: var(--global-palette1);
     font-weight: 800;
 }
 
@@ -520,10 +520,10 @@
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(circle at 92% 14%, rgba(39,185,200,.07), transparent 18rem),
-        radial-gradient(circle at 8% 92%, rgba(122,43,189,.05), transparent 16rem),
-        #f8f7f3;
-    border-bottom: 1px solid rgba(22,58,114,.08);
+        radial-gradient(circle at 92% 14%, color-mix(in srgb, var(--global-palette1) 7%, transparent), transparent 18rem),
+        radial-gradient(circle at 8% 92%, color-mix(in srgb, var(--global-palette1) 5%, transparent), transparent 16rem),
+        var(--global-palette8);
+    border-bottom: 1px solid color-mix(in srgb, var(--global-palette1) 8%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-hero::before {
@@ -532,8 +532,8 @@
     inset: 0;
     pointer-events: none;
     background:
-        linear-gradient(115deg, transparent 0 49%, rgba(22,58,114,.025) 49% 50%, transparent 50% 100%),
-        radial-gradient(circle at 28% 24%, rgba(255,255,255,.85), transparent 14rem);
+        linear-gradient(115deg, transparent 0 49%, color-mix(in srgb, var(--global-palette1) 2.5%, transparent) 49% 50%, transparent 50% 100%),
+        radial-gradient(circle at 28% 24%, color-mix(in srgb, var(--global-palette9) 85%, transparent), transparent 14rem);
 }
 
 .flacso-seminarios-page .seminarios-hero__bg {
@@ -565,8 +565,8 @@
     margin-right: -34px;
     padding: clamp(2rem, 4vw, 3.4rem);
     border-radius: 0 42px 42px 0;
-    background: linear-gradient(150deg, #123f7d, #082b60);
-    box-shadow: 0 26px 56px rgba(8,43,96,.18);
+    background: linear-gradient(150deg, var(--global-palette1), var(--global-palette1));
+    box-shadow: 0 26px 56px color-mix(in srgb, var(--global-palette1) 18%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-hero__dots {
@@ -581,16 +581,16 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #0f78d3;
-    box-shadow: 0 4px 10px rgba(8,43,96,.12);
+    background: var(--global-palette1);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--global-palette1) 12%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-hero__dots span:nth-child(2) {
-    background: #7a2bbd;
+    background: var(--global-palette1);
 }
 
 .flacso-seminarios-page .seminarios-hero__dots span:nth-child(3) {
-    background: #1eb98f;
+    background: var(--global-palette1);
 }
 
 .flacso-seminarios-page .seminarios-hero__kicker {
@@ -599,8 +599,8 @@
     margin: 0 0 .8rem;
     padding: .42rem .68rem;
     border-radius: 999px;
-    background: #ffd12f;
-    color: #082b60;
+    background: var(--global-palette2);
+    color: var(--global-palette1);
     font-size: 0.75rem;
     font-weight: 900;
     letter-spacing: .06em;
@@ -610,7 +610,7 @@
 .flacso-seminarios-page .seminarios-hero__title {
     max-width: 46rem;
     margin: 0;
-    color: #fff;
+    color: var(--global-palette9);
     font-size: clamp(2.4rem, 5vw, 4.7rem);
     line-height: .96;
     letter-spacing: -.055em;
@@ -620,7 +620,7 @@
 .flacso-seminarios-page .seminarios-hero__editorial {
     max-width: 44rem;
     margin-top: 1.25rem;
-    color: rgba(255,255,255,.88);
+    color: color-mix(in srgb, var(--global-palette9) 88%, transparent);
     font-size: .98rem;
     line-height: 1.6;
 }
@@ -642,27 +642,27 @@
     gap: .35rem;
     min-height: 2rem;
     padding: .4rem .7rem;
-    border: 1px solid rgba(255,255,255,.22);
+    border: 1px solid color-mix(in srgb, var(--global-palette9) 22%, transparent);
     border-radius: 999px;
-    background: rgba(255,255,255,.09);
-    color: #fff;
+    background: color-mix(in srgb, var(--global-palette9) 9%, transparent);
+    color: var(--global-palette9);
     font-size: .78rem;
     font-weight: 750;
 }
 
 .flacso-seminarios-page .seminarios-hero__facts strong {
-    color: #ffd12f;
+    color: var(--global-palette2);
 }
 
 .flacso-seminarios-page .seminarios-hero__contact {
     margin: 1rem 0 0;
-    color: rgba(255,255,255,.82);
+    color: color-mix(in srgb, var(--global-palette9) 82%, transparent);
     font-size: .8rem;
     font-weight: 700;
 }
 
 .flacso-seminarios-page .seminarios-hero__contact a {
-    color: #fff;
+    color: var(--global-palette9);
     text-decoration: underline;
     text-underline-offset: .14em;
 }
@@ -672,8 +672,8 @@
     min-width: 0;
     overflow: hidden;
     aspect-ratio: 4 / 5;
-    background: #e7edf3;
-    box-shadow: 0 22px 48px rgba(8,43,96,.12);
+    background: var(--global-palette7);
+    box-shadow: 0 22px 48px color-mix(in srgb, var(--global-palette1) 12%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-hero__image {
@@ -688,18 +688,18 @@
     max-width: 1120px;
     margin: 1rem auto 0;
     padding: .8rem;
-    border: 1px solid rgba(22,58,114,.10);
+    border: 1px solid color-mix(in srgb, var(--global-palette1) 10%, transparent);
     border-radius: 18px;
-    background: #fff;
-    box-shadow: 0 12px 28px rgba(17,45,91,.07);
+    background: var(--global-palette9);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--global-palette1) 7%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-hero__search {
     min-height: 3.25rem;
     margin: 0;
-    border: 1px solid rgba(22,58,114,.11);
+    border: 1px solid color-mix(in srgb, var(--global-palette1) 11%, transparent);
     border-radius: 12px;
-    background: #f8fafc;
+    background: var(--global-palette8);
     box-shadow: none;
 }
 
@@ -713,7 +713,7 @@
     min-height: 0;
     aspect-ratio: 4 / 5 !important;
     overflow: hidden;
-    background: #e9eef4;
+    background: var(--global-palette7);
 }
 
 .flacso-seminarios-page .seminario-featured__image,
@@ -736,7 +736,7 @@
 .flacso-seminarios-page .seminario-featured {
     grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr);
     border-radius: 22px;
-    box-shadow: 0 16px 36px rgba(17,45,91,.09);
+    box-shadow: 0 16px 36px color-mix(in srgb, var(--global-palette1) 9%, transparent);
 }
 
 .flacso-seminarios-page .seminario-featured__media-link {
@@ -905,20 +905,20 @@
     margin: 0 -34px 0 0 !important;
     padding: clamp(2.2rem, 4.2vw, 3.7rem) !important;
     border-radius: 0 44px 44px 0 !important;
-    background: linear-gradient(150deg, #123f7d 0%, #082b60 100%) !important;
-    color: #fff !important;
-    box-shadow: 0 26px 58px rgba(8, 43, 96, .20) !important;
+    background: linear-gradient(150deg, var(--global-palette1) 0%, var(--global-palette1) 100%) !important;
+    color: var(--global-palette9) !important;
+    box-shadow: 0 26px 58px color-mix(in srgb, var(--global-palette1) 20%, transparent) !important;
 }
 
 .flacso-seminarios-page .seminarios-hero__kicker {
     margin: 0 0 .85rem !important;
-    background: #ffd12f !important;
-    color: #082b60 !important;
+    background: var(--global-palette2) !important;
+    color: var(--global-palette1) !important;
 }
 
 .flacso-seminarios-page .seminarios-hero__title {
     margin: 0 !important;
-    color: #fff !important;
+    color: var(--global-palette9) !important;
     font-size: clamp(3rem, 6vw, 5.6rem) !important;
     line-height: .9 !important;
     letter-spacing: -.06em !important;
@@ -927,7 +927,7 @@
 .flacso-seminarios-page .seminarios-hero__headline {
     max-width: 38rem;
     margin: 1rem 0 0;
-    color: #fff;
+    color: var(--global-palette9);
     font-size: clamp(1.35rem, 2.4vw, 2rem);
     font-weight: 780;
     line-height: 1.08;
@@ -937,7 +937,7 @@
 
 .flacso-seminarios-page .seminarios-hero__editorial {
     margin-top: 1.2rem !important;
-    color: rgba(255,255,255,.84) !important;
+    color: color-mix(in srgb, var(--global-palette9) 84%, transparent) !important;
     font-size: .95rem !important;
     line-height: 1.55 !important;
 }
@@ -953,7 +953,7 @@
     min-height: 0 !important;
     overflow: hidden;
     border-radius: 0 !important;
-    background: #e7edf3;
+    background: var(--global-palette7);
 }
 
 .flacso-seminarios-page .seminarios-hero__image {
@@ -1073,7 +1073,7 @@
 .flacso-seminarios-page .seminarios-hero__editorial-highlight {
     display: block;
     margin-bottom: .65rem;
-    color: #fff;
+    color: var(--global-palette9);
     font-size: clamp(1.18rem, 2vw, 1.55rem);
     font-weight: 850;
     line-height: 1.18;
@@ -1126,8 +1126,8 @@
 
 .flacso-seminarios-page .seminarios-hero__details {
     margin-top: .8rem;
-    border-top: 1px solid rgba(255,255,255,.18);
-    border-bottom: 1px solid rgba(255,255,255,.18);
+    border-top: 1px solid color-mix(in srgb, var(--global-palette9) 18%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--global-palette9) 18%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-hero__details summary {
@@ -1137,7 +1137,7 @@
     gap: 1rem;
     min-height: 2.8rem;
     padding: .65rem 0;
-    color: #fff;
+    color: var(--global-palette9);
     font-size: .82rem;
     font-weight: 850;
     cursor: pointer;
@@ -1159,7 +1159,7 @@
 
 .flacso-seminarios-page .seminarios-hero__details-body {
     padding: 0 0 .8rem;
-    color: rgba(255,255,255,.86);
+    color: color-mix(in srgb, var(--global-palette9) 86%, transparent);
     font-size: .88rem;
     line-height: 1.52;
 }
@@ -1262,7 +1262,7 @@
         aspect-ratio: 4 / 5 !important;
         margin: 0 auto !important;
         border-radius: 16px 16px 0 0 !important;
-        box-shadow: 0 10px 24px rgba(8,43,96,.10) !important;
+        box-shadow: 0 10px 24px color-mix(in srgb, var(--global-palette1) 10%, transparent) !important;
     }
 
     .flacso-seminarios-page .seminarios-hero__content {
@@ -1271,7 +1271,7 @@
         margin: -1.2rem auto 0 !important;
         padding: 1rem .9rem .9rem !important;
         border-radius: 18px !important;
-        box-shadow: 0 14px 28px rgba(8,43,96,.15) !important;
+        box-shadow: 0 14px 28px color-mix(in srgb, var(--global-palette1) 15%, transparent) !important;
     }
 
     .flacso-seminarios-page .seminarios-hero__dots {
@@ -1351,7 +1351,7 @@
         margin-top: .6rem !important;
         padding: .5rem !important;
         border-radius: 12px !important;
-        box-shadow: 0 8px 20px rgba(17,45,91,.06) !important;
+        box-shadow: 0 8px 20px color-mix(in srgb, var(--global-palette1) 6%, transparent) !important;
     }
 
     .flacso-seminarios-page .seminarios-hero__search {
@@ -1508,7 +1508,7 @@
         min-height: 10.5rem;
         border-radius: 12px !important;
         overflow: hidden;
-        box-shadow: 0 6px 16px rgba(17,45,91,.06) !important;
+        box-shadow: 0 6px 16px color-mix(in srgb, var(--global-palette1) 6%, transparent) !important;
     }
 
     .flacso-seminarios-page .seminario-card__media-link {
@@ -1610,10 +1610,10 @@
 
 .flacso-seminarios-page .seminarios-group {
     overflow: hidden;
-    border: 1px solid rgba(22, 58, 114, .10);
+    border: 1px solid color-mix(in srgb, var(--global-palette1) 10%, transparent);
     border-radius: 16px;
-    background: rgba(255,255,255,.72);
-    box-shadow: 0 8px 22px rgba(17,45,91,.045);
+    background: color-mix(in srgb, var(--global-palette9) 72%, transparent);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--global-palette1) 4.5%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-group__header {
@@ -1626,7 +1626,7 @@
     border: 0 !important;
     cursor: pointer;
     list-style: none;
-    background: #fff;
+    background: var(--global-palette9);
 }
 
 .flacso-seminarios-page .seminarios-group__header::-webkit-details-marker {
@@ -1651,7 +1651,7 @@
 
 .flacso-seminarios-page .seminarios-group > .seminarios-grid {
     padding: 1rem;
-    border-top: 1px solid rgba(22, 58, 114, .08);
+    border-top: 1px solid color-mix(in srgb, var(--global-palette1) 8%, transparent);
 }
 
 .flacso-seminarios-page .seminarios-groups {
@@ -1700,7 +1700,7 @@
 
 @media (max-width: 767px) {
     .flacso-seminarios-page .site-main {
-        background: #f5f8fc;
+        background: var(--global-palette8);
     }
 
     .flacso-seminarios-page .site-container {
@@ -1709,7 +1709,7 @@
 
     /* HERO */
     .flacso-seminarios-page .seminarios-hero {
-        background: #f8f7f3;
+        background: var(--global-palette8);
     }
 
     .flacso-seminarios-page .seminarios-hero__inner {
@@ -1726,7 +1726,7 @@
         max-width: 250px !important;
         aspect-ratio: 4 / 5 !important;
         border-radius: 14px 14px 0 0 !important;
-        box-shadow: 0 8px 18px rgba(8,43,96,.10) !important;
+        box-shadow: 0 8px 18px color-mix(in srgb, var(--global-palette1) 10%, transparent) !important;
     }
 
     .flacso-seminarios-page .seminarios-hero__content {
@@ -1734,7 +1734,7 @@
         margin: -12px 0 0 !important;
         padding: 14px 14px 13px !important;
         border-radius: 16px !important;
-        box-shadow: 0 12px 24px rgba(8,43,96,.14) !important;
+        box-shadow: 0 12px 24px color-mix(in srgb, var(--global-palette1) 14%, transparent) !important;
     }
 
     .flacso-seminarios-page .seminarios-hero__dots {
@@ -1806,7 +1806,7 @@
     .flacso-seminarios-page .seminarios-hero__contact {
         margin: 9px 0 0 !important;
         padding-top: 8px;
-        border-top: 1px solid rgba(255,255,255,.14);
+        border-top: 1px solid color-mix(in srgb, var(--global-palette9) 14%, transparent);
         font-size: 0.75rem !important;
         line-height: 1.35;
     }
@@ -1818,7 +1818,7 @@
         margin: 8px 0 0 !important;
         padding: 6px !important;
         border-radius: 12px !important;
-        background: rgba(255,255,255,.98) !important;
+        background: color-mix(in srgb, var(--global-palette9) 98%, transparent) !important;
     }
 
     .flacso-seminarios-page .seminarios-hero__search {
@@ -1861,7 +1861,7 @@
         grid-template-columns: 112px minmax(0, 1fr) !important;
         min-height: 0 !important;
         border-radius: 14px !important;
-        box-shadow: 0 7px 18px rgba(17,45,91,.07) !important;
+        box-shadow: 0 7px 18px color-mix(in srgb, var(--global-palette1) 7%, transparent) !important;
     }
 
     .flacso-seminarios-page .seminario-featured__media-link {
@@ -1959,7 +1959,7 @@
     .flacso-seminarios-page .seminarios-group {
         border-radius: 11px !important;
         box-shadow: none !important;
-        background: #fff !important;
+        background: var(--global-palette9) !important;
     }
 
     .flacso-seminarios-page .seminarios-group__header {
@@ -1990,7 +1990,7 @@
         grid-template-columns: 104px minmax(0, 1fr) !important;
         min-height: 130px !important;
         border-radius: 10px !important;
-        box-shadow: 0 4px 12px rgba(17,45,91,.055) !important;
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--global-palette1) 5.5%, transparent) !important;
     }
 
     .flacso-seminarios-page .seminario-card__media-link {
@@ -2096,7 +2096,7 @@
     position: relative;
     overflow: hidden !important;
     aspect-ratio: 4 / 5 !important;
-    background: #e8edf4;
+    background: var(--global-palette7);
 }
 
 .flacso-seminarios-page .seminarios-hero__image,
@@ -2239,7 +2239,7 @@
 
     .flacso-seminarios-page .seminarios-hero__search-count {
         margin: 0 !important;
-        color: #65758a;
+        color: var(--global-palette5);
         font-size: 0.75rem !important;
         line-height: 1.2;
     }
@@ -2247,8 +2247,8 @@
     /* Destacado: más editorial, menos información secundaria */
     .flacso-seminarios-page .seminario-featured {
         grid-template-columns: 122px minmax(0, 1fr) !important;
-        border: 1px solid rgba(22,58,114,.08);
-        background: #fff;
+        border: 1px solid color-mix(in srgb, var(--global-palette1) 8%, transparent);
+        background: var(--global-palette9);
     }
 
     .flacso-seminarios-page .seminario-featured__media-link {
@@ -2299,17 +2299,17 @@
 
     /* Acordeones mensuales con estado visible */
     .flacso-seminarios-page .seminarios-group {
-        border: 1px solid rgba(22,58,114,.11) !important;
-        background: #fff !important;
+        border: 1px solid color-mix(in srgb, var(--global-palette1) 11%, transparent) !important;
+        background: var(--global-palette9) !important;
     }
 
     .flacso-seminarios-page .seminarios-group[open] {
-        border-color: rgba(22,58,114,.22) !important;
-        box-shadow: 0 6px 18px rgba(17,45,91,.05) !important;
+        border-color: color-mix(in srgb, var(--global-palette1) 22%, transparent) !important;
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--global-palette1) 5%, transparent) !important;
     }
 
     .flacso-seminarios-page .seminarios-group[open] > .seminarios-group__header {
-        background: #f4f7fb !important;
+        background: var(--global-palette8) !important;
     }
 
     .flacso-seminarios-page .seminarios-group__header {
@@ -2373,7 +2373,7 @@
         border: 0 !important;
         background: transparent !important;
         box-shadow: none !important;
-        color: #dce8f8 !important;
+        color: var(--global-palette7) !important;
         text-decoration: underline;
         text-underline-offset: 3px;
     }
@@ -2429,11 +2429,30 @@
 
 /* Secuencia completa de cinco acentos en el encabezado de Seminarios. */
 .flacso-seminarios-page .seminarios-hero__dots span:nth-child(4) {
-    background: #e4a629;
+    background: var(--global-palette14);
 }
 .flacso-seminarios-page .seminarios-hero__dots span:nth-child(5) {
-    background: #5083bf;
+    background: var(--global-palette12);
 }
 
 /* El encabezado compartido ya trae su propio margen superior: se quita el de .content-area de Kadence. */
 .flacso-seminarios-page.content-area { margin-top: 0; }
+
+.post-type-archive-seminario .flacso-catalog-heading {
+    background: var(--global-palette7);
+    border-bottom: 1px solid var(--global-palette6);
+    padding: 1.5rem max(var(--global-content-edge-padding, 1rem), calc((100% - var(--global-content-width, 1180px)) / 2)) 2.25rem;
+}
+.post-type-archive-seminario .seminarios-hero__months button[aria-pressed="true"] {
+    background: var(--global-palette1);
+    border-color: var(--global-palette1);
+    color: var(--global-palette9);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.post-type-archive-seminario .seminarios-hero__months button:focus-visible,
+.post-type-archive-seminario .seminarios-hero__search input:focus-visible {
+    outline: 2px solid var(--global-palette1);
+    outline-offset: 3px;
+}

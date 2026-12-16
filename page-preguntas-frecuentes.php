@@ -11,22 +11,33 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+$faq_title = __('Preguntas frecuentes', 'kadence-child-flacso');
+$faq_intro = __('Encontrá respuestas sobre la oferta educativa de FLACSO Uruguay.', 'kadence-child-flacso');
+
 get_header();
 ?>
 <<?php echo flacso_child_main_tag(); ?> class="flacso-faq-page" id="main">
-    <div class="flacso-faq-page__shell">
-        <nav class="flacso-faq-page__breadcrumb" aria-label="<?php esc_attr_e('Navegación', 'kadence-child-flacso'); ?>">
-            <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Inicio', 'kadence-child-flacso'); ?></a>
-            <span aria-hidden="true">/</span>
-            <span><?php esc_html_e('Preguntas frecuentes', 'kadence-child-flacso'); ?></span>
-        </nav>
+    <div class="flacso-faq-page__band">
+        <div class="flacso-faq-page__shell">
+            <?php get_template_part('template-parts/components/page-header', null, [
+                'modifier' => 'light',
+                'title' => $faq_title,
+                'lede' => $faq_intro,
+                'breadcrumb' => [
+                    ['label' => __('Inicio', 'kadence-child-flacso'), 'url' => home_url('/')],
+                    ['label' => $faq_title],
+                ],
+            ]); ?>
+        </div>
+    </div>
+    <div class="flacso-faq-page__shell flacso-faq-page__content">
 
         <?php
         if (class_exists('FLACSO_Preguntas_Frecuentes')) {
             echo FLACSO_Preguntas_Frecuentes::render([
                 'id'           => 'faq-flacso',
-                'titulo'       => __('Preguntas frecuentes', 'kadence-child-flacso'),
-                'intro'        => __('Aquí encontrarás respuestas a las preguntas más frecuentes sobre la oferta educativa de la Facultad Latinoamericana de Ciencias Sociales (FLACSO) Uruguay.', 'kadence-child-flacso'),
+                'titulo'       => $faq_title,
+                'mostrar_encabezado' => false,
                 'nivel_titulo' => 'h1',
             ]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         } elseif (current_user_can('manage_options')) {

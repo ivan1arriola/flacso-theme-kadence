@@ -177,6 +177,9 @@ get_header();
     $term_lede = trim(wp_strip_all_tags((string) term_description()));
     $term_image_id = (int) get_term_meta((int) get_queried_object_id(), 'thumbnail_id', true);
     $lede_is_short = '' !== $term_lede && mb_strlen($term_lede) <= 260;
+    ?>
+    <div class="flacso-catalog-heading">
+    <?php
     get_template_part(
         'template-parts/components/page-header',
         null,
@@ -186,7 +189,7 @@ get_header();
                 ['label' => __('Oferta académica', 'flacso-uruguay'), 'url' => home_url('/formacion/')],
                 ['label' => $taxonomy_name],
             ],
-            'kicker'     => __('Oferta académica', 'flacso-uruguay'),
+            'modifier'   => 'light',
             'title'      => $taxonomy_name,
             'lede'       => $lede_is_short ? $term_lede : __('Conocé las propuestas disponibles. Revisá la duración, modalidad, fecha de inicio y requisitos de inscripción de cada programa.', 'flacso-uruguay'),
             'image_id'   => $term_image_id,
@@ -194,6 +197,7 @@ get_header();
         ]
     );
     ?>
+    </div>
     <div class="flacso-taxonomy-container">
 
 

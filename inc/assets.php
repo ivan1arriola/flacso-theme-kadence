@@ -265,7 +265,26 @@ function flacso_child_enqueue_template_assets() {
         $active_template = 'page-formacion.php';
     }
 
-    if ( in_array( $active_template, array( 'taxonomy-tipo-oferta-academica.php', 'single.php', 'archive-convenio.php' ), true ) ) {
+    if ( is_page( 13649 ) ) {
+        wp_enqueue_style(
+            'flacso-sobre-nosotros',
+            get_stylesheet_directory_uri() . '/assets/css/sobre-nosotros.css',
+            array( 'chld_thm_cfg_child' ),
+            flacso_child_asset_version( 'assets/css/sobre-nosotros.css' )
+        );
+    }
+
+    $public_header_paths = array(
+        'formacion',
+        'formacion/maestrias/maestria-en-genero',
+        'formacion/seminarios',
+        'sobre-nosotros/autoridades',
+        'preguntas-frecuentes',
+        'equipo',
+        'equipo/agustina-gradin',
+    );
+    if ( in_array( $active_template, array( 'taxonomy-tipo-oferta-academica.php', 'single.php', 'archive-convenio.php', 'page-contacto.php' ), true )
+        || in_array( $request_path, $public_header_paths, true ) ) {
         wp_enqueue_style(
             'flacso-page-header',
             get_stylesheet_directory_uri() . '/assets/css/components/page-header.css',

@@ -5,8 +5,8 @@
  */
 
 .flacso-formacion-hero {
-    background: linear-gradient(135deg, var(--global-palette1, #1d3a72) 0%, #0f1f3e 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--global-palette1) 0%, var(--global-palette3) 100%);
+    color: var(--global-palette9);
     padding: clamp(3rem, 6vw, 5rem) 1.5rem;
     text-align: center;
     position: relative;
@@ -20,7 +20,7 @@
     right: -20%;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(254, 210, 34, 0.12) 0%, transparent 70%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--global-palette2) 12%, transparent) 0%, transparent 70%);
     border-radius: 50%;
     pointer-events: none;
 }
@@ -40,7 +40,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--global-palette2, #fed222);
+    color: var(--global-palette2);
     margin-bottom: 0.75rem;
 }
 
@@ -48,13 +48,13 @@
     font-size: clamp(2rem, 4vw, 3.25rem);
     font-weight: 800;
     line-height: 1.15;
-    color: #ffffff;
+    color: var(--global-palette9);
     margin: 0 0 1rem;
 }
 
 .flacso-formacion-hero__lead {
     font-size: clamp(1rem, 1.5vw, 1.25rem);
-    color: rgba(255, 255, 255, 0.88);
+    color: color-mix(in srgb, var(--global-palette9) 88%, transparent);
     margin: 0 auto 2rem;
     line-height: 1.5;
     max-width: 720px;
@@ -73,20 +73,20 @@
     align-items: center;
     padding: 0.5rem 1rem;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    background: color-mix(in srgb, var(--global-palette9) 12%, transparent);
+    color: var(--global-palette9);
     text-decoration: none;
     font-size: 0.875rem;
     font-weight: 600;
     transition: all 0.2s ease;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid color-mix(in srgb, var(--global-palette9) 20%, transparent);
 }
 
 .flacso-formacion-nav__link:hover,
 .flacso-formacion-nav__link:focus-visible {
-    background: var(--global-palette2, #fed222);
-    color: #1d3a72;
-    border-color: var(--global-palette2, #fed222);
+    background: var(--global-palette2);
+    color: var(--global-palette1);
+    border-color: var(--global-palette2);
 }
 
 .flacso-formacion-catalog {
@@ -101,7 +101,7 @@
 
 .flacso-formacion-group__header {
     margin-bottom: 1.5rem;
-    border-bottom: 2px solid var(--global-palette7, #e2e8f0);
+    border-bottom: 2px solid var(--global-palette7);
     padding-bottom: 0.75rem;
     display: flex;
     justify-content: space-between;
@@ -113,14 +113,14 @@
 .flacso-formacion-group__title {
     font-size: 1.65rem;
     font-weight: 700;
-    color: var(--global-palette1, #1d3a72);
+    color: var(--global-palette1);
     margin: 0;
 }
 
 .flacso-formacion-group__more {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--global-palette1, #1d3a72);
+    color: var(--global-palette1);
     text-decoration: none;
 }
 
@@ -137,11 +137,11 @@
 .flacso-formacion-card {
     display: flex;
     flex-direction: column;
-    background: #ffffff;
+    background: var(--global-palette9);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-    border: 1px solid var(--global-palette7, #e2e8f0);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--global-palette3) 6%, transparent);
+    border: 1px solid var(--global-palette7);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     text-decoration: none;
     color: inherit;
@@ -149,13 +149,13 @@
 
 .flacso-formacion-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--global-palette3) 12%, transparent);
 }
 
 .flacso-formacion-card__media {
     position: relative;
     aspect-ratio: 4 / 5;
-    background: #0f1f3e;
+    background: var(--global-palette3);
     overflow: hidden;
 }
 
@@ -176,8 +176,8 @@
     justify-content: center;
     width: 100%;
     height: 100%;
-    background: linear-gradient(145deg, #173b70, #0d2d5c);
-    color: #fcd116;
+    background: linear-gradient(145deg, var(--global-palette1), var(--global-palette1));
+    color: var(--global-palette2);
     font-size: 2.75rem;
 }
 
@@ -185,8 +185,8 @@
     position: absolute;
     top: 0.75rem;
     left: 0.75rem;
-    background: var(--global-palette1, #1d3a72);
-    color: #ffffff;
+    background: var(--global-palette1);
+    color: var(--global-palette9);
     font-size: 0.75rem;
     font-weight: 700;
     padding: 0.25rem 0.65rem;
@@ -205,14 +205,14 @@
 .flacso-formacion-card__title {
     font-size: 1.2rem;
     font-weight: 700;
-    color: var(--global-palette1, #1d3a72);
+    color: var(--global-palette1);
     margin: 0 0 0.75rem;
     line-height: 1.35;
 }
 
 .flacso-formacion-card__excerpt {
     font-size: 0.9rem;
-    color: #4a5568;
+    color: var(--global-palette5);
     line-height: 1.5;
     margin: 0 0 1.25rem;
     flex-grow: 1;
@@ -223,10 +223,10 @@
     flex-wrap: wrap;
     gap: 0.75rem;
     font-size: 0.8125rem;
-    color: #718096;
+    color: var(--global-palette5);
     margin-bottom: 1.25rem;
     padding-top: 0.75rem;
-    border-top: 1px solid var(--global-palette7, #edf2f7);
+    border-top: 1px solid var(--global-palette7);
 }
 
 .flacso-formacion-card__meta-item {
@@ -245,28 +245,28 @@
 .flacso-formacion-card__status {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #2b6cb0;
-    background: #ebf8ff;
+    color: var(--global-palette1);
+    background: var(--global-palette8);
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
 }
 
 .flacso-formacion-card__status.is-open {
-    color: #22543d;
-    background: #c6f6d5;
+    color: var(--global-palette11);
+    background: color-mix(in srgb, var(--global-palette11) 14%, var(--global-palette9));
 }
 
 .flacso-formacion-card__action {
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--global-palette1, #1d3a72);
+    color: var(--global-palette1);
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
 }
 
 .flacso-formacion-card:hover .flacso-formacion-card__action {
-    color: #0b5ed7;
+    color: var(--global-palette1);
 }
 
 /* Subgrupos de abiertas y próximas aperturas dentro del catálogo */
@@ -277,7 +277,7 @@
 .flacso-formacion-subgroup--closed {
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px dashed var(--global-palette7, #e2e8f0);
+    border-top: 1px dashed var(--global-palette7);
 }
 
 .flacso-formacion-subgroup__header {
@@ -290,18 +290,18 @@
 .flacso-formacion-subgroup__title {
     font-size: 1.15rem;
     font-weight: 700;
-    color: var(--global-palette1, #1d3a72);
+    color: var(--global-palette1);
     margin: 0;
     display: inline-flex;
     align-items: center;
 }
 
 .flacso-formacion-subgroup__title--open i {
-    color: #16a34a;
+    color: var(--global-palette11);
 }
 
 .flacso-formacion-subgroup__title--soon i {
-    color: #64748b;
+    color: var(--global-palette5);
 }
 
 .flacso-formacion-subgroup__count {
@@ -318,15 +318,15 @@
 }
 
 .flacso-formacion-subgroup__count--open {
-    background: #dcfce7;
-    color: #15803d;
-    border: 1px solid rgba(22, 163, 74, 0.25);
+    background: color-mix(in srgb, var(--global-palette11) 14%, var(--global-palette9));
+    color: var(--global-palette11);
+    border: 1px solid color-mix(in srgb, var(--global-palette11) 25%, transparent);
 }
 
 .flacso-formacion-subgroup__count--soon {
-    background: #f1f5f9;
-    color: #475569;
-    border: 1px solid rgba(100, 116, 139, 0.25);
+    background: var(--global-palette8);
+    color: var(--global-palette5);
+    border: 1px solid color-mix(in srgb, var(--global-palette5) 25%, transparent);
 }
 
 
@@ -353,7 +353,7 @@
     flex: 0 0 auto;
     height: 5px;
     width: 27px;
-    background-color: var(--offer-accent, #0a3470);
+    background-color: var(--offer-accent, var(--global-palette1));
     border-radius: 2px;
 }
 
@@ -392,7 +392,7 @@
 }
 
 .flacso-formacion-card:focus-visible {
-    outline: 3px solid #0a3470;
+    outline: 3px solid var(--global-palette1);
     outline-offset: 3px;
 }
 
@@ -428,11 +428,11 @@
    Los tonos se derivan de las ofertas; el azul FLACSO sigue siendo el
    color estructural. Las imágenes académicas son 4:5 sin recortes. */
 .flacso-formacion-page {
-    background: #f7f9fc;
+    background: var(--global-palette8);
 }
 
 .flacso-formacion-hero {
-    background: linear-gradient(120deg, #0e294c 0%, #183e70 59%, #224b75 100%);
+    background: linear-gradient(120deg, var(--global-palette3) 0%, var(--global-palette1) 59%, var(--global-palette1) 100%);
     padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.75rem);
     text-align: left;
 }
@@ -443,7 +443,7 @@
     height: 100%;
     right: -10%;
     top: 0;
-    background: linear-gradient(130deg, transparent 30%, rgba(255, 255, 255, 0.055));
+    background: linear-gradient(130deg, transparent 30%, color-mix(in srgb, var(--global-palette9) 5.5%, transparent));
     transform: skewX(-15deg);
 }
 
@@ -494,7 +494,7 @@
     min-width: 0;
     border-radius: 0;
     background-color: var(--offer-accent);
-    box-shadow: 6px 7px 0 rgba(4, 23, 48, 0.15);
+    box-shadow: 6px 7px 0 color-mix(in srgb, var(--global-palette3) 15%, transparent);
     opacity: 0.97;
 }
 
@@ -525,11 +525,11 @@
     gap: 0.15rem;
     min-width: 0;
     min-height: 75px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: 1px solid color-mix(in srgb, var(--global-palette9) 22%, transparent);
     border-radius: 5px;
-    background: rgba(255, 255, 255, 0.085);
+    background: color-mix(in srgb, var(--global-palette9) 8.5%, transparent);
     padding: 0.8rem 0.95rem;
-    box-shadow: inset 0 1px rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px color-mix(in srgb, var(--global-palette9) 9%, transparent);
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
@@ -542,7 +542,7 @@
 }
 
 .flacso-formacion-nav__count {
-    color: rgba(255, 255, 255, 0.76);
+    color: color-mix(in srgb, var(--global-palette9) 76%, transparent);
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.35;
@@ -572,13 +572,13 @@
 
 .flacso-formacion-nav__link:hover,
 .flacso-formacion-nav__link:focus-visible {
-    background: rgba(255, 255, 255, 0.19);
-    color: #fff;
-    border-color: #fed222;
+    background: color-mix(in srgb, var(--global-palette9) 19%, transparent);
+    color: var(--global-palette9);
+    border-color: var(--global-palette2);
 }
 
 .flacso-formacion-nav__link:focus-visible {
-    outline: 2px solid #fed222;
+    outline: 2px solid var(--global-palette2);
     outline-offset: 3px;
 }
 
@@ -594,7 +594,7 @@
 }
 
 .flacso-formacion-group__header {
-    border-bottom: 1px solid #d9e1ed;
+    border-bottom: 1px solid var(--global-palette7);
     align-items: center;
     gap: 1rem;
     padding-bottom: 1.25rem;
@@ -604,7 +604,7 @@
 .flacso-formacion-group__title {
     font-size: clamp(1.65rem, 2.5vw, 2.15rem);
     letter-spacing: -0.025em;
-    color: #18355e;
+    color: var(--global-palette1);
 }
 
 .flacso-formacion-group__heading {
@@ -614,7 +614,7 @@
 .flacso-formacion-group__description {
     margin: 0;
     max-width: 680px;
-    color: #556479;
+    color: var(--global-palette5);
     font-size: 0.91rem;
     line-height: 1.5;
 }
@@ -633,7 +633,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    border-bottom: 1px solid #a8bacf;
+    border-bottom: 1px solid var(--global-palette6);
     padding: 0.35rem 0;
     white-space: normal;
     text-align: right;
@@ -649,8 +649,8 @@
     grid-template-columns: minmax(0, 39%) minmax(0, 61%);
     position: relative;
     border-radius: 5px;
-    border: 1px solid #dfe6ef;
-    box-shadow: 0 5px 19px rgba(16, 37, 66, 0.055);
+    border: 1px solid var(--global-palette7);
+    box-shadow: 0 5px 19px color-mix(in srgb, var(--global-palette3) 5.5%, transparent);
     min-width: 0;
     min-height: 0;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
@@ -658,15 +658,15 @@
 
 .flacso-formacion-card:hover {
     transform: translateY(-2px);
-    border-color: #aebfd3;
-    box-shadow: 0 15px 31px rgba(16, 37, 66, 0.12);
+    border-color: var(--global-palette6);
+    box-shadow: 0 15px 31px color-mix(in srgb, var(--global-palette3) 12%, transparent);
 }
 
 .flacso-formacion-card__media {
     aspect-ratio: 4 / 5;
     width: 100%;
     min-width: 0;
-    background: #e9edf2;
+    background: var(--global-palette7);
     overflow: hidden;
     border-bottom: 0;
     align-self: start;
@@ -693,8 +693,8 @@
 }
 
 .flacso-formacion-card__placeholder {
-    background: linear-gradient(135deg, #e8eef5, #d9e5f1);
-    color: #2a5485;
+    background: linear-gradient(135deg, var(--global-palette7), var(--global-palette7));
+    color: var(--global-palette1);
 }
 
 .flacso-formacion-card__badge {
@@ -703,7 +703,7 @@
     border-radius: 2px;
     font-size: 0.75rem;
     line-height: 1.4;
-    background: rgba(19, 42, 73, 0.92);
+    background: color-mix(in srgb, var(--global-palette3) 92%, transparent);
 }
 
 .flacso-formacion-card__body {
@@ -713,7 +713,7 @@
 }
 
 .flacso-formacion-card__title {
-    color: #19385d;
+    color: var(--global-palette1);
     font-size: clamp(1.01rem, 1.6vw, 1.26rem);
     letter-spacing: -0.012em;
     line-height: 1.35;
@@ -740,7 +740,7 @@
     gap: 0.4rem 0.8rem;
     padding-top: 0.65rem;
     margin-bottom: 0.85rem;
-    color: #57667b;
+    color: var(--global-palette5);
 }
 
 .flacso-formacion-card__footer {
@@ -751,23 +751,23 @@
 
 .flacso-formacion-card__status {
     font-size: 0.75rem;
-    background: #edf3fa;
-    color: #314b6a;
+    background: var(--global-palette8);
+    color: var(--global-palette1);
 }
 
 .flacso-formacion-card__status.is-open {
-    background: #e3f5e9;
-    color: #155e37;
+    background: color-mix(in srgb, var(--global-palette11) 14%, var(--global-palette9));
+    color: var(--global-palette11);
 }
 
 .flacso-formacion-card__action {
     margin-left: auto;
-    color: #183c6a;
+    color: var(--global-palette1);
     font-size: 0.84rem;
 }
 
 .flacso-formacion-card:hover .flacso-formacion-card__action {
-    color: #183c6a;
+    color: var(--global-palette1);
 }
 
 @media (max-width: 1120px) {
@@ -926,8 +926,8 @@
  * tarjetas verticales en tres columnas y color solo como acento fino.
  * ========================================================================== */
 .flacso-formacion-page {
-    --f-ink: #0b1f3f;
-    --f-rule: #cfd8e3;
+    --f-ink: var(--global-palette1);
+    --f-rule: var(--global-palette6);
 }
 .flacso-formacion-hero {
     background: var(--f-ink);
@@ -939,7 +939,7 @@
 .flacso-formacion-nav__colors,
 .flacso-formacion-group__palette { display: none; }
 .flacso-formacion-hero__title { letter-spacing: -.03em; }
-.flacso-formacion-nav { gap: 0; border-top: 1px solid rgba(255, 255, 255, .28); margin-top: 1.75rem; }
+.flacso-formacion-nav { gap: 0; border-top: 1px solid color-mix(in srgb, var(--global-palette9) 28%, transparent); margin-top: 1.75rem; }
 .flacso-formacion-nav__link {
     min-height: 0;
     padding: 1rem 1.1rem 1rem 0;
@@ -948,9 +948,9 @@
     background: transparent;
     box-shadow: none;
 }
-.flacso-formacion-nav__link + .flacso-formacion-nav__link { padding-left: 1.1rem; border-left: 1px solid rgba(255, 255, 255, .2); }
+.flacso-formacion-nav__link + .flacso-formacion-nav__link { padding-left: 1.1rem; border-left: 1px solid color-mix(in srgb, var(--global-palette9) 20%, transparent); }
 .flacso-formacion-nav__link--seminars { border-style: solid; }
-.flacso-formacion-nav__link:is(:hover, :focus-visible) { background: rgba(255, 255, 255, .06); }
+.flacso-formacion-nav__link:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--global-palette9) 6%, transparent); }
 .flacso-formacion-nav__name { font-size: 1.02rem; }
 
 .flacso-formacion-group__header {
@@ -988,7 +988,7 @@
     .flacso-formacion-card__footer { border-top: 1px solid var(--f-rule); padding-top: .75rem; }
     .flacso-formacion-card__status,
     .flacso-formacion-card__status.is-open { padding: 0; border-radius: 0; background: transparent; font-weight: 800; }
-    .flacso-formacion-card__status.is-open { color: #0f7a3d; }
+    .flacso-formacion-card__status.is-open { color: var(--global-palette11); }
     .flacso-formacion-card__action { border-bottom: 1px solid var(--f-ink); color: var(--f-ink); }
 }
 @media (min-width: 1000px) {
@@ -1000,7 +1000,7 @@
         min-height: 44px;
         padding: .85rem .5rem .85rem 0;
         border-left: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, .18);
+        border-bottom: 1px solid color-mix(in srgb, var(--global-palette9) 18%, transparent);
     }
 }
 
@@ -1010,4 +1010,41 @@
         align-items: center;
         min-height: 44px;
     }
+}
+
+/* Cabecera y accesos del cat?logo */
+.flacso-formacion-hero {
+    background: var(--global-palette7);
+    color: var(--global-palette4);
+    padding-block: 1.5rem 2.25rem;
+    border-bottom: 1px solid var(--global-palette6);
+}
+.flacso-formacion-hero__inner,
+.flacso-formacion-catalog {
+    max-width: var(--global-content-width, 1180px);
+}
+.flacso-formacion-hero .flacso-formacion-nav {
+    border-top-color: var(--global-palette6);
+}
+.flacso-formacion-hero .flacso-formacion-nav__link {
+    min-height: 44px;
+    color: var(--global-palette1);
+}
+.flacso-formacion-hero .flacso-formacion-nav__link + .flacso-formacion-nav__link,
+.flacso-formacion-hero .flacso-formacion-nav__link {
+    border-color: var(--global-palette6);
+}
+.flacso-formacion-hero .flacso-formacion-nav__count {
+    color: var(--global-palette5);
+}
+.flacso-formacion-hero .flacso-formacion-nav__link:is(:hover, :focus-visible) {
+    background: var(--global-palette9);
+    color: var(--global-palette1);
+}
+.flacso-formacion-hero .flacso-formacion-nav__link:focus-visible {
+    outline: 2px solid var(--global-palette1);
+    outline-offset: 2px;
+}
+.flacso-formacion-page .flacso-formacion-card__status.is-open {
+    color: var(--global-palette11);
 }

@@ -241,6 +241,7 @@ $seminarios_total = count($seminarios_catalogo);
 
 <div class="content-area flacso-seminarios-page">
     <<?php echo flacso_child_main_tag(); ?> id="main" class="site-main">
+        <div class="flacso-catalog-heading">
         <?php
         get_template_part(
             'template-parts/components/page-header',
@@ -251,7 +252,7 @@ $seminarios_total = count($seminarios_catalogo);
                     ['label' => __('Oferta académica', 'flacso-uruguay'), 'url' => home_url('/formacion/')],
                     ['label' => __('Seminarios', 'flacso-uruguay')],
                 ],
-                'kicker'      => __('Formación de posgrado', 'flacso-uruguay'),
+                'modifier'    => 'light',
                 'title'       => __('Seminarios', 'flacso-uruguay'),
                 'title_id'    => 'seminarios-page-title',
                 'lede'        => 'Propuestas de formación de corta duración, diseñadas para la actualización teórica y profesional en distintos campos de las ciencias sociales.',
@@ -265,6 +266,7 @@ $seminarios_total = count($seminarios_catalogo);
         );
         ?>
 
+        </div>
         <div class="site-container seminarios-hero seminarios-hero--tools">
                 <div class="seminarios-hero__tools">
                     <div class="seminarios-hero__search">

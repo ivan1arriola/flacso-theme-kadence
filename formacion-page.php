@@ -82,17 +82,6 @@ $flacso_formacion_offer_accent = static function (array $item): string {
     return preg_match('/^#[0-9a-fA-F]{6}$/', $color) ? strtolower($color) : '';
 };
 
-// Una muestra representativa de los colores de las ofertas publicadas.
-$flacso_formacion_palette = [];
-foreach ($ofertas_por_tipo as $offers_by_type) {
-    foreach ($offers_by_type as $offer) {
-        $color = $flacso_formacion_offer_accent($offer);
-        if ($color !== '' && !in_array($color, $flacso_formacion_palette, true)) {
-            $flacso_formacion_palette[] = $color;
-        }
-    }
-}
-
 // Seminarios destacados
 $seminarios = function_exists('flacso_theme_get_seminars_catalog')
     ? flacso_theme_get_seminars_catalog()
@@ -103,26 +92,17 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
 
     <section class="flacso-formacion-hero">
         <div class="flacso-formacion-hero__inner">
-            <div class="flacso-formacion-hero__intro">
-                <div class="flacso-formacion-hero__copy">
-                    <span class="flacso-formacion-hero__kicker">
-                <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
-                <?php esc_html_e('FLACSO Uruguay', 'flacso-uruguay'); ?>
-            </span>
-            <h1 class="flacso-formacion-hero__title"><?php esc_html_e('Oferta Académica', 'flacso-uruguay'); ?></h1>
-            <p class="flacso-formacion-hero__lead">
-                <?php esc_html_e('Propuestas de posgrado y formación continua en ciencias sociales, educación, género y políticas públicas.', 'flacso-uruguay'); ?>
-            </p>
-                </div>
-
-                <?php if (!empty($flacso_formacion_palette)) : ?>
-                    <div class="flacso-formacion-hero__palette" aria-hidden="true">
-                        <?php foreach (array_slice($flacso_formacion_palette, 0, 8) as $color) : ?>
-                            <span style="--offer-accent: <?php echo esc_attr($color); ?>;"></span>
-                        <?php endforeach; ?>
-                    </div>
-                <?php endif; ?>
-            </div>
+            <?php
+            get_template_part('template-parts/components/page-header', null, [
+                'modifier' => 'light',
+                'breadcrumb' => [
+                    ['label' => __('Inicio', 'flacso-uruguay'), 'url' => home_url('/')],
+                    ['label' => __('Oferta académica', 'flacso-uruguay')],
+                ],
+                'title' => __('Oferta Académica', 'flacso-uruguay'),
+                'lede' => __('Propuestas de posgrado y formación continua en ciencias sociales, educación, género y políticas públicas.', 'flacso-uruguay'),
+            ]);
+            ?>
 
             <nav class="flacso-formacion-nav" aria-label="<?php esc_attr_e('Tipos de formación', 'flacso-uruguay'); ?>">
                 <?php foreach ($tipos_oferta as $slug => $info) : ?>
@@ -131,20 +111,6 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
                             <span class="flacso-formacion-nav__name"><?php echo esc_html($info['label']); ?></span>
                             <?php $nav_open = count(array_filter($ofertas_por_tipo[$slug], static fn($o) => !empty($o['registration']['is_open']))); ?>
                             <span class="flacso-formacion-nav__count"><?php echo esc_html($nav_open > 0 ? sprintf(__('%d con inscripción abierta', 'flacso-uruguay'), $nav_open) : sprintf(_n('%d propuesta', '%d propuestas', count($ofertas_por_tipo[$slug]), 'flacso-uruguay'), count($ofertas_por_tipo[$slug]))); ?></span>
-                            <span class="flacso-formacion-nav__colors" aria-hidden="true">
-                                <?php
-                                $nav_colors = [];
-                                foreach ($ofertas_por_tipo[$slug] as $offer) {
-                                    $color = $flacso_formacion_offer_accent($offer);
-                                    if ($color !== '' && !in_array($color, $nav_colors, true)) {
-                                        $nav_colors[] = $color;
-                                    }
-                                }
-                                ?>
-                                <?php foreach (array_slice($nav_colors, 0, 4) as $color) : ?>
-                                    <i style="--offer-accent: <?php echo esc_attr($color); ?>;"></i>
-                                <?php endforeach; ?>
-                            </span>
                         </a>
                     <?php endif; ?>
                 <?php endforeach; ?>
@@ -217,26 +183,12 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
                 usort($group_open, $sort_formacion);
                 usort($group_closed, $sort_formacion);
 
-                $group_palette = [];
-                foreach ($ofertas_por_tipo[$slug] as $offer) {
-                    $color = $flacso_formacion_offer_accent($offer);
-                    if ($color !== '' && !in_array($color, $group_palette, true)) {
-                        $group_palette[] = $color;
-                    }
-                }
             ?>
                 <section id="<?php echo esc_attr($slug); ?>" class="flacso-formacion-group" aria-labelledby="heading-<?php echo esc_attr($slug); ?>">
                     <header class="flacso-formacion-group__header">
                         <div class="flacso-formacion-group__heading">
                             <h2 id="heading-<?php echo esc_attr($slug); ?>" class="flacso-formacion-group__title"><?php echo esc_html($info['label']); ?></h2>
                             <p class="flacso-formacion-group__description"><?php echo esc_html($info['description']); ?></p>
-                            <?php if ($group_palette) : ?>
-                                <div class="flacso-formacion-group__palette" aria-hidden="true">
-                                    <?php foreach (array_slice($group_palette, 0, 6) as $color) : ?>
-                                        <span style="--offer-accent: <?php echo esc_attr($color); ?>;"></span>
-                                    <?php endforeach; ?>
-                                </div>
-                            <?php endif; ?>
                         </div>
                         <a href="<?php echo esc_url($info['url']); ?>" class="flacso-formacion-group__more">
                             <?php
