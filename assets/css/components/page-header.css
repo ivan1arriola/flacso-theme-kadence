@@ -49,10 +49,10 @@
 .flacso-page-header__media { margin: 0; }
 .flacso-page-header__image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
 
-/* Páginas de lectura (noticias): ancho de lectura y fotografía apaisada. */
+/* Páginas de lectura (noticias): conservar la proporción original de fotos y afiches. */
 .flacso-page-header--reading { width: min(100% - 2 * var(--flacso-gutter, clamp(1rem, 4vw, 2rem)), var(--flacso-w-lectura, 1080px)); }
 .flacso-page-header--reading.flacso-page-header--has-media { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
-.flacso-page-header--reading .flacso-page-header__image { aspect-ratio: 3 / 2; }
+.flacso-page-header--reading .flacso-page-header__image { aspect-ratio: auto; object-fit: contain; }
 
 /* Variante clara: sin caja; la página aporta la banda de fondo. */
 .flacso-page-header--light { display: block; width: auto; margin: 0; padding: 0; border-radius: 0; background: none; color: var(--global-palette4); }

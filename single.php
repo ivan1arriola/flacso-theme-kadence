@@ -79,7 +79,7 @@ while (have_posts()) :
                                 <a href="<?php the_permalink(); ?>" class="flacso-sidebar-link">
                                     <?php if (has_post_thumbnail()) : ?>
                                         <span class="flacso-sidebar-thumb">
-                                            <?php the_post_thumbnail('thumbnail'); ?>
+                                            <?php the_post_thumbnail('medium'); ?>
                                         </span>
                                     <?php endif; ?>
                                     <span class="flacso-sidebar-text">
