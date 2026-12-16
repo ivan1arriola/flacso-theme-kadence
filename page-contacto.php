@@ -1,6 +1,7 @@
 <?php
 /**
- * Template para la página de Contacto
+ * Template para la página de Contacto.
+ * Diseño: docs/diseno/contacto/especificacion.md (solo colores de la paleta de Kadence).
  *
  * @package kadence-child-flacso
  */
@@ -11,11 +12,11 @@ if (!defined('ABSPATH')) {
 
 get_header();
 
-$telefono  = get_theme_mod('flacso_contacto_telefono', '2481 7459');
-$correo    = get_theme_mod('flacso_contacto_email', 'secretaria@flacso.edu.uy');
-$direccion = get_theme_mod('flacso_contacto_direccion', '8 de Octubre 2882, CP 11600, Montevideo');
-$maps_url  = get_theme_mod('flacso_contacto_maps_url', 'https://maps.google.com/?q=FLACSO+Uruguay+8+de+Octubre+2882+Montevideo');
-$embed_url = get_theme_mod('flacso_contacto_embed_url', '');
+$telefono   = get_theme_mod('flacso_contacto_telefono', '2481 7459');
+$correo     = get_theme_mod('flacso_contacto_email', 'secretaria@flacso.edu.uy');
+$direccion  = get_theme_mod('flacso_contacto_direccion', '8 de Octubre 2882, CP 11600, Montevideo');
+$maps_url   = get_theme_mod('flacso_contacto_maps_url', 'https://maps.google.com/?q=FLACSO+Uruguay+8+de+Octubre+2882+Montevideo');
+$embed_url  = get_theme_mod('flacso_contacto_embed_url', '');
 $agenda_url = get_theme_mod('flacso_contacto_agenda_url', 'https://agenda.flacso.edu.uy/');
 
 $contactos = function_exists('flacso_get_contactos') ? flacso_get_contactos() : array();
@@ -24,24 +25,23 @@ $telefono_tel = preg_replace('/\D/', '', $telefono);
 ?>
 
 <<?php echo flacso_child_main_tag(); ?> class="flacso-contact-page" id="main">
-    <div class="flacso-contact-shell">
+    <div class="flacso-contact-band">
+        <div class="flacso-contact-wrap">
+            <?php
+            get_template_part('template-parts/components/page-header', null, array(
+                'modifier'   => 'light',
+                'breadcrumb' => array(
+                    array('label' => __('Inicio', 'kadence-child-flacso'), 'url' => home_url('/')),
+                    array('label' => __('Contacto', 'kadence-child-flacso')),
+                ),
+                'title'      => __('Contacto', 'kadence-child-flacso'),
+                'lede'       => __('Comunicate con Secretaría, enviá tu consulta o encontrá los datos de referencia de nuestras áreas.', 'kadence-child-flacso'),
+            ));
+            ?>
+        </div>
+    </div>
 
-        <header class="flacso-contact-hero">
-            <div class="flacso-contact-hero__content">
-                <nav class="flacso-contact-breadcrumb" aria-label="Navegación">
-                    <a href="<?php echo esc_url(home_url('/')); ?>">Inicio</a>
-                    <span aria-hidden="true">/</span>
-                    <span>Contacto</span>
-                </nav>
-
-                <p class="flacso-contact-eyebrow">FLACSO Uruguay</p>
-                <h1 class="flacso-contact-title">Contacto</h1>
-                <p class="flacso-contact-lead">
-                    Comunicate con Secretaría, enviá tu consulta o encontrá los datos de referencia de nuestras áreas.
-                </p>
-            </div>
-        </header>
-
+    <div class="flacso-contact-wrap flacso-contact-shell">
         <section class="flacso-contact-main" aria-label="Formulario y datos de contacto">
             <div class="flacso-contact-form-card">
                 <div class="flacso-contact-section-head">
@@ -60,58 +60,56 @@ $telefono_tel = preg_replace('/\D/', '', $telefono);
             </div>
 
             <aside class="flacso-contact-info-card" aria-label="Datos de Secretaría">
-                <div class="flacso-contact-info-card__inner">
-                    <p class="flacso-contact-section-kicker">Secretaría</p>
-                    <h2>Datos de contacto</h2>
+                <h2>Datos de contacto</h2>
 
-                    <div class="flacso-contact-data-list">
-                        <div class="flacso-contact-data">
-                            <span class="flacso-contact-data__label">Correo</span>
-                            <a href="mailto:<?php echo esc_attr($correo); ?>">
-                                <?php echo esc_html($correo); ?>
-                            </a>
-                        </div>
-
-                        <div class="flacso-contact-data">
-                            <span class="flacso-contact-data__label">Teléfono</span>
-                            <?php if ($telefono_tel) : ?>
-                                <a href="tel:<?php echo esc_attr($telefono_tel); ?>">
-                                    <?php echo esc_html($telefono); ?>
-                                </a>
-                            <?php else : ?>
-                                <span><?php echo esc_html($telefono); ?></span>
-                            <?php endif; ?>
-                        </div>
-
-                        <div class="flacso-contact-data">
-                            <span class="flacso-contact-data__label">Dirección</span>
-                            <span><?php echo esc_html($direccion); ?></span>
-                        </div>
+                <dl class="flacso-contact-data-list">
+                    <div class="flacso-contact-data">
+                        <dt class="flacso-contact-data__label">Correo</dt>
+                        <dd class="flacso-contact-data__value">
+                            <a href="mailto:<?php echo esc_attr($correo); ?>"><?php echo esc_html($correo); ?></a>
+                        </dd>
                     </div>
 
+                    <div class="flacso-contact-data">
+                        <dt class="flacso-contact-data__label">Teléfono</dt>
+                        <dd class="flacso-contact-data__value">
+                            <?php if ($telefono_tel) : ?>
+                                <a href="tel:<?php echo esc_attr($telefono_tel); ?>"><?php echo esc_html($telefono); ?></a>
+                            <?php else : ?>
+                                <?php echo esc_html($telefono); ?>
+                            <?php endif; ?>
+                        </dd>
+                    </div>
+
+                    <div class="flacso-contact-data">
+                        <dt class="flacso-contact-data__label">Dirección</dt>
+                        <dd class="flacso-contact-data__value"><?php echo esc_html($direccion); ?></dd>
+                    </div>
+                </dl>
+
+                <?php if ($maps_url || $agenda_url) : ?>
                     <div class="flacso-contact-actions">
                         <?php if ($maps_url) : ?>
-                            <a class="flacso-contact-btn flacso-contact-btn--primary" href="<?php echo esc_url($maps_url); ?>" target="_blank" rel="noopener noreferrer">
+                            <a class="flacso-contact-btn flacso-contact-btn--outline" href="<?php echo esc_url($maps_url); ?>" target="_blank" rel="noopener noreferrer">
                                 Abrir en Google Maps
                             </a>
                         <?php endif; ?>
 
                         <?php if ($agenda_url) : ?>
-                            <a class="flacso-contact-btn flacso-contact-btn--secondary" href="<?php echo esc_url($agenda_url); ?>" target="_blank" rel="noopener noreferrer">
+                            <a class="flacso-contact-btn flacso-contact-btn--outline" href="<?php echo esc_url($agenda_url); ?>" target="_blank" rel="noopener noreferrer">
                                 Agenda web
                             </a>
                         <?php endif; ?>
                     </div>
-                </div>
+                <?php endif; ?>
             </aside>
         </section>
 
         <?php if ($embed_url) : ?>
-            <section class="flacso-contact-map-section" aria-label="Ubicación de FLACSO Uruguay">
+            <section class="flacso-contact-map-section" aria-labelledby="flacso-contact-map-title">
                 <div class="flacso-contact-map-head">
                     <div>
-                        <p class="flacso-contact-section-kicker">Ubicación</p>
-                        <h2>Visitá FLACSO Uruguay</h2>
+                        <h2 id="flacso-contact-map-title">Visitá FLACSO Uruguay</h2>
                         <p><?php echo esc_html($direccion); ?></p>
                     </div>
 
@@ -133,10 +131,9 @@ $telefono_tel = preg_replace('/\D/', '', $telefono);
         <?php endif; ?>
 
         <?php if (!empty($contactos)) : ?>
-            <section class="flacso-contact-directory" aria-label="Otros contactos">
+            <section class="flacso-contact-directory" aria-labelledby="flacso-contact-directory-title">
                 <div class="flacso-contact-directory-head">
-                    <p class="flacso-contact-section-kicker">Áreas</p>
-                    <h2>Otros contactos</h2>
+                    <h2 id="flacso-contact-directory-title">Otros contactos</h2>
                     <p>Referencias específicas para consultas académicas, institucionales y administrativas.</p>
                 </div>
 
@@ -153,15 +150,11 @@ $telefono_tel = preg_replace('/\D/', '', $telefono);
                             <?php endif; ?>
 
                             <?php if ($persona) : ?>
-                                <p class="flacso-contact-directory-person">
-                                    <?php echo esc_html($persona); ?>
-                                </p>
+                                <p class="flacso-contact-directory-person"><?php echo esc_html($persona); ?></p>
                             <?php endif; ?>
 
                             <?php if ($email) : ?>
-                                <a class="flacso-contact-directory-email" href="mailto:<?php echo esc_attr($email); ?>">
-                                    <?php echo esc_html($email); ?>
-                                </a>
+                                <a class="flacso-contact-directory-email" href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a>
                             <?php else : ?>
                                 <span class="flacso-contact-directory-empty">Correo no disponible</span>
                             <?php endif; ?>
@@ -170,10 +163,8 @@ $telefono_tel = preg_replace('/\D/', '', $telefono);
                 </div>
             </section>
         <?php endif; ?>
-
     </div>
 </<?php echo flacso_child_main_tag(); ?>>
-
 
 <?php
 get_footer();
