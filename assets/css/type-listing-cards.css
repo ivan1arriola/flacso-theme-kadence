@@ -29,7 +29,7 @@
     border: 1px solid var(--global-palette7) !important;
     border-radius: 5px !important;
     background: var(--global-palette9) !important;
-    box-shadow: 0 5px 19px color-mix(in srgb, var(--global-palette3) 5.5%, transparent) !important;
+    box-shadow: var(--flacso-shadow-card) !important;
     overflow: hidden;
 }
 

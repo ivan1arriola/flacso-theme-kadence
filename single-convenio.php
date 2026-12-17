@@ -54,11 +54,11 @@ while (have_posts()) :
                         <?php if ($external_url !== '') : ?>
                             <a class="flacso-btn flacso-btn--outline" href="<?php echo esc_url($external_url); ?>" target="_blank" rel="noopener noreferrer">
                                 <?php esc_html_e('Visitar sitio web', 'kadence-child-flacso'); ?>
-                                <span aria-hidden="true">↗</span>
+                                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                             </a>
                         <?php endif; ?>
                         <a class="flacso-convenio-button" href="<?php echo esc_url(get_post_type_archive_link('convenio')); ?>">
-                            <span aria-hidden="true">←</span> <?php esc_html_e('Ver todos los convenios', 'kadence-child-flacso'); ?>
+                            <?php esc_html_e('Ver todos los convenios', 'kadence-child-flacso'); ?>
                         </a>
                     </div>
                 </div>

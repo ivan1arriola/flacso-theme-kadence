@@ -47,7 +47,7 @@
     justify-content: center;
     width: 2rem;
     height: 2rem;
-    border-radius: 0.65rem;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette1);
     color: var(--global-palette9);
     font-size: 0.88rem;

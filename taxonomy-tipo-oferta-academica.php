@@ -93,11 +93,12 @@ if ($ofertas_query->have_posts()) {
             } elseif (!empty($ctx['academic']['colores_presentacion']['principal']) && is_string($ctx['academic']['colores_presentacion']['principal'])) {
                 $raw_color = trim($ctx['academic']['colores_presentacion']['principal']);
             }
-            $brand_color = preg_match('/^#[0-9a-fA-F]{6}$/', $raw_color) ? strtolower($raw_color) : '#0a3470';
+            $brand_color = preg_match('/^#[0-9a-fA-F]{6}$/', $raw_color) ? strtolower($raw_color) : '';
 
             $offers_list[] = [
                 'id'             => $post_id,
                 'title'          => $ctx['title'],
+                'type'           => (string) ($ctx['type'] ?? ''),
                 'permalink'      => $ctx['permalink'],
                 'image_id'       => $image_id,
                 'thumbnail_url'  => $thumbnail_url,
@@ -145,11 +146,12 @@ $render_offer_card = static function (array $item) use ($taxonomy_name): void {
             'title'       => (string) $item['title'],
             'url'         => (string) $item['permalink'],
             'badge'       => (string) $taxonomy_name,
+            'type'        => (string) $item['type'],
             'description' => (string) $item['excerpt'],
             'image_id'    => (int) ($item['image_id'] ?? 0),
             'image_url'   => (string) ($item['thumbnail_url'] ?? ''),
             'image_sizes' => '(max-width: 767px) 42vw, (max-width: 1200px) 33vw, 340px',
-            'accent'      => (string) ($item['brand_color'] ?? '#0a3470'),
+            'accent'      => (string) ($item['brand_color'] ?? ''),
             'is_open'     => !empty($item['is_open']),
             'status'      => (string) ($item['status'] ?? ''),
             'icon_style'  => 'font-size: 3rem;',
@@ -158,7 +160,6 @@ $render_offer_card = static function (array $item) use ($taxonomy_name): void {
                 !empty($item['start_label']) ? ['icon' => 'bi-calendar3', 'text' => (string) $item['start_label'], 'datetime' => (string) $item['start_iso']] : null,
             ])),
             'link_attrs'  => [
-                'aria-label'              => sprintf(__('Ver información de %s', 'flacso-uruguay'), (string) $item['title']),
                 'data-flacso-offer-click' => '1',
                 'data-offer-title'        => (string) $item['title'],
                 'data-offer-status'       => !empty($item['is_open']) ? 'inscripciones_abiertas' : 'proxima_apertura',
@@ -253,9 +254,8 @@ get_header();
 
         <?php else : ?>
             <div class="col-12 text-center py-5">
-                <i class="bi bi-info-circle text-muted mb-3 d-block mx-auto" style="font-size: 3rem;"></i>
-                <h3 class="fw-bold" style="color: var(--flacso-blue-dark);"><?php esc_html_e('Próximamente', 'flacso-uruguay'); ?></h3>
-                <p class="text-muted"><?php esc_html_e('En este momento no hay propuestas académicas listadas en esta categoría. Te invitamos a estar atento/a a nuestras próximas aperturas.', 'flacso-uruguay'); ?></p>
+                <h2 class="fw-bold"><?php esc_html_e('Próximamente', 'flacso-uruguay'); ?></h2>
+                <p class="text-muted"><?php esc_html_e('En este momento no hay propuestas académicas listadas en esta categoría. Consultá esta página más adelante para ver las próximas aperturas.', 'flacso-uruguay'); ?></p>
             </div>
         <?php endif; ?>
 
@@ -264,7 +264,7 @@ get_header();
         if (!empty($term_desc) && !$lede_is_short) :
         ?>
             <div class="flacso-taxonomy-description-footer mt-5">
-                <div class="flacso-content-box" style="padding: 2rem; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 15px rgba(5, 25, 56, 0.05); color: #475569; line-height: 1.6;">
+                <div class="flacso-content-box">
                     <?php echo wp_kses_post($term_desc); ?>
                 </div>
             </div>

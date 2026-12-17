@@ -801,7 +801,6 @@ $main_content_cards = $build_main_content_cards($main_content_html);
                         <?php if ($has_preinscription_cta) : ?>
                             <a class="flacso-mobile-actions__register" href="<?php echo esc_url($preinscripcion_url); ?>"<?php echo $offer_cta_attrs('flotante'); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
                                 <?php esc_html_e('Preinscribirme', 'flacso-uruguay'); ?>
-                                <span aria-hidden="true">→</span>
                             </a>
                         <?php endif; ?>
                     </nav>

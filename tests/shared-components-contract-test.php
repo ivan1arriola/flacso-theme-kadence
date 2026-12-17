@@ -40,4 +40,17 @@ sc_check(preg_match('/\.flacso-search > input:focus-visible\s*\{[^}]*outline:\s*
 
 $about = sc_read($root . '/assets/css/sobre-nosotros.css');
 sc_check(preg_match('/idflacso_quienes_hero::before\s*\{[^}]*color-mix\(in srgb, var\(--global-palette3\) (\d+)%/s', $about, $o) === 1 && (int) $o[1] >= 60, 'la foto de Quiénes somos lleva una capa oscura suficiente para el texto blanco');
+// Colores: paleta de Kadence en las hojas de las páginas públicas revisadas. La única excepción es --offer-accent, que llega desde PHP.
+$palette_only = ['style.css', 'oferta-academica/style.css'];
+foreach (['archive-docente', 'convenio', 'formacion-page', 'front-page', 'page-contacto', 'page-faq', 'seminarios-listado', 'seminarios-listado-current', 'seminarios-listado-polish', 'single-docente', 'single-post', 'site-chrome', 'sobre-nosotros', 'taxonomy-oferta', 'type-listing-cards'] as $sheet) {
+    $palette_only[] = 'assets/css/' . $sheet . '.css';
+}
+foreach ($palette_only as $sheet) {
+    $rules = preg_replace('/\/\*.*?\*\//s', '', sc_read($root . '/' . $sheet));
+    sc_check($rules !== '' && preg_match('/:[^;{}]*(?:#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\()/', $rules, $bad) !== 1, $sheet . ' usa solo la paleta de Kadence: ' . trim($bad[0] ?? ''));
+}
+// Degradados solo como capa de lectura sobre una foto.
+foreach (['oferta-academica/style.css', 'assets/css/taxonomy-oferta.css', 'assets/css/formacion-page.css', 'assets/css/seminarios-listado-polish.css', 'assets/css/site-chrome.css'] as $sheet) {
+    sc_check(strpos(sc_read($root . '/' . $sheet), 'gradient(') === false, $sheet . ' no usa degradados decorativos');
+}
 echo "OK componentes compartidos\n";

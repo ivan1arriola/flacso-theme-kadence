@@ -25,7 +25,7 @@
 .flacso-contact-directory-card {
   background: var(--global-palette9);
   border: 1px solid var(--global-palette6);
-  border-radius: 16px;
+  border-radius: var(--flacso-radius-md);
 }
 .flacso-contact-form-card,
 .flacso-contact-info-card {
@@ -50,7 +50,7 @@
   padding: 1rem 1.125rem;
   border: 1px solid var(--global-palette13);
   border-left-width: 4px;
-  border-radius: 12px;
+  border-radius: var(--flacso-radius-md);
   background: color-mix(in oklab, var(--global-palette13) 8%, var(--global-palette9));
   color: var(--global-palette3);
 }
@@ -170,7 +170,7 @@
 }
 .flacso-contact-map-frame {
   border: 1px solid var(--global-palette6);
-  border-radius: 12px;
+  border-radius: var(--flacso-radius-md);
   overflow: hidden;
   background: var(--global-palette7);
 }

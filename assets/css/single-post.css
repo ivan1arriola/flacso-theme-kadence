@@ -43,10 +43,10 @@
                 radial-gradient(circle at top right, color-mix(in oklab, var(--global-palette2) 16%, transparent), transparent 34%),
                 linear-gradient(135deg, var(--flacso-blue-dark), var(--flacso-blue));
             color: var(--global-palette9);
-            border-radius: 22px;
+            border-radius: var(--flacso-radius-lg);
             padding: clamp(2rem, 4vw, 3.25rem);
             margin-bottom: 2rem;
-            box-shadow: 0 18px 45px color-mix(in oklab, var(--global-palette3) 14%, transparent);
+            box-shadow: var(--flacso-shadow-card);
             display: flex;
             gap: 2rem;
             align-items: center;
@@ -93,9 +93,9 @@
         .flacso-hero-figure {
             flex: 0 0 clamp(230px, 18vw, 280px);
             margin: 0;
-            border-radius: 14px;
+            border-radius: var(--flacso-radius-md);
             overflow: hidden;
-            box-shadow: 0 6px 20px color-mix(in oklab, var(--global-palette3) 20%, transparent);
+            box-shadow: var(--flacso-shadow-card);
             aspect-ratio: 1 / 1;
             background: color-mix(in oklab, var(--global-palette9) 8%, transparent);
         }
@@ -119,7 +119,7 @@
             min-width: 0;
             background: var(--global-palette9);
             border: 1px solid var(--flacso-border);
-            border-radius: 22px;
+            border-radius: var(--flacso-radius-lg);
             padding: clamp(1.5rem, 4vw, 3rem);
             font-size: 1.08rem;
             line-height: 1.78;
@@ -172,7 +172,7 @@
         .flacso-post-content img {
             max-width: 100%;
             height: auto;
-            border-radius: 12px;
+            border-radius: var(--flacso-radius-md);
         }
 
         .flacso-post-content ul,
@@ -188,9 +188,9 @@
             top: 2rem;
             background: var(--global-palette9);
             border: 1px solid var(--flacso-border);
-            border-radius: 20px;
+            border-radius: var(--flacso-radius-md);
             padding: 1.5rem;
-            box-shadow: 0 4px 18px color-mix(in oklab, var(--global-palette3) 4%, transparent);
+            box-shadow: var(--flacso-shadow-card);
         }
 
         .flacso-sidebar-news h2 {
@@ -229,7 +229,7 @@
             flex: 0 0 56px;
             width: 56px;
             height: 56px;
-            border-radius: 10px;
+            border-radius: var(--flacso-radius-sm);
             overflow: hidden;
             background: var(--global-palette7);
         }
@@ -291,7 +291,7 @@
 
             .flacso-post-hero {
                 flex-direction: column-reverse;
-                border-radius: 18px;
+                border-radius: var(--flacso-radius-md);
                 gap: 1.25rem;
             }
 
@@ -310,7 +310,7 @@
             }
 
             .flacso-post-content {
-                border-radius: 18px;
+                border-radius: var(--flacso-radius-md);
                 font-size: 1rem;
                 line-height: 1.7;
             }
@@ -346,7 +346,7 @@
                 width: 100%;
                 height: auto;
                 aspect-ratio: 16 / 9;
-                border-radius: 10px;
+                border-radius: var(--flacso-radius-sm);
             }
         }
 
@@ -439,7 +439,7 @@
             gap: 1.5rem;
             padding: 1.5rem;
             border: 1px solid var(--flacso-border);
-            border-radius: 16px;
+            border-radius: var(--flacso-radius-md);
             background: var(--flacso-bg);
         }
 
@@ -447,7 +447,7 @@
             display: block;
             width: 120px;
             aspect-ratio: 4 / 5;
-            border-radius: 12px;
+            border-radius: var(--flacso-radius-md);
             overflow: hidden;
             background: var(--flacso-blue);
         }
@@ -522,7 +522,7 @@
         }
 
         .flacso-evento-signup .flacso-evento-cta__button {
-            box-shadow: 0 10px 28px color-mix(in oklab, var(--global-palette3) 28%, transparent);
+            box-shadow: var(--flacso-shadow-card);
         }
 
         @media (max-width: 860px) {

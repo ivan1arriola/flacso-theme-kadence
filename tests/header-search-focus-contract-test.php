@@ -62,7 +62,7 @@ foreach ([':hover', ':focus', ':active'] as $state) {
     );
     $submitState = css_rule_body_matching($css, '.flacso-header-search__form button' . $state);
     search_focus_check(
-        strpos($submitState, 'color: #fff') !== false && strpos($submitState, 'box-shadow: none') !== false,
+        strpos($submitState, 'color: var(--global-palette9)') !== false && strpos($submitState, 'box-shadow: none') !== false,
         'el botón Enviar del buscador conserva contraste blanco y quita box-shadow de Kadence en ' . $state
     );
 }

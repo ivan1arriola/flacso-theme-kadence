@@ -52,7 +52,9 @@ ac_check(strpos($full, '<span class="flacso-formacion-card__badge">Maestrías</s
 ac_check(strpos($full, 'flacso-formacion-card__excerpt') !== false && strpos($full, 'Presentación breve.') !== false, 'descripción');
 ac_check(substr_count($full, 'flacso-formacion-card__meta-item') === 2 && strpos($full, '<time datetime="2026-03-03">120 hs.</time>') !== false, 'datos con icono y <time> cuando hay datetime');
 ac_check(strpos($full, 'flacso-formacion-card__status is-open') !== false && strpos($full, 'Inscripciones abiertas') !== false, 'estado abierta');
-ac_check(strpos($full, 'Conocer más') !== false, 'acción');
+ac_check(strpos($full, 'Ver la propuesta') !== false && strpos($full, 'Conocer más') === false, 'sin tipo, la acción es genérica');
+$typed = render_card($partial, ['title' => 'X', 'url' => '/x/', 'type' => 'seminario']);
+ac_check(strpos($typed, 'Ver el seminario') !== false, 'con tipo, la acción nombra la propuesta');
 
 $min = render_card($partial, ['title' => 'Seminario', 'url' => '/s/', 'badge' => 'Seminario', 'is_open' => false]);
 ac_check(strpos($min, '--accented') === false && strpos($min, 'style="--offer-accent') === false, 'sin acento: ni clase ni estilo');

@@ -538,7 +538,7 @@ $seminarios_total = count($seminarios_catalogo);
                                                             <?php echo esc_html($seminario_item['is_open'] ? __('Inscripciones abiertas', 'flacso-uruguay') : __('Próxima apertura', 'flacso-uruguay')); ?>
                                                         </span>
                                                         <a class="seminario-card__cta flacso-formacion-card__action" href="<?php echo esc_url($seminario_item['permalink']); ?>">
-                                                            <?php esc_html_e('Conocer más', 'flacso-uruguay'); ?> →
+                                                            <?php esc_html_e('Ver el seminario', 'flacso-uruguay'); ?>
                                                         </a>
                                                     </div>
                                                 </div>

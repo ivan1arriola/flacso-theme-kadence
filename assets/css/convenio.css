@@ -32,7 +32,7 @@
 /* Índice A-Z */
 .flacso-convenios-az { margin-top: 24px; }
 .flacso-convenios-az__label { margin-bottom: 8px; }
-.flacso-convenios-az ul { display: grid; grid-template-columns: repeat(7, minmax(44px, 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--global-palette5); border-radius: 8px; background: var(--global-palette9); list-style: none; }
+.flacso-convenios-az ul { display: grid; grid-template-columns: repeat(7, minmax(44px, 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--global-palette5); border-radius: var(--flacso-radius-sm); background: var(--global-palette9); list-style: none; }
 .flacso-convenios-az li { margin: -1px 0 0 -1px; border-top: 1px solid var(--global-palette6); border-left: 1px solid var(--global-palette6); }
 .flacso-convenios-az .flacso-convenios-az__toggle { display: none; }
 .flacso-convenios-az li button { position: relative; display: grid; place-items: center; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--global-palette1); font: inherit; font-size: 18px; font-weight: 700; }
@@ -49,10 +49,10 @@
 .flacso-convenios-listing > h2:focus-visible { outline-offset: 6px; }
 .flacso-convenios-group > h3 { margin: 2rem 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--global-palette6); color: var(--global-palette4); font-size: 24px; line-height: 1.2; }
 .flacso-convenios-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.flacso-convenio-card a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 12px; border: 1px solid var(--global-palette6); border-radius: 16px; background: var(--global-palette9); color: var(--global-palette4); text-decoration: none; }
+.flacso-convenio-card a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 12px; border: 1px solid var(--global-palette6); border-radius: var(--flacso-radius-md); background: var(--global-palette9); color: var(--global-palette4); text-decoration: none; }
 .flacso-convenio-card a:hover { border-color: var(--global-palette1); color: var(--global-palette4); }
 .flacso-convenio-card a:hover h4 { text-decoration: underline; text-underline-offset: 4px; }
-.flacso-convenio-card__logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); flex: none; width: 88px; aspect-ratio: 16 / 10; padding: 6px; border-radius: 8px; background: var(--global-palette9); }
+.flacso-convenio-card__logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); flex: none; width: 88px; aspect-ratio: 16 / 10; padding: 6px; border-radius: var(--flacso-radius-sm); background: var(--global-palette9); }
 .flacso-convenio-card__logo img { width: 100%; height: 100%; border-radius: 0; object-fit: contain; }
 .flacso-convenio-card h4 { margin: 0; color: var(--global-palette4); font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .flacso-convenio-card mark { border-radius: 2px; background: var(--global-palette2); color: var(--global-palette3); }
@@ -122,9 +122,9 @@
     align-items: center;
     padding: clamp(1.5rem, 4vw, 3.5rem);
     border: 1px solid var(--global-palette6);
-    border-radius: 16px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette9);
-    box-shadow: 0 24px 70px color-mix(in srgb, var(--global-palette3) 10%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-convenio-single__card > * {
@@ -136,7 +136,7 @@
     min-height: 330px;
     padding: clamp(1.5rem, 4vw, 3rem);
     place-items: center;
-    border-radius: 16px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette7);
 }
 
@@ -260,14 +260,14 @@
     .flacso-convenio-single__card {
         gap: 1.35rem;
         padding: 0.75rem 0.75rem 1.2rem;
-        border-radius: 16px;
-        box-shadow: 0 14px 36px color-mix(in srgb, var(--global-palette3) 9%, transparent);
+        border-radius: var(--flacso-radius-md);
+        box-shadow: var(--flacso-shadow-card);
     }
 
     .flacso-convenio-single__logo {
         aspect-ratio: 4 / 3;
         padding: 1rem;
-        border-radius: 8px;
+        border-radius: var(--flacso-radius-sm);
     }
 
     .flacso-convenio-single__logo img {
@@ -308,7 +308,7 @@
     }
 }
 
-.flacso-convenio-benefit { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 1.8rem; padding: 1.5rem 1.75rem; border-radius: 16px; background: var(--global-palette7); }
+.flacso-convenio-benefit { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 1.8rem; padding: 1.5rem 1.75rem; border-radius: var(--flacso-radius-md); background: var(--global-palette7); }
 .flacso-convenio-benefit > div { flex: 1 1 32ch; min-width: 0; }
 .flacso-convenio-benefit h2 { margin: 0 0 .5rem; color: var(--global-palette1); font-size: 22px; line-height: 1.3; overflow-wrap: anywhere; }
 
@@ -320,7 +320,7 @@
     .flacso-convenios-group > h3 { margin-top: 16px; }
     .flacso-convenio-single .flacso-convenios-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
     .flacso-convenios-az__label { display: none; }
-    .flacso-convenios-az .flacso-convenios-az__toggle { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 16px; border: 1px solid var(--global-palette5); border-radius: 8px; background: var(--global-palette9); box-shadow: none; color: var(--global-palette1); font: inherit; font-size: 16px; font-weight: 600; }
+    .flacso-convenios-az .flacso-convenios-az__toggle { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 16px; border: 1px solid var(--global-palette5); border-radius: var(--flacso-radius-sm); background: var(--global-palette9); box-shadow: none; color: var(--global-palette1); font: inherit; font-size: 16px; font-weight: 600; }
     .flacso-convenios-az .flacso-convenios-az__toggle:focus-visible { box-shadow: 0 0 0 3px var(--global-palette9); }
     .flacso-convenios-az .flacso-convenios-az__toggle[aria-expanded="true"] { margin-bottom: 8px; }
     .flacso-convenios-az__toggle[aria-expanded="true"] span[aria-hidden] { transform: rotate(180deg); }

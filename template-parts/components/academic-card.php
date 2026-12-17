@@ -2,7 +2,7 @@
 /**
  * Tarjeta académica compartida (componente C4): oferta o seminario en los listados de Formación y por tipo.
  *
- * Args: title, url, badge, description, image_id, image_url, image_sizes, accent (#rrggbb, opcional), is_open, status (estado de la cohorte; finalizada/cancelada → «Sin convocatoria vigente»),
+ * Args: title, url, badge, type (maestria, seminario…: define el texto del enlace), description, image_id, image_url, image_sizes, accent (#rrggbb, opcional), is_open, status (estado de la cohorte; finalizada/cancelada → «Sin convocatoria vigente»),
  * meta [[icon, text, datetime?]], link_attrs [atributo => valor] (aria-label, data-*), icon_style.
  *
  * @package kadence-child-flacso
@@ -21,6 +21,14 @@ $closed    = ! $is_open && in_array( $status, array( 'finalizada', 'finalizado',
 $image_url = (string) ( $args['image_url'] ?? '' );
 $meta      = isset( $args['meta'] ) && is_array( $args['meta'] ) ? $args['meta'] : array();
 $attrs     = isset( $args['link_attrs'] ) && is_array( $args['link_attrs'] ) ? $args['link_attrs'] : array();
+$actions   = array(
+	'maestria'        => __( 'Ver la maestría', 'flacso-uruguay' ),
+	'especializacion' => __( 'Ver la especialización', 'flacso-uruguay' ),
+	'diplomado'       => __( 'Ver el diplomado', 'flacso-uruguay' ),
+	'diploma'         => __( 'Ver el diploma', 'flacso-uruguay' ),
+	'doctorado'       => __( 'Ver el doctorado', 'flacso-uruguay' ),
+	'seminario'       => __( 'Ver el seminario', 'flacso-uruguay' ),
+);
 $icon_attr = ! empty( $args['icon_style'] ) ? ' style="' . esc_attr( $args['icon_style'] ) . '"' : ' aria-hidden="true"';
 ?>
 <a href="<?php echo esc_url( $args['url'] ?? '' ); ?>"
@@ -64,7 +72,7 @@ $icon_attr = ! empty( $args['icon_style'] ) ? ' style="' . esc_attr( $args['icon
 				<?php echo esc_html( $is_open ? __( 'Inscripciones abiertas', 'flacso-uruguay' ) : ( $closed ? __( 'Sin convocatoria vigente', 'flacso-uruguay' ) : __( 'Próxima apertura', 'flacso-uruguay' ) ) ); ?>
 			</span>
 			<span class="flacso-formacion-card__action">
-				<?php esc_html_e( 'Conocer más', 'flacso-uruguay' ); ?> →
+				<?php echo esc_html( $actions[ $args['type'] ?? '' ] ?? __( 'Ver la propuesta', 'flacso-uruguay' ) ); ?>
 			</span>
 		</div>
 	</div>

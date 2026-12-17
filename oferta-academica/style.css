@@ -8,10 +8,10 @@
     --flacso-text: var(--flacso-color-text);
     --flacso-muted: var(--flacso-color-muted);
     --flacso-border: color-mix(in srgb, var(--global-palette3) 10%, transparent);
-    --flacso-shadow-sm: 0 8px 22px color-mix(in srgb, var(--global-palette3) 7%, transparent);
-    --flacso-shadow-md: 0 18px 45px color-mix(in srgb, var(--global-palette3) 11%, transparent);
-    --flacso-radius-md: 22px;
-    --flacso-radius-lg: 34px;
+    --flacso-shadow-sm: var(--flacso-shadow-card);
+    --flacso-shadow-md: var(--flacso-shadow-card);
+    --flacso-radius-md: var(--flacso-radius-lg);
+    --flacso-radius-lg: var(--flacso-radius-lg);
 
     /* Variables de la propuesta de distribución */
     --azul: var(--flacso-color-primary);
@@ -23,8 +23,8 @@
     --borde: var(--global-palette7);
     --fondo: var(--global-palette8);
     --blanco: var(--global-palette9);
-    --radio: 18px;
-    --sombra: 0 18px 45px color-mix(in srgb, var(--global-palette3) 8%, transparent);
+    --radio: var(--flacso-radius-md);
+    --sombra: var(--flacso-shadow-card);
 
     background: var(--global-palette9);
     color: var(--flacso-text);
@@ -83,53 +83,9 @@
     overflow: visible;
 }
 
-.flacso-oa-single-hero {
-    padding-top: clamp(24px, 4vw, 48px);
-    padding-bottom: clamp(16px, 3vw, 32px);
-}
-
-.flacso-oa-main-section {
-    padding: clamp(40px, 7vw, 88px) 0 clamp(46px, 7vw, 92px);
-}
-
-.flacso-oa-article > .flacso-oa-single-hero {
-    margin-bottom: 0;
-}
-
-.flacso-oa-article > .flacso-oa-single-hero + .flacso-oa-main-section {
-    padding-top: clamp(8px, 1.5vw, 18px);
-}
-
 /* ==========================================================================
    CALLOUT DE CONVOCATORIA Y COHORTE VIGENTE (COMPACTO)
    ========================================================================== */
-
-.flacso-oa-main-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(26px, 5vw, 56px);
-    align-items: start;
-}
-
-.flacso-oa-main-content {
-    min-width: 0;
-}
-
-.flacso-oa-content-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(18px, 2.4vw, 26px);
-    align-items: start;
-}
-
-.flacso-oa-content-grid > .flacso-oa-content-card {
-    grid-column: span 6;
-    min-width: 0;
-}
-
-.flacso-oa-content-grid > .flacso-oa-content-card--wide {
-    grid-column: 1 / -1;
-}
 
 .flacso-oa-content-card {
     border: 1px solid var(--flacso-border);
@@ -143,9 +99,7 @@
     position: relative;
     padding: 18px clamp(20px, 3vw, 28px);
     border-bottom: 1px solid var(--flacso-border);
-    background:
-        linear-gradient(90deg, color-mix(in srgb, var(--global-palette2) 20%, transparent), transparent 52%),
-        var(--global-palette9);
+    background: var(--global-palette9);
 }
 
 .flacso-oa-content-card__header::before {
@@ -204,22 +158,6 @@
     max-width: 100%;
 }
 
-.flacso-oa-next-start {
-    margin-top: clamp(20px, 3vw, 34px);
-}
-
-.flacso-oa-next-start--first {
-    margin-top: 0;
-}
-
-.flacso-oa-info-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(18px, 2.4vw, 26px);
-    align-items: start;
-    margin-top: clamp(24px, 4vw, 42px);
-}
-
 .flacso-oa-info-card {
     min-width: 0;
     height: fit-content;
@@ -234,19 +172,11 @@
     grid-column: 1 / -1;
 }
 
-@media (min-width: 768px) {
-    .flacso-oa-info-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 .flacso-oa-info-card__header {
     position: relative;
     padding: 18px clamp(20px, 3vw, 28px);
     border-bottom: 1px solid var(--flacso-border);
-    background:
-        linear-gradient(90deg, color-mix(in srgb, var(--global-palette1) 8%, transparent), transparent 52%),
-        var(--global-palette9);
+    background: var(--global-palette9);
 }
 
 .flacso-oa-info-card__header::before {
@@ -331,107 +261,11 @@
     scroll-margin-top: 24px;
 }
 
-.flacso-oa-form-panel {
-    border-radius: var(--flacso-radius-md);
-    background:
-        radial-gradient(circle at top right, color-mix(in srgb, var(--global-palette9) 60%, transparent), transparent 34%),
-        var(--flacso-yellow);
-    color: var(--flacso-blue-dark);
-    box-shadow: var(--flacso-shadow-md);
-    overflow: hidden;
-}
-
-.flacso-oa-form-panel__header {
-    padding: clamp(22px, 3vw, 32px) clamp(20px, 3vw, 30px) 16px;
-}
-
-.flacso-oa-form-panel__header h2 {
-    margin: 0 0 8px;
-    color: var(--flacso-blue-dark);
-    font-size: clamp(1.45rem, 2.4vw, 2rem);
-    font-weight: 900;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-}
-
-.flacso-oa-form-panel__header p {
-    margin: 0;
-    color: color-mix(in srgb, var(--global-palette3) 78%, transparent);
-    font-size: 0.97rem;
-    line-height: 1.45;
-}
-
-.flacso-oa-form-panel__body {
-    padding: 0 clamp(20px, 3vw, 30px) clamp(22px, 3vw, 30px);
-}
-
-.flacso-oa-form-panel__footer {
-    padding: 0 clamp(20px, 3vw, 30px) clamp(22px, 3vw, 30px);
-}
-
 /* ==========================================================================
    TARJETAS ADICIONALES DEL ASIDE (DEBAJO DEL FORMULARIO)
    ========================================================================== */
 
 /* Documentos en el Aside */
-.flacso-oa-aside-docs {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.flacso-oa-aside-doc-btn {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--global-palette8);
-    border: 1px solid color-mix(in srgb, var(--global-palette3) 8%, transparent);
-    color: var(--flacso-blue-dark);
-    text-decoration: none !important;
-    transition: all 0.2s ease;
-}
-
-.flacso-oa-aside-doc-btn:hover {
-    background: var(--global-palette8);
-    border-color: var(--flacso-blue);
-    transform: translateX(2px);
-}
-
-.flacso-oa-aside-doc-btn i.bi-file-earmark-pdf {
-    font-size: 1.4rem;
-    color: var(--global-palette13);
-    flex-shrink: 0;
-}
-
-.flacso-oa-aside-doc-btn i.bi-calendar-event {
-    font-size: 1.4rem;
-    color: var(--flacso-blue);
-    flex-shrink: 0;
-}
-
-.flacso-oa-aside-doc-btn i.bi-download {
-    font-size: 0.9rem;
-    color: var(--flacso-muted);
-}
-
-.flacso-oa-aside-doc-btn__text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.25;
-}
-
-.flacso-oa-aside-doc-btn__text strong {
-    font-size: 0.88rem;
-    font-weight: 750;
-    color: var(--flacso-blue-dark);
-}
-
-.flacso-oa-aside-doc-btn__text small {
-    font-size: 0.75rem;
-    color: var(--flacso-muted);
-}
 
 /* Contacto y Asistencia en el Aside */
 .flacso-oa-aside-person {
@@ -449,7 +283,7 @@
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--global-palette9);
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--global-palette3) 10%, transparent);
+    box-shadow: var(--flacso-shadow-card);
     flex-shrink: 0;
 }
 
@@ -483,19 +317,12 @@
     color: var(--flacso-muted);
 }
 
-.flacso-oa-aside-contact__text {
-    font-size: 0.84rem;
-    color: var(--flacso-muted);
-    margin: 0 0 10px 0;
-    line-height: 1.4;
-}
-
 .flacso-oa-aside-contact__email {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: var(--flacso-radius-sm);
     background: color-mix(in srgb, var(--global-palette1) 6%, transparent);
     color: var(--flacso-blue);
     font-size: 0.85rem;
@@ -511,48 +338,6 @@
 }
 
 /* Badges de Reconocimiento en el Aside */
-.flacso-oa-aside-badges {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.flacso-oa-aside-badges li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 0.82rem;
-    line-height: 1.35;
-    color: var(--global-palette4);
-}
-
-.flacso-oa-aside-badges li i {
-    font-size: 0.95rem;
-    margin-top: 2px;
-    flex-shrink: 0;
-}
-
-.flacso-oferta-responsive .flacso-oa-form-panel__body form,
-.flacso-oferta-responsive .flacso-oa-form-panel__body .flacso-consultas-formulario,
-.flacso-oferta-responsive .flacso-oa-form-panel__body .flacso-consultas-formulario-wrapper {
-    border: 0 !important;
-    outline: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-}
-
-.flacso-oferta-responsive .flacso-oa-form-panel__body .flacso-consultas-formulario > h1,
-.flacso-oferta-responsive .flacso-oa-form-panel__body .flacso-consultas-formulario > h2,
-.flacso-oferta-responsive .flacso-oa-form-panel__body .flacso-consultas-formulario > h3,
-.flacso-oferta-responsive .flacso-oa-form-panel__body .flacso-consultas-formulario > p:first-of-type {
-    display: none !important;
-}
 
 .flacso-oferta-responsive .flacso-consultas-formulario {
     background: transparent !important;
@@ -563,29 +348,6 @@
     color: var(--flacso-blue-dark);
 }
 
-.flacso-oferta-responsive .flacso-oa-consulta__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-}
-
-.flacso-oferta-responsive .flacso-oa-consulta__field {
-    margin-bottom: 14px;
-    text-align: left;
-}
-
-.flacso-oferta-responsive .flacso-oa-consulta__field label {
-    display: block;
-    margin-bottom: 7px;
-    color: color-mix(in srgb, var(--global-palette3) 86%, transparent);
-    font-size: 0.84rem;
-    font-weight: 800;
-    line-height: 1.25;
-}
-
-.flacso-oferta-responsive .flacso-oa-consulta__field input,
-.flacso-oferta-responsive .flacso-oa-consulta__field textarea,
-.flacso-oferta-responsive .flacso-oa-consulta__field select,
 .flacso-oferta-responsive .flacso-consultas-formulario input,
 .flacso-oferta-responsive .flacso-consultas-formulario textarea,
 .flacso-oferta-responsive .flacso-consultas-formulario select {
@@ -593,24 +355,20 @@
     min-height: 46px;
     padding: 12px 14px;
     border: 1px solid color-mix(in srgb, var(--global-palette3) 12%, transparent);
-    border-radius: 12px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette9);
     color: var(--flacso-text);
     font-size: 1rem;
     line-height: 1.35;
-    box-shadow: 0 5px 14px color-mix(in srgb, var(--global-palette3) 8%, transparent);
+    box-shadow: var(--flacso-shadow-card);
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.flacso-oferta-responsive .flacso-oa-consulta__field textarea,
 .flacso-oferta-responsive .flacso-consultas-formulario textarea {
     min-height: 120px;
     resize: vertical;
 }
 
-.flacso-oferta-responsive .flacso-oa-consulta__field input:focus,
-.flacso-oferta-responsive .flacso-oa-consulta__field textarea:focus,
-.flacso-oferta-responsive .flacso-oa-consulta__field select:focus,
 .flacso-oferta-responsive .flacso-consultas-formulario input:focus,
 .flacso-oferta-responsive .flacso-consultas-formulario textarea:focus,
 .flacso-oferta-responsive .flacso-consultas-formulario select:focus {
@@ -619,7 +377,6 @@
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--global-palette1) 15%, transparent), 0 8px 20px color-mix(in srgb, var(--global-palette3) 10%, transparent);
 }
 
-.flacso-oferta-responsive .flacso-oa-consulta__submit,
 .flacso-oferta-responsive .flacso-consultas-formulario button[type="submit"],
 .flacso-oferta-responsive .flacso-consultas-formulario input[type="submit"] {
     width: 100%;
@@ -633,77 +390,23 @@
     letter-spacing: 0.04em;
     line-height: 1.2;
     text-transform: uppercase;
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--global-palette3) 18%, transparent);
+    box-shadow: var(--flacso-shadow-card);
     cursor: pointer;
     transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
-.flacso-oferta-responsive .flacso-oa-consulta__submit:hover,
 .flacso-oferta-responsive .flacso-consultas-formulario button[type="submit"]:hover,
 .flacso-oferta-responsive .flacso-consultas-formulario input[type="submit"]:hover {
     background: var(--flacso-blue-dark);
     color: var(--global-palette9);
     transform: translateY(-1px);
-    box-shadow: 0 14px 30px color-mix(in srgb, var(--global-palette3) 24%, transparent);
-}
-
-.flacso-oa-preinscripcion-btn,
-.flacso-oa-link-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    padding: 12px 20px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-size: 0.92rem;
-    font-weight: 900;
-    line-height: 1.2;
-    letter-spacing: 0.035em;
-    text-transform: uppercase;
-    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.flacso-oa-preinscripcion-btn {
-    width: 100%;
-    background: var(--flacso-blue-dark);
-    color: var(--global-palette9);
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--global-palette3) 18%, transparent);
-}
-
-.flacso-oa-preinscripcion-btn:hover {
-    background: var(--flacso-blue);
-    color: var(--global-palette9);
-    transform: translateY(-1px);
-}
-
-.flacso-oa-cta-section {
-    padding: clamp(38px, 5vw, 68px) 0;
-    background: var(--flacso-blue);
-    color: var(--global-palette9);
-}
-
-.flacso-oa-cta {
-    width: min(100%, 900px);
-    margin-inline: auto;
-    text-align: center;
-}
-
-.flacso-oa-cta p {
-    margin: 0;
-    color: var(--global-palette9);
-    font-size: clamp(1.06rem, 2vw, 1.35rem);
-    font-weight: 650;
-    line-height: 1.55;
-    text-wrap: balance;
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oa-team-section {
     position: relative;
     padding: clamp(54px, 7vw, 96px) 0;
-    background:
-        radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--global-palette2) 16%, transparent), transparent 30%),
-        linear-gradient(180deg, var(--global-palette8) 0%, var(--global-palette8) 100%);
+    background: var(--global-palette8);
 }
 
 .flacso-oa-section-header {
@@ -722,231 +425,12 @@
     text-transform: uppercase;
 }
 
-.flacso-oa-team-grid,
-.flacso-oa-team-subgroups {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(38px, 5vw, 58px);
-}
-
-.flacso-oa-team-group-card {
-    min-width: 0;
-    height: fit-content;
-}
-
-.flacso-oa-team-group-card__title {
-    margin: 0 0 clamp(18px, 3vw, 28px);
-    color: var(--flacso-blue);
-    font-size: clamp(1.18rem, 2vw, 1.55rem);
-    font-weight: 900;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-}
-
-.flacso-oa-team-subgroup {
-    min-width: 0;
-}
-
-.flacso-oa-team-subgroup__title {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: 0 0 clamp(18px, 2.6vw, 28px);
-    color: var(--flacso-blue-dark);
-    font-size: clamp(1.2rem, 3vw, 1.45rem);
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 1.18;
-}
-
-.flacso-oa-team-subgroup__title::before {
-    content: "";
-    width: 42px;
-    height: 5px;
-    border-radius: 999px;
-    background: var(--flacso-yellow);
-    flex: 0 0 auto;
-}
-
-.flacso-oa-team-subgroup__description {
-    margin: calc(clamp(18px, 2.6vw, 28px) * -0.55) 0 clamp(18px, 2vw, 24px) 56px;
-    color: var(--global-palette5);
-    font-size: 0.98rem;
-    line-height: 1.72;
-}
-
-.flacso-oa-team-subgroup__description p {
-    margin: 0;
-}
-
-.flacso-oa-team-subgroup__description p + p {
-    margin-top: 0.85rem;
-}
-
-.flacso-oa-docentes-grid {
-    display: grid;
-    gap: clamp(18px, 2.4vw, 30px);
-    align-items: stretch;
-}
-
-.flacso-oa-docentes-grid--nivel-1 {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
-}
-
-.flacso-oa-docentes-grid--nivel-2 {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-}
-
-.flacso-oa-docentes-grid--nivel-3 {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: clamp(14px, 2vw, 22px);
-}
-
-.flacso-oa-docente-item {
-    min-width: 0;
-}
-
-.flacso-oa-docente-item > * {
-    height: 100%;
-}
-
-.flacso-oa-docente-item .flacso-docente-card,
-.flacso-oa-docente-item .dp-docente-card,
-.flacso-oa-docente-item article,
-.flacso-oa-docente-item .card {
-    height: 100%;
-    max-width: 100%;
-    min-width: 0;
-    word-break: normal !important;
-    overflow-wrap: break-word !important;
-}
-
-@media (max-width: 991.98px) {
-    .flacso-oa-docentes-grid--nivel-1,
-    .flacso-oa-docentes-grid--nivel-2 {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .flacso-oa-docentes-grid--nivel-3 {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-    }
-
-}
-
-@media (max-width: 675.98px) {
-    .flacso-oa-docentes-grid,
-    .flacso-oa-docentes-grid--nivel-1,
-    .flacso-oa-docentes-grid--nivel-2,
-    .flacso-oa-docentes-grid--nivel-3 {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .flacso-oa-team-subgroup__title {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .flacso-oa-team-subgroup__description {
-        margin-left: 0;
-        font-size: 0.95rem;
-    }
-
-    
-
-    
-
-    
-
-    
-}
-
-.flacso-oa-seminarios-section {
-    padding: clamp(52px, 7vw, 90px) 0;
-    background: var(--global-palette9);
-}
-
-.flacso-oa-seminarios-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    margin-bottom: clamp(22px, 4vw, 34px);
-}
-
-.flacso-oa-seminarios-heading h2 {
-    margin: 0;
-    color: var(--flacso-blue);
-    font-size: clamp(1.65rem, 3.5vw, 2.6rem);
-    font-weight: 900;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-}
-
-.flacso-oa-link-btn {
-    flex: 0 0 auto;
-    background: var(--flacso-blue);
-    color: var(--global-palette9);
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--global-palette1) 18%, transparent);
-}
-
-.flacso-oa-link-btn:hover {
-    background: var(--flacso-blue-dark);
-    color: var(--global-palette9);
-    transform: translateY(-1px);
-}
-
-.flacso-oa-seminarios-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(18px, 2.6vw, 28px);
-}
-
-.flacso-oa-seminario-card {
-    display: flex;
-    min-height: 190px;
-    flex-direction: column;
-    justify-content: space-between;
-    border: 1px solid var(--flacso-border);
-    border-left: 6px solid var(--flacso-yellow);
-    border-radius: var(--flacso-radius-md);
-    background: var(--global-palette9);
-    padding: clamp(20px, 3vw, 28px);
-    box-shadow: var(--flacso-shadow-sm);
-}
-
-.flacso-oa-seminario-card h3 {
-    margin: 0 0 18px;
-    font-size: clamp(1.05rem, 1.7vw, 1.25rem);
-    font-weight: 850;
-    line-height: 1.35;
-}
-
-.flacso-oa-seminario-card h3 a {
-    color: var(--flacso-blue-dark);
-    text-decoration: none;
-}
-
-.flacso-oa-seminario-card h3 a:hover {
-    color: var(--flacso-blue);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.flacso-oa-seminario-card__date {
-    margin: auto 0 0;
-    color: var(--flacso-muted);
-    font-size: 0.94rem;
-    font-weight: 700;
-}
-
 .flacso-oferta-responsive .kt-accordion-pane {
     border: 1px solid var(--flacso-border);
     margin-bottom: 12px;
-    border-radius: 14px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette9);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--global-palette3) 5%, transparent);
+    box-shadow: var(--flacso-shadow-card);
     overflow: hidden;
 }
 
@@ -967,90 +451,12 @@
     color: var(--flacso-blue-dark);
 }
 
-@media (min-width: 700px) {
-    .flacso-oferta-responsive .flacso-oa-consulta__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (min-width: 992px) {
-    .flacso-oa-main-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
-    }
-
-    .flacso-oa-aside__sticky {
-        position: sticky;
-        top: calc(var(--wp-admin--admin-bar--height, 0px) + 24px);
-    }
-}
-
-@media (min-width: 1200px) {
-    .flacso-oa-main-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
-    }
-}
-
-@media (max-width: 1199.98px) {
-    .flacso-oa-team-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
 @media (max-width: 991.98px) {
-    
-
-    .flacso-oa-content-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .flacso-oa-content-grid > .flacso-oa-content-card,
-    .flacso-oa-content-grid > .flacso-oa-content-card--wide {
-        grid-column: 1 / -1;
-    }
 
     
 
     .flacso-oa-aside {
         order: -1;
-    }
-
-    .flacso-oa-form-panel {
-        max-width: 760px;
-        margin-inline: auto;
-    }
-
-    .flacso-oa-seminarios-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 767.98px) {
-
-    
-
-    
-
-    
-
-    
-
-    .flacso-oa-seminarios-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .flacso-oa-link-btn {
-        width: 100%;
-    }
-
-    .flacso-oa-seminarios-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-@media (max-width: 675.98px) {
-    .flacso-oa-docentes-grid {
-        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -1061,11 +467,8 @@
 
     
     .flacso-oa-content-card,
-    .flacso-oa-info-card,
-    .flacso-oa-form-panel,
-    .flacso-oa-seminario-card,
-    .flacso-oa-team-group-card {
-        border-radius: 18px;
+    .flacso-oa-info-card {
+        border-radius: var(--flacso-radius-md);
     }
 }
 
@@ -1101,62 +504,10 @@
         padding-bottom: 12px !important;
     }
 
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    .flacso-oa-main-section {
-        padding-top: 24px;
-        padding-bottom: 42px;
-    }
-
-    .flacso-oa-next-start--fullwidth {
-        margin-top: 0 !important;
-        margin-bottom: 1.25rem !important;
-    }
-
-    .flacso-oa-form-panel__header {
-        padding: 20px 16px 12px;
-    }
-
-    .flacso-oa-form-panel__body {
-        padding: 0 16px 18px;
-    }
-
-    .flacso-oferta-responsive .flacso-oa-consulta__field,
     .flacso-oferta-responsive .flacso-consultas-formulario .form-group {
         margin-bottom: 12px;
     }
 
-    .flacso-oferta-responsive .flacso-oa-consulta__field input,
-    .flacso-oferta-responsive .flacso-oa-consulta__field textarea,
-    .flacso-oferta-responsive .flacso-oa-consulta__field select,
     .flacso-oferta-responsive .flacso-consultas-formulario input,
     .flacso-oferta-responsive .flacso-consultas-formulario textarea,
     .flacso-oferta-responsive .flacso-consultas-formulario select {
@@ -1170,35 +521,9 @@
         line-height: 1.62;
     }
 
-    .flacso-oa-team-section,
-    .flacso-oa-seminarios-section {
+    .flacso-oa-team-section {
         padding: 40px 0;
     }
-}
-
-@media (max-width: 767.98px) {
-    .flacso-oa-single-hero {
-        padding-top: 14px;
-        padding-bottom: 12px;
-    }
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1218,9 +543,7 @@
 
 /* Hero */
 .flacso-oferta-responsive .hero {
-    background:
-        radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--global-palette2) 22%, transparent), transparent 24rem),
-        linear-gradient(135deg, var(--global-palette1), var(--global-palette1) 60%, var(--global-palette1));
+    background: var(--global-palette1);
     color: var(--global-palette9);
     padding: 72px 0 62px;
 }
@@ -1277,14 +600,6 @@
     margin: 0 0 22px;
     max-width: 900px;
     color: var(--global-palette9);
-}
-
-.flacso-oferta-responsive .hero__lead {
-    margin: 0;
-    max-width: 760px;
-    font-size: clamp(1.02rem, 2vw, 1.22rem);
-    color: var(--global-palette7);
-    line-height: 1.5;
 }
 
 .flacso-oferta-responsive .hero__actions {
@@ -1403,10 +718,9 @@
 .flacso-oferta-responsive .cohort {
     background: var(--global-palette9);
     border: 1px solid var(--borde);
-    border-left: 5px solid var(--azul);
     border-radius: var(--radio);
     padding: 28px;
-    box-shadow: 0 4px 18px color-mix(in srgb, var(--global-palette3) 4%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .cohort__top {
@@ -1486,20 +800,20 @@
     max-width: 100%;
     padding: 11px 18px;
     border: 1px solid var(--global-palette6);
-    border-radius: 12px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette9);
     color: var(--azul, var(--global-palette1)) !important;
     font-size: 0.94rem;
     font-weight: 750;
     line-height: 1.35;
     text-decoration: none !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--global-palette1) 5%, transparent);
+    box-shadow: var(--flacso-shadow-card);
     transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
 }
 .flacso-oferta-responsive .flacso-meta-doc-link:hover {
     background: var(--global-palette8);
     border-color: var(--global-palette6);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--global-palette1) 8%, transparent);
+    box-shadow: var(--flacso-shadow-card);
     transform: translateY(-1px);
 }
 .flacso-oferta-responsive .flacso-meta-doc-link:active {
@@ -1623,7 +937,7 @@
 
 .flacso-oferta-responsive .final-cta .btn--primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 17px 30px color-mix(in srgb, var(--flacso-color-cta-border) 23%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .final-cta .btn--primary:focus-visible,
@@ -1790,11 +1104,11 @@
     --oa-canvas: var(--global-palette8);
     --oa-line: var(--global-palette7);
     --oa-muted: var(--global-palette5);
-    --oa-radius-xl: 30px;
-    --oa-radius-lg: 22px;
-    --oa-radius-md: 16px;
-    --oa-shadow-lg: 0 28px 70px color-mix(in srgb, var(--global-palette3) 14%, transparent);
-    --oa-shadow-md: 0 14px 34px color-mix(in srgb, var(--global-palette3) 9%, transparent);
+    --oa-radius-xl: var(--flacso-radius-lg);
+    --oa-radius-lg: var(--flacso-radius-lg);
+    --oa-radius-md: var(--flacso-radius-md);
+    --oa-shadow-lg: var(--flacso-shadow-card);
+    --oa-shadow-md: var(--flacso-shadow-card);
     background: var(--oa-canvas);
 }
 
@@ -1810,15 +1124,6 @@
 }
 
 /* Hero: deja de sentirse como una tarjeta y pasa a ser la portada del programa. */
-.flacso-oferta-responsive .flacso-oa-single-hero {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 34px 0 76px;
-    background:
-        radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--global-palette2) 18%, transparent), transparent 27rem),
-        linear-gradient(135deg, var(--global-palette1) 0%, var(--global-palette1) 58%, var(--global-palette1) 100%);
-}
 
 /* Franja de datos: superpuesta sobre el hero para unir portada y contenido. */
 
@@ -1881,14 +1186,6 @@
     box-shadow: var(--oa-shadow-md);
 }
 
-.flacso-oferta-responsive .cohort::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 6px;
-    background: linear-gradient(180deg, var(--oa-blue), var(--global-palette12));
-}
-
 .flacso-oferta-responsive .cohort__title {
     color: var(--oa-ink);
 }
@@ -1917,8 +1214,7 @@
     padding: 28px 30px;
     border: 0;
     border-radius: var(--oa-radius-lg);
-    background: linear-gradient(135deg, var(--global-palette8), var(--global-palette8));
-    box-shadow: inset 4px 0 0 var(--global-palette12);
+    background: var(--global-palette8);
 }
 
 .flacso-oferta-responsive .details {
@@ -1931,9 +1227,9 @@
 .flacso-oferta-responsive .details details {
     overflow: hidden;
     border: 1px solid var(--oa-line);
-    border-radius: 15px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette9);
-    box-shadow: 0 8px 22px color-mix(in srgb, var(--global-palette3) 4%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .details summary {
@@ -1946,7 +1242,7 @@
 
 .flacso-oferta-responsive .details details[open] {
     border-color: var(--global-palette6);
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--global-palette3) 8%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .detail-body {
@@ -1969,9 +1265,7 @@
 /* Equipo académico: menos altura, más identidad y lectura rápida. */
 .flacso-oferta-responsive .flacso-oa-team-section {
     padding: 84px 0 96px;
-    background:
-        radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--global-palette2) 12%, transparent), transparent 22rem),
-        var(--global-palette9);
+    background: var(--global-palette9);
     border-top: 1px solid var(--oa-line);
 }
 
@@ -1985,39 +1279,6 @@
     color: var(--oa-ink);
     font-size: clamp(2.1rem, 4vw, 3.45rem);
     letter-spacing: -.04em;
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroups {
-    display: grid;
-    gap: 52px;
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0 0 22px;
-    color: var(--oa-ink);
-    font-size: 1.12rem;
-    font-weight: 850;
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title::before {
-    content: "";
-    width: 34px;
-    height: 4px;
-    border-radius: 99px;
-    background: var(--oa-yellow);
-}
-
-.flacso-oferta-responsive .flacso-oa-docentes-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-1 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* Cierre de página. */
@@ -2043,19 +1304,11 @@
     .flacso-oferta-responsive .contact {
         max-width: none;
     }
-
-    .flacso-oferta-responsive .flacso-oa-docentes-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 @media (max-width: 760px) {
     .flacso-oferta-responsive .flacso-oa-container {
         width: min(100% - 28px, 1180px);
-    }
-
-    .flacso-oferta-responsive .flacso-oa-single-hero {
-        padding: 18px 0 58px;
     }
 
     
@@ -2094,11 +1347,6 @@
         padding: 58px 0 68px;
     }
 
-    .flacso-oferta-responsive .flacso-oa-docentes-grid,
-    .flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-1 {
-        grid-template-columns: 1fr;
-    }
-
     
 
     
@@ -2119,8 +1367,8 @@
 .flacso-oferta-responsive .contact__body select {
     background: var(--global-palette9) !important;
     border: 1px solid var(--global-palette6) !important;
-    border-radius: 12px !important;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--global-palette3) 4%, transparent) !important;
+    border-radius: var(--flacso-radius-md) !important;
+    box-shadow: var(--flacso-shadow-card) !important;
 }
 
 .flacso-oferta-responsive .contact__body input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):focus,
@@ -2140,7 +1388,7 @@
     background: var(--global-palette11) !important;
     color: var(--global-palette9) !important;
     font-weight: 850;
-    box-shadow: 0 10px 22px color-mix(in srgb, var(--global-palette11) 22%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .contact__body button:hover,
@@ -2215,10 +1463,7 @@
     --campaign-paper: var(--global-palette8);
     --campaign-ink: var(--global-palette1);
     --campaign-text: var(--global-palette1);
-    background:
-        radial-gradient(circle at 18% 14%, color-mix(in srgb, var(--global-palette1) 3.5%, transparent) 0 1px, transparent 1.7px),
-        radial-gradient(circle at 78% 42%, color-mix(in srgb, var(--global-palette1) 2.5%, transparent) 0 1px, transparent 1.6px),
-        linear-gradient(180deg, var(--global-palette8), var(--global-palette8));
+    background: var(--global-palette8);
     background-size: 21px 21px, 27px 27px, auto;
 }
 
@@ -2227,37 +1472,13 @@
 }
 
 /* Portada editorial tipo afiche */
-.flacso-oferta-responsive .flacso-oa-single-hero {
-    position: relative;
-    padding: 54px 0 82px;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--global-palette1) 12%, transparent), transparent 18rem),
-        radial-gradient(circle at 8% 92%, color-mix(in srgb, var(--global-palette1) 8%, transparent), transparent 16rem),
-        var(--campaign-paper);
-    border-bottom: 1px solid color-mix(in srgb, var(--global-palette1) 8%, transparent);
-}
-
-.flacso-oferta-responsive .flacso-oa-single-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: .65;
-    background:
-        linear-gradient(115deg, transparent 0 48%, color-mix(in srgb, var(--global-palette1) 2.5%, transparent) 48% 49%, transparent 49% 100%),
-        radial-gradient(circle at 30% 28%, color-mix(in srgb, var(--global-palette9) 85%, transparent), transparent 12rem);
-}
 
 /* Datos rápidos como módulos de afiche */
 
 /* Cuerpo con lenguaje editorial blanco/papel */
 .flacso-oferta-responsive .main {
     padding-top: 82px;
-    background:
-        radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--global-palette1) 5%, transparent), transparent 17rem),
-        radial-gradient(circle at 92% 28%, color-mix(in srgb, var(--global-palette1) 3.5%, transparent), transparent 18rem),
-        transparent;
+    background: transparent;
 }
 
 .flacso-oferta-responsive .kicker {
@@ -2280,19 +1501,9 @@
 /* Convocatoria: bloque editorial con banda azul */
 .flacso-oferta-responsive .cohort {
     border: 0;
-    border-radius: 24px;
+    border-radius: var(--flacso-radius-lg);
     background: var(--global-palette9);
-    box-shadow: 0 18px 44px color-mix(in srgb, var(--global-palette1) 9%, transparent);
-}
-
-.flacso-oferta-responsive .cohort::before {
-    width: 8px;
-    background: var(--campaign-navy);
-}
-
-.flacso-oferta-responsive .cohort::after {
-    display: none !important;
-    content: none !important;
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .badge-open {
@@ -2314,9 +1525,9 @@
 
 .flacso-oferta-responsive .details details {
     border: 0;
-    border-radius: 18px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette9);
-    box-shadow: 0 10px 28px color-mix(in srgb, var(--global-palette1) 7%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .details summary {
@@ -2339,26 +1550,12 @@
 }
 
 .flacso-oferta-responsive .objectives {
-    border-radius: 22px;
+    border-radius: var(--flacso-radius-lg);
     background: var(--global-palette9);
-    box-shadow:
-        inset 7px 0 0 var(--campaign-cyan),
-        0 14px 34px color-mix(in srgb, var(--global-palette1) 7%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 /* Formulario como bloque de campaña destacado */
-
-.flacso-oferta-responsive .contact__head::after {
-    content: "";
-    position: absolute;
-    top: 18px;
-    right: 20px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--global-palette9);
-    box-shadow: 20px 0 0 var(--campaign-yellow);
-}
 
 .flacso-oferta-responsive .contact__head h3,
 .flacso-oferta-responsive .contact__head p {
@@ -2369,16 +1566,16 @@
 .flacso-oferta-responsive .contact__body textarea,
 .flacso-oferta-responsive .contact__body select {
     border: 0 !important;
-    border-radius: 14px !important;
+    border-radius: var(--flacso-radius-md) !important;
     background: var(--global-palette9) !important;
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--global-palette1) 6%, transparent) !important;
+    box-shadow: var(--flacso-shadow-card) !important;
 }
 
 .flacso-oferta-responsive .contact__body button,
 .flacso-oferta-responsive .contact__body .button,
 .flacso-oferta-responsive .contact__body input[type="submit"] {
     background: var(--campaign-navy) !important;
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--global-palette1) 18%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .contact__body button:hover,
@@ -2396,48 +1593,13 @@
     position: relative;
     overflow: hidden;
     padding-top: 90px;
-    background:
-        radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--global-palette2) 11%, transparent), transparent 17rem),
-        radial-gradient(circle at 88% 22%, color-mix(in srgb, var(--global-palette1) 6%, transparent), transparent 18rem),
-        var(--campaign-paper);
+    background: var(--campaign-paper);
     border-top: 1px solid color-mix(in srgb, var(--global-palette1) 7%, transparent);
 }
 
 .flacso-oferta-responsive .flacso-oa-section-header h2 {
     font-size: clamp(2.45rem, 4.7vw, 4.5rem);
     line-height: .96;
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title {
-    color: var(--campaign-navy);
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title::before {
-    width: 44px;
-    height: 5px;
-    background: var(--campaign-blue);
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup:nth-child(2n) .flacso-oa-team-subgroup__title::before {
-    background: var(--campaign-green);
-}
-
-/* Móvil: mantiene el lenguaje visual sin superposiciones */
-
-@media (max-width: 760px) {
-    .flacso-oferta-responsive .flacso-oa-single-hero {
-        padding-top: 24px;
-    }
-
-    
-
-    
-
-    
-
-    
-
-    
 }
 
 /* ==========================================================================
@@ -2460,8 +1622,7 @@
 .flacso-oferta-responsive .flacso-oa-section-header h2,
 .flacso-oferta-responsive .cohort__title,
 .flacso-oferta-responsive .cohort__value,
-.flacso-oferta-responsive .details summary,
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title{
+.flacso-oferta-responsive .details summary {
     color: var(--oa-brand-deep);
 }
 
@@ -2469,18 +1630,12 @@
     color: var(--oa-brand);
 }
 
-.flacso-oferta-responsive .cohort::before {
-    background: var(--oa-brand);
-}
-
 .flacso-oferta-responsive .details summary::after {
     background: var(--oa-brand);
 }
 
 .flacso-oferta-responsive .objectives {
-    box-shadow:
-        inset 7px 0 0 var(--oa-brand),
-        0 14px 34px color-mix(in srgb, var(--global-palette1) 7%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .contact__head h3,
@@ -2492,7 +1647,7 @@
 .flacso-oferta-responsive .contact__body .button,
 .flacso-oferta-responsive .contact__body input[type="submit"] {
     background: var(--oa-brand-dark) !important;
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--global-palette1) 20%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .contact__body button:hover,
@@ -2503,10 +1658,6 @@
 
 .flacso-oferta-responsive .contact__links a {
     color: var(--oa-brand-deep);
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title::before{
-    background: var(--oa-brand);
 }
 
 /* Mantener acentos secundarios de campaña, sin competir con el color principal. */
@@ -2520,17 +1671,11 @@
 
 /* Base: preservar azul institucional en superficies grandes. */
 
-.flacso-oferta-responsive .cohort::before,
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title::before{
-    background: var(--oa-brand);
-}
-
 .flacso-oferta-responsive .section > h2,
 .flacso-oferta-responsive .flacso-oa-section-header h2,
 .flacso-oferta-responsive .cohort__title,
 .flacso-oferta-responsive .cohort__value,
-.flacso-oferta-responsive .details summary,
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title{
+.flacso-oferta-responsive .details summary {
     color: var(--campaign-navy);
 }
 
@@ -2543,10 +1688,6 @@
 }
 
 /* El formulario sigue destacando, pero sin una gran mancha del color de la oferta. */
-
-.flacso-oferta-responsive .contact__head::after {
-    display: none;
-}
 
 .flacso-oferta-responsive .contact__head h3 {
     color: var(--campaign-navy) !important;
@@ -2561,7 +1702,7 @@
 .flacso-oferta-responsive .contact__body input[type="submit"] {
     background: var(--oa-brand) !important;
     color: var(--oa-brand-contrast) !important;
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--global-palette1) 18%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .contact__body button:hover,
@@ -2584,10 +1725,6 @@
 @media (max-width: 760px) {
     .flacso-oferta-responsive .flacso-oa-container {
         width: min(100% - 24px, 1180px);
-    }
-
-    .flacso-oferta-responsive .flacso-oa-single-hero {
-        padding: 14px 0 42px;
     }
 
     
@@ -2646,7 +1783,7 @@
 
     .flacso-oferta-responsive .cohort {
         padding: 20px 16px;
-        border-radius: 18px;
+        border-radius: var(--flacso-radius-md);
     }
 
     .flacso-oferta-responsive .cohort__top {
@@ -2697,7 +1834,7 @@
 
     .flacso-oferta-responsive .contact {
         border-top-width: 5px;
-        border-radius: 18px;
+        border-radius: var(--flacso-radius-md);
     }
 
     .flacso-oferta-responsive .contact__head {
@@ -2723,7 +1860,7 @@
     .flacso-oferta-responsive .contact__body select {
         min-height: 42px;
         border: 1px solid var(--global-palette7) !important;
-        border-radius: 10px !important;
+        border-radius: var(--flacso-radius-sm) !important;
         font-size: 16px;
     }
 
@@ -2750,25 +1887,6 @@
 
     .flacso-oferta-responsive .flacso-oa-section-header h2 {
         font-size: clamp(2rem, 10vw, 2.7rem);
-    }
-
-    .flacso-oferta-responsive .flacso-oa-team-subgroups {
-        gap: 34px;
-    }
-
-    .flacso-oferta-responsive .flacso-oa-team-subgroup__title {
-        margin-bottom: 14px;
-        font-size: .96rem;
-    }
-
-    .flacso-oferta-responsive .flacso-oa-team-subgroup__title::before {
-        width: 30px;
-        height: 4px;
-    }
-
-    .flacso-oferta-responsive .flacso-oa-docentes-grid,
-    .flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-1 {
-        gap: 12px;
     }
 
     
@@ -2853,63 +1971,11 @@
     letter-spacing: -.055em;
 }
 
-.flacso-oferta-responsive .flacso-oa-team-subgroups {
-    gap: 56px;
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup {
-    position: relative;
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title {
-    margin-bottom: 20px;
-    font-size: .95rem;
-    text-transform: uppercase;
-    letter-spacing: .055em;
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title::before {
-    width: 34px;
-    height: 4px;
-}
-
 /* Referentes / coordinación: cards tipo afiche editorial */
-.flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-1 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-}
 
 /* Nivel 2: bio intermedia, más compacta que coordinación. */
-.flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-2 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-}
 
 /* Directorio docente: formato compacto tipo grilla editorial. */
-.flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-3 {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-}
-
-/* Tablet */
-@media (max-width: 1100px) {
-    .flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 860px) {
-    .flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-1,
-    .flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-2 {
-        grid-template-columns: 1fr;
-    }
-
-    .flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
 
 /* Mobile */
 @media (max-width: 600px) {
@@ -2923,27 +1989,6 @@
 
     .flacso-oferta-responsive .flacso-oa-section-header h2 {
         font-size: clamp(2rem, 11vw, 2.8rem);
-    }
-
-    .flacso-oferta-responsive .flacso-oa-team-subgroups {
-        gap: 32px;
-    }
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    .flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-3 {
-        grid-template-columns: 1fr;
-        gap: 8px;
     }
 
     
@@ -2992,9 +2037,9 @@
 .flacso-oferta-responsive .contact-support {
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--global-palette1) 8%, transparent);
-    border-radius: 18px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette8);
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--global-palette1) 4.5%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .contact-support__section {
@@ -3112,7 +2157,7 @@
 
 @media (max-width: 760px) {
     .flacso-oferta-responsive .contact {
-        border-radius: 16px;
+        border-radius: var(--flacso-radius-md);
     }
 
     .flacso-oferta-responsive .contact__head {
@@ -3124,7 +2169,7 @@
     }
 
     .flacso-oferta-responsive .contact-support {
-        border-radius: 14px;
+        border-radius: var(--flacso-radius-md);
     }
 
     .flacso-oferta-responsive .contact-support__section {
@@ -3161,9 +2206,9 @@
 .flacso-oferta-responsive .contact {
     border: 1px solid var(--global-palette7) !important;
     border-top: 5px solid var(--azul) !important;
-    border-radius: 20px !important;
+    border-radius: var(--flacso-radius-md) !important;
     background: var(--global-palette9) !important;
-    box-shadow: 0 16px 36px color-mix(in srgb, var(--global-palette1) 8%, transparent) !important;
+    box-shadow: var(--flacso-shadow-card) !important;
     overflow: hidden !important;
 }
 
@@ -3191,7 +2236,7 @@
 .flacso-oferta-responsive .contact__body select {
     background: var(--global-palette8) !important;
     border: 1px solid var(--global-palette5) !important;
-    border-radius: 10px !important;
+    border-radius: var(--flacso-radius-sm) !important;
     color: var(--global-palette3) !important;
     font-size: 0.92rem !important;
     padding: 10px 14px !important;
@@ -3229,7 +2274,7 @@
 .flacso-oferta-responsive .contact__body input[type="submit"]:hover {
     background: var(--oa-brand) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 17px 30px color-mix(in srgb, var(--global-palette1) 23%, transparent) !important;
+    box-shadow: var(--flacso-shadow-card) !important;
 }
 
 /* Tarjeta secundaria */
@@ -3275,14 +2320,14 @@
     min-height: 38px;
     padding: 8px 10px;
     border: 1px solid color-mix(in srgb, var(--global-palette1) 8%, transparent);
-    border-radius: 10px;
+    border-radius: var(--flacso-radius-sm);
     background: var(--global-palette9);
     color: var(--global-palette1);
     font-size: .78rem;
     font-weight: 760;
     line-height: 1.25;
     text-decoration: none !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--global-palette1) 3.5%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .contact-support__links a:hover {
@@ -3301,9 +2346,9 @@
 .flacso-oferta-responsive .contact-support__person {
     padding: 12px !important;
     border: 1px solid color-mix(in srgb, var(--global-palette1) 8%, transparent) !important;
-    border-radius: 12px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette9);
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--global-palette1) 4%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .flacso-oa-aside-person {
@@ -3329,7 +2374,7 @@
     width: 100%;
     margin-top: 10px;
     padding: 9px 10px;
-    border-radius: 9px;
+    border-radius: var(--flacso-radius-sm);
     background: var(--global-palette8);
     color: var(--global-palette1);
     font-size: .75rem;
@@ -3338,7 +2383,7 @@
 
 @media (max-width: 760px) {
     .flacso-oferta-responsive .contact {
-        border-radius: 16px !important;
+        border-radius: var(--flacso-radius-md) !important;
     }
 
     .flacso-oferta-responsive .contact__head {
@@ -3400,7 +2445,6 @@
     border-radius: 50% !important;
     background: var(--global-palette7) !important;
     color: var(--global-palette1) !important;
-    font-family: Arial, Helvetica, sans-serif !important;
     font-size: 20px !important;
     font-weight: 700 !important;
     line-height: 1 !important;
@@ -3546,55 +2590,21 @@
     letter-spacing: -.045em !important;
 }
 
-.flacso-oferta-responsive .flacso-oa-team-subgroups {
-    gap: 34px !important;
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title {
-    margin-bottom: 14px !important;
-    font-size: .86rem !important;
-    letter-spacing: .05em !important;
-}
-
-.flacso-oferta-responsive .flacso-oa-team-subgroup__title::before {
-    width: 28px !important;
-    height: 3px !important;
-}
-
 /* Coordinación / referentes */
-.flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-1 {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 18px !important;
-}
 
 /* Nivel 2 */
-.flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-2 {
-    gap: 14px !important;
-}
 
 /* Directorio docente */
-.flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-3 {
-    gap: 10px !important;
-}
 
 @media (max-width: 1100px) {
     .flacso-oferta-responsive .flacso-oa-section-header h2 {
         font-size: clamp(2.2rem, 4.5vw, 3rem) !important;
-    }
-
-    .flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-1 {
-        grid-template-columns: 1fr 1fr !important;
     }
 }
 
 @media (max-width: 860px) {
     .flacso-oferta-responsive .flacso-oa-team-section {
         padding: 42px 0 52px !important;
-    }
-
-    .flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-1,
-    .flacso-oferta-responsive .flacso-oa-docentes-grid--nivel-2 {
-        grid-template-columns: 1fr !important;
     }
 
     
@@ -3617,15 +2627,6 @@
     .flacso-oferta-responsive .flacso-oa-section-header h2 {
         font-size: clamp(1.8rem, 9vw, 2.25rem) !important;
         line-height: 1 !important;
-    }
-
-    .flacso-oferta-responsive .flacso-oa-team-subgroups {
-        gap: 26px !important;
-    }
-
-    .flacso-oferta-responsive .flacso-oa-team-subgroup__title {
-        margin-bottom: 10px !important;
-        font-size: .78rem !important;
     }
 
     
@@ -3675,7 +2676,7 @@
     min-width: 0;
     padding: 14px 16px !important;
     border: 1px solid var(--oa-line, var(--global-palette7)) !important;
-    border-radius: 12px !important;
+    border-radius: var(--flacso-radius-md) !important;
     background: var(--global-palette8);
 }
 
@@ -3735,10 +2736,6 @@
 }
 
 /* Asegurar ausencia de elementos decorativos flotantes no deseados */
-.flacso-oferta-responsive .cohort::after{
-    display: none !important;
-    content: none !important;
-}
 
 /* Contraste y legibilidad del texto principal */
 .flacso-oferta-responsive .prose {
@@ -3792,21 +2789,21 @@
 
 .flacso-oferta-responsive .details details {
     border: 1px solid var(--global-palette7) !important;
-    border-radius: 14px !important;
+    border-radius: var(--flacso-radius-md) !important;
     background: var(--global-palette9) !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--global-palette1) 4%, transparent) !important;
+    box-shadow: var(--flacso-shadow-card) !important;
     overflow: hidden !important;
     transition: border-color .15s ease, box-shadow .15s ease !important;
 }
 
 .flacso-oferta-responsive .details details:hover {
     border-color: var(--global-palette6) !important;
-    box-shadow: 0 6px 20px color-mix(in srgb, var(--global-palette1) 7%, transparent) !important;
+    box-shadow: var(--flacso-shadow-card) !important;
 }
 
 .flacso-oferta-responsive .details details[open] {
     border-color: var(--global-palette5) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--global-palette1) 8%, transparent) !important;
+    box-shadow: var(--flacso-shadow-card) !important;
 }
 
 .flacso-oferta-responsive .details summary {
@@ -3854,39 +2851,8 @@
     width: 100%;
     margin: 0;
     padding: clamp(36px, 5.5vw, 74px) 0;
-    background:
-        radial-gradient(ellipse at 98% 5%, color-mix(in srgb, var(--global-palette1) 13%, transparent), transparent 33%),
-        radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--global-palette1) 7%, transparent), transparent 31%),
-        linear-gradient(110deg, var(--global-palette9) 2%, var(--global-palette8) 75%, var(--global-palette8) 100%);
+    background: var(--global-palette9);
     color: var(--global-palette1);
-}
-
-.flacso-oferta-responsive .flacso-academic-hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: 10%;
-    right: 1%;
-    width: min(16vw, 176px);
-    height: min(16vw, 176px);
-    border-radius: 42% 58% 67% 33%;
-    transform: translate(30%, -38%) rotate(22deg);
-    background: color-mix(in srgb, var(--global-palette1) 28%, transparent);
-    pointer-events: none;
-}
-
-.flacso-oferta-responsive .flacso-academic-hero::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    bottom: -56px;
-    left: -40px;
-    width: 210px;
-    height: 210px;
-    border: 1px solid color-mix(in srgb, var(--global-palette1) 14%, transparent);
-    border-radius: 48%;
-    transform: rotate(-26deg);
-    pointer-events: none;
 }
 
 .flacso-oferta-responsive .flacso-academic-hero__inner {
@@ -3936,7 +2902,7 @@
     letter-spacing: .025em;
     line-height: 1.2;
     text-transform: uppercase;
-    box-shadow: 0 1px 3px color-mix(in srgb, var(--global-palette1) 3.5%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .flacso-academic-hero__badge .flacso-academic-hero__symbol {
@@ -3952,7 +2918,7 @@
     border-color: var(--oa-brand);
     background: var(--oa-brand);
     color: var(--oa-hero-brand-ink, var(--global-palette9)) !important;
-    box-shadow: 0 5px 12px color-mix(in srgb, var(--global-palette1) 14%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .flacso-academic-hero__badge--open .flacso-academic-hero__symbol {
@@ -4020,13 +2986,13 @@
     font-weight: 800;
     line-height: 1.35;
     text-decoration: none !important;
-    box-shadow: 0 12px 26px color-mix(in srgb, var(--flacso-color-cta-border) 18%, transparent);
+    box-shadow: var(--flacso-shadow-card);
     transition: transform .18s ease, box-shadow .18s ease;
 }
 
 .flacso-oferta-responsive .flacso-academic-hero__cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 17px 30px color-mix(in srgb, var(--flacso-color-cta-border) 23%, transparent);
+    box-shadow: var(--flacso-shadow-card);
     color: var(--flacso-color-cta-foreground);
 }
 
@@ -4053,9 +3019,9 @@
     max-height: 515px;
     aspect-ratio: 1.56;
     overflow: hidden;
-    border-radius: 24px;
+    border-radius: var(--flacso-radius-lg);
     background: var(--oa-brand-light, var(--global-palette8));
-    box-shadow: 0 22px 42px color-mix(in srgb, var(--global-palette1) 10%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 
 .flacso-oferta-responsive .flacso-academic-hero__image {
@@ -4099,9 +3065,7 @@
     height: 100%;
     min-height: 280px;
     padding: 28px;
-    background:
-        radial-gradient(circle at 80% 15%, color-mix(in srgb, var(--global-palette1) 16%, transparent), transparent 55%),
-        var(--global-palette8);
+    background: var(--global-palette8);
     color: var(--global-palette1);
     font-size: 1rem;
     font-weight: 800;
@@ -4152,7 +3116,7 @@
         min-height: 250px;
         max-height: 330px;
         aspect-ratio: 1.38;
-        border-radius: 18px;
+        border-radius: var(--flacso-radius-md);
     }
 
     .flacso-oferta-responsive .flacso-academic-hero__title {
@@ -4200,7 +3164,7 @@
         min-height: 0;
         max-height: 220px;
         aspect-ratio: 16 / 9;
-        border-radius: 16px;
+        border-radius: var(--flacso-radius-md);
     }
 
     .flacso-oferta-responsive .flacso-academic-hero__content {
@@ -4238,7 +3202,7 @@
         width: calc(100% - var(--oa-hero-mobile-gutter) - var(--oa-hero-mobile-gutter));
         margin-inline: var(--oa-hero-mobile-gutter);
         padding: 16px 12px 22px;
-        border-radius: 18px;
+        border-radius: var(--flacso-radius-md);
     }
 
     .flacso-oferta-responsive .flacso-academic-hero__inner {
@@ -4249,7 +3213,7 @@
     .flacso-oferta-responsive .flacso-academic-hero__media {
         aspect-ratio: 16 / 9;
         max-height: 180px;
-        border-radius: 12px;
+        border-radius: var(--flacso-radius-md);
     }
 
     .flacso-oferta-responsive .flacso-academic-hero__content {
@@ -4321,14 +3285,14 @@
     min-width: 0;
     overflow: hidden !important;
     border: 1px solid var(--global-palette7) !important;
-    border-radius: 16px !important;
+    border-radius: var(--flacso-radius-md) !important;
     background: var(--global-palette9) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--global-palette1) 6%, transparent) !important;
+    box-shadow: var(--flacso-shadow-card) !important;
 }
 
 .flacso-oferta-responsive .flacso-academic-accordions > .flacso-academic-accordion[open] {
     border-color: color-mix(in srgb, var(--global-palette1) 36%, transparent) !important;
-    box-shadow: 0 10px 26px color-mix(in srgb, var(--global-palette1) 9%, transparent) !important;
+    box-shadow: var(--flacso-shadow-card) !important;
 }
 
 .flacso-oferta-responsive .flacso-academic-accordions > .flacso-academic-accordion > summary {
@@ -4440,7 +3404,7 @@
 }
 .flacso-oferta-responsive .flacso-academic-team--coordination.flacso-oa-team-section {
     padding-bottom: clamp(38px, 5vw, 64px) !important;
-    background: linear-gradient(180deg, var(--global-palette8) 0%, var(--global-palette8) 100%);
+    background: var(--global-palette8);
 }
 .flacso-oferta-responsive .flacso-academic-team--faculty.flacso-oa-team-section {
     padding-top: clamp(34px, 4vw, 56px) !important;
@@ -4528,14 +3492,14 @@
     margin: 0;
     min-width: 0;
     border: 1px solid var(--global-palette7);
-    border-radius: 16px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette9);
-    box-shadow: 0 5px 14px color-mix(in srgb, var(--global-palette3) 6%, transparent);
+    box-shadow: var(--flacso-shadow-card);
     overflow: hidden;
 }
 .flacso-oferta-responsive .flacso-academic-person__details[open] {
     border-color: color-mix(in srgb, var(--global-palette1) 35%, transparent);
-    box-shadow: 0 9px 20px color-mix(in srgb, var(--global-palette3) 10%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 .flacso-oferta-responsive .flacso-academic-person__summary,
 .flacso-oferta-responsive .flacso-academic-person__static {
@@ -4622,7 +3586,7 @@
     height: 36px;
     border-radius: 50%;
     background: var(--global-palette9);
-    box-shadow: 0 2px 7px color-mix(in srgb, var(--global-palette1) 12%, transparent), inset 0 0 0 1px var(--global-palette7);
+    box-shadow: var(--flacso-shadow-card);
     color: var(--oa-brand);
 }
 .flacso-oferta-responsive .flacso-academic-person__toggle::before,
@@ -4695,7 +3659,7 @@
         gap: 10px !important;
     }
     .flacso-oferta-responsive .flacso-academic-accordions > .flacso-academic-accordion {
-        border-radius: 14px !important;
+        border-radius: var(--flacso-radius-md) !important;
     }
     .flacso-oferta-responsive .flacso-academic-accordions > .flacso-academic-accordion > summary {
         grid-template-columns: 30px minmax(0, 1fr) 36px !important;
@@ -4737,7 +3701,7 @@
         padding: 9px 12px !important;
         gap: 12px;
         grid-template-columns: 46px minmax(0, 1fr) 32px;
-        border-radius: 12px;
+        border-radius: var(--flacso-radius-md);
     }
     .flacso-oferta-responsive .flacso-academic-person__static {
         grid-template-columns: 46px minmax(0, 1fr);
@@ -4745,7 +3709,7 @@
     .flacso-oferta-responsive .flacso-academic-person__avatar {
         width: 46px;
         height: 46px;
-        border-radius: 10px;
+        border-radius: var(--flacso-radius-sm);
     }
     .flacso-oferta-responsive .flacso-academic-person__name {
         font-size: .91rem;
@@ -4777,9 +3741,7 @@
  * ============================================================= */
 
 .flacso-oferta-responsive .flacso-academic-trust-strip,
-.flacso-oferta-responsive .flacso-academic-trust-strip *,
-.flacso-oferta-responsive .flacso-academic-convention,
-.flacso-oferta-responsive .flacso-academic-convention * {
+.flacso-oferta-responsive .flacso-academic-trust-strip * {
     box-sizing: border-box;
 }
 
@@ -4829,19 +3791,6 @@
     min-width: 0;
 }
 
-.flacso-oferta-responsive .flacso-academic-hague-note {
-    display: flex;
-    width: fit-content;
-    max-width: 100%;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 14px;
-    color: var(--global-palette1);
-    font-size: .88rem;
-    font-weight: 650;
-    line-height: 1.45;
-}
-
 .flacso-oferta-responsive .flacso-academic-trust-strip__item {
     display: inline-flex;
     align-items: center;
@@ -4875,51 +3824,6 @@
 }
 
 /* Un convenio describe una relación institucional, no una acreditación. */
-.flacso-oferta-responsive .flacso-academic-convention {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    margin: 25px 0 0;
-    padding: 16px 18px;
-    border: 1px solid var(--global-palette7);
-    border-left: 3px solid var(--oa-brand);
-    border-radius: 12px;
-    background: var(--global-palette8);
-    color: var(--global-palette1);
-    box-shadow: none;
-}
-
-.flacso-oferta-responsive .flacso-academic-convention__symbol {
-    display: grid;
-    place-items: center;
-    flex: 0 0 32px;
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    color: var(--oa-brand-dark, var(--global-palette1));
-    background: var(--oa-brand-light, var(--global-palette8));
-}
-.flacso-oferta-responsive .flacso-academic-convention__symbol svg {
-    width: 19px;
-    height: 19px;
-}
-.flacso-oferta-responsive .flacso-academic-convention__content {
-    min-width: 0;
-}
-.flacso-oferta-responsive .flacso-academic-convention h3 {
-    margin: 0 0 4px;
-    color: var(--global-palette1);
-    font-size: .93rem;
-    font-weight: 790;
-    line-height: 1.35;
-}
-.flacso-oferta-responsive .flacso-academic-convention p {
-    margin: 0;
-    color: var(--global-palette5);
-    font-size: .86rem;
-    line-height: 1.55;
-    overflow-wrap: anywhere;
-}
 
 @media (max-width: 720px) {
     .flacso-oferta-responsive .flacso-academic-trust-strip {
@@ -4927,7 +3831,7 @@
         margin: 0 16px;
         padding: 16px 17px;
         border: 1px solid var(--global-palette7);
-        border-radius: 14px;
+        border-radius: var(--flacso-radius-md);
     }
     .flacso-oferta-responsive .flacso-academic-trust-strip__inner {
         display: block;
@@ -4944,10 +3848,6 @@
         width: 100%;
         align-items: center;
         font-size: .84rem;
-    }
-    .flacso-oferta-responsive .flacso-academic-convention {
-        padding: 14px;
-        margin-top: 20px;
     }
 }
 
@@ -5028,7 +3928,7 @@
     .flacso-oferta-responsive .flacso-mobile-actions__register:visited {
         background: var(--flacso-color-cta-background);
         color: var(--flacso-color-cta-foreground);
-        box-shadow: 0 6px 16px color-mix(in srgb, var(--flacso-color-cta-border) 28%, transparent);
+        box-shadow: var(--flacso-shadow-card);
     }
     .flacso-oferta-responsive .flacso-mobile-actions__info:only-child {
         grid-column: 1 / -1;
@@ -5091,7 +3991,6 @@
         margin: 0 !important;
         padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) !important;
         border: 0 !important;
-        border-left: 3px solid var(--oa-brand) !important;
         border-radius: 22px 0 0 22px !important;
         background: var(--global-palette9) !important;
         box-shadow: -15px 0 48px color-mix(in srgb, var(--global-palette3) 24%, transparent);
@@ -5322,8 +4221,7 @@
     margin: 0;
     padding: 14px 16px;
     border: 1px solid var(--global-palette7);
-    border-left: 4px solid var(--oa-brand, var(--global-palette1));
-    border-radius: 12px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette8);
     color: var(--global-palette1);
     font-size: .95rem;
@@ -5348,7 +4246,7 @@
     align-items: flex-start;
     padding: 12px 14px;
     border: 1px solid var(--global-palette7);
-    border-radius: 12px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette8);
     font-size: .92rem;
     font-weight: 700;
@@ -5396,9 +4294,9 @@
     padding: clamp(20px, 3vw, 30px);
     border: 1px solid var(--global-palette7);
     border-top: 4px solid var(--oa-brand);
-    border-radius: 18px;
+    border-radius: var(--flacso-radius-md);
     background: var(--global-palette9);
-    box-shadow: 0 10px 28px color-mix(in srgb, var(--global-palette3) 8%, transparent);
+    box-shadow: var(--flacso-shadow-card);
 }
 .flacso-oferta-responsive .flacso-coordinator__head {
     display: flex;
@@ -5552,11 +4450,8 @@
     background: var(--global-palette7);
     color: var(--global-palette4);
     border-bottom: 1px solid var(--global-palette6);
+    box-shadow: none;
     padding-block: 1.5rem 2.25rem;
-}
-.flacso-oferta-responsive .flacso-academic-hero::before,
-.flacso-oferta-responsive .flacso-academic-hero::after {
-    content: none;
 }
 .flacso-oferta-responsive .flacso-academic-hero__title {
     color: var(--global-palette1) !important;

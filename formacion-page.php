@@ -143,6 +143,7 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
             'title'       => (string) $item['title'],
             'url'         => (string) $item['permalink'],
             'badge'       => (string) $item['type_label'],
+            'type'        => (string) $item['type'],
             'description' => !empty($item['academic']['presentacion']) ? wp_trim_words(wp_strip_all_tags($item['academic']['presentacion']), 22) : '',
             'image_id'    => (int) ($item['thumbnail_id'] ?? 0),
             'image_url'   => (string) ($item['thumbnail_url'] ?? ''),
@@ -195,7 +196,7 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
                                 ? sprintf(__('Ver todos los %s', 'flacso-uruguay'), $label_lower)
                                 : sprintf(__('Ver todas las %s', 'flacso-uruguay'), $label_lower);
                             echo esc_html($link_label);
-                            ?> <span aria-hidden="true">↗</span>
+                            ?>
                         </a>
                     </header>
 
@@ -249,7 +250,7 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
                 <header class="flacso-formacion-group__header">
                     <h2 id="heading-seminarios" class="flacso-formacion-group__title"><?php esc_html_e('Seminarios', 'flacso-uruguay'); ?></h2>
                     <a href="<?php echo esc_url(home_url('/formacion/seminarios/')); ?>" class="flacso-formacion-group__more">
-                        <?php esc_html_e('Ver todos los seminarios →', 'flacso-uruguay'); ?>
+                        <?php esc_html_e('Ver todos los seminarios', 'flacso-uruguay'); ?>
                     </a>
                 </header>
 
@@ -264,12 +265,13 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
                             'title'       => (string) $sem['title'],
                             'url'         => (string) $sem['permalink'],
                             'badge'       => __('Seminario', 'flacso-uruguay'),
+                            'type'        => 'seminario',
                             'description' => !empty($sem['academic']['presentacion']) ? wp_trim_words(wp_strip_all_tags($sem['academic']['presentacion']), 20) : '',
                             'image_id'    => (int) ($sem['thumbnail_id'] ?? 0),
                             'image_url'   => (string) ($sem['thumbnail_url'] ?? ''),
                             'image_sizes' => $flacso_formacion_card_sizes,
                             'is_open'     => $is_open,
-            'status'      => (string) ($sem['instance']['estado'] ?? ''),
+                            'status'      => (string) ($sem['instance']['estado'] ?? ''),
                             'meta'        => $flacso_formacion_card_meta($fecha_inicio !== '' ? flacso_theme_format_date_es($fecha_inicio, false) : '', $carga_horaria),
                         ]);
                         ?>
