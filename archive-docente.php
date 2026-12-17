@@ -147,7 +147,7 @@ $total_count  = (int) $equipo_query->post_count;
                                     <?php endif; ?>
                                 </div>
                             <?php endif; ?>
-                            <h2 class="flacso-person__name"><a class="flacso-person__link" href="<?php the_permalink(); ?>"><?php echo esc_html($prefijo_abrev && !str_contains($nombre_completo, $prefijo_abrev) ? $prefijo_abrev . ' ' . $nombre_completo : $nombre_completo); ?></a></h2>
+                            <h2 class="flacso-person__name"><a class="flacso-person__link" href="<?php the_permalink(); ?>"><?php echo esc_html($prefijo_abrev && strpos($nombre_completo, $prefijo_abrev) === false ? $prefijo_abrev . ' ' . $nombre_completo : $nombre_completo); ?></a></h2>
                             <?php if ($cargo) : ?>
                                 <p class="flacso-person__role"><?php echo esc_html($cargo); ?></p>
                             <?php endif; ?>

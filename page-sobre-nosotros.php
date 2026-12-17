@@ -26,14 +26,16 @@ $flacso_about_palette = static function ( string $content, array $block ): strin
 };
 
 get_header();
-\Kadence\kadence()->print_styles( 'kadence-content' );
+if (function_exists('Kadence\\kadence')) {
+    \Kadence\kadence()->print_styles( 'kadence-content' );
+}
 ?>
-<<?php echo flacso_child_main_tag(); ?> id="main" class="flacso-about-page">
+<<?php echo esc_html(flacso_child_main_tag()); ?> id="main" class="flacso-about-page">
     <?php
     add_filter( 'render_block', $flacso_about_palette, 10, 2 );
     do_action( 'kadence_single' );
     remove_filter( 'render_block', $flacso_about_palette, 10 );
     ?>
-</<?php echo flacso_child_main_tag(); ?>>
+</<?php echo esc_html(flacso_child_main_tag()); ?>>
 <?php
 get_footer();

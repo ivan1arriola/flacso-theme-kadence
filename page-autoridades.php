@@ -14,7 +14,7 @@ the_post();
 
 $parent_id = (int) wp_get_post_parent_id(get_the_ID());
 ?>
-<<?php echo flacso_child_main_tag(); ?> class="flacso-authorities-page" id="main">
+<<?php echo esc_html(flacso_child_main_tag()); ?> class="flacso-authorities-page" id="main">
     <div class="flacso-page-band">
         <?php
         get_template_part('template-parts/components/page-header', null, [
@@ -32,6 +32,6 @@ $parent_id = (int) wp_get_post_parent_id(get_the_ID());
     <div class="flacso-page-shell">
         <?php the_content(); ?>
     </div>
-</<?php echo flacso_child_main_tag(); ?>>
+</<?php echo esc_html(flacso_child_main_tag()); ?>>
 <?php
 get_footer();

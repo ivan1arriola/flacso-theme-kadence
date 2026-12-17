@@ -24,7 +24,7 @@ if (empty($context)) {
 
 $post_id       = (int) $context['offer_id'];
 $offer_code    = function_exists('flacso_tracking_offer_code') ? flacso_tracking_offer_code($post_id) : '';
-$offer_cta_attrs = static function (string $placement) use ($offer_code): string {
+$offer_cta_attrs = static function (string $placement) use ($offer_code, $post_id): string {
     return ' data-flacso-preinscription-cta="1" data-flacso-offer-code="' . esc_attr($offer_code) . '" data-flacso-offer-type="oferta" data-flacso-offer-name="' . esc_attr(get_the_title($post_id)) . '" data-flacso-cta-placement="' . esc_attr($placement) . '"';
 };
 $title         = (string) $context['title'];
