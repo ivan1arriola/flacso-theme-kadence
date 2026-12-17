@@ -289,7 +289,11 @@ function flacso_child_enqueue_template_assets() {
         'taxonomy-tipo-oferta-academica.php',
     );
     if ( in_array( $active_template, $component_templates, true ) ) {
-        foreach ( array( 'page-header', 'controls' ) as $component ) {
+        $components = array( 'page-header', 'controls' );
+        if ( in_array( $active_template, array( 'page-formacion.php', 'taxonomy-tipo-oferta-academica.php', 'archive-seminario.php' ), true ) ) {
+            $components[] = 'academic-card';
+        }
+        foreach ( $components as $component ) {
             $component_path = 'assets/css/components/' . $component . '.css';
             wp_enqueue_style(
                 'flacso-' . $component,

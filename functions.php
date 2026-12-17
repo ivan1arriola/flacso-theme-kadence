@@ -16,5 +16,6 @@ require_once get_stylesheet_directory() . '/inc/home.php';
 require_once get_stylesheet_directory() . '/inc/navigation.php';
 require_once get_stylesheet_directory() . '/inc/media.php';
 require_once get_stylesheet_directory() . '/inc/webp-cards.php';
+require_once get_stylesheet_directory() . '/inc/academic-cards.php';
 require_once get_stylesheet_directory() . '/inc/assets.php';
 require_once get_stylesheet_directory() . '/inc/contact.php';

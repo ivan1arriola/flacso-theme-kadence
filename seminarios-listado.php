@@ -184,6 +184,7 @@ foreach ($catalog_raw as $item_context) {
 
     $seminarios_catalogo[] = [
         'id'               => $seminario_id,
+        'card'             => flacso_child_academic_card_args($item_context),
         'title'            => $title,
         'description'      => $description,
         'month_key'        => $month_key,
@@ -422,126 +423,14 @@ $seminarios_total = count($seminarios_catalogo);
                                         </span>
                                     </summary>
 
-                                    <div class="seminarios-grid flacso-formacion-grid">
+                                    <div class="flacso-formacion-grid">
                                         <?php foreach ($grupo['items'] as $seminario_item) : ?>
                                             <article
-                                                class="seminario-card flacso-formacion-card<?php echo $seminario_item['is_started_recent'] ? ' is-recent' : ''; ?>"
                                                 data-seminar-card
                                                 data-month="<?php echo esc_attr($month_key); ?>"
                                                 data-search="<?php echo esc_attr(strtolower(remove_accents($seminario_item['title'] . ' ' . $seminario_item['description'] . ' ' . $seminario_item['modality']))); ?>"
                                             >
-                                                <a class="seminario-card__media-link flacso-formacion-card__media" href="<?php echo esc_url($seminario_item['permalink']); ?>">
-                                                    <?php if (!empty($seminario_item['image_url'])) : ?>
-                                                        <?php
-                                                        if (!empty($seminario_item['image_id'])) {
-                                                            echo wp_get_attachment_image(
-                                                                (int) $seminario_item['image_id'],
-                                                                'flacso-seminario-4x5',
-                                                                false,
-                                                                [
-                                                                    'alt'      => $seminario_item['title'],
-                                                                    'class'    => 'seminario-card__image',
-                                                                    'loading'  => 'lazy',
-                                                                    'decoding' => 'async',
-                                                                    'sizes'    => '(max-width: 767px) 104px, (max-width: 1180px) 30vw, 320px',
-                                                                ]
-                                                            );
-                                                        } else {
-                                                            ?>
-                                                            <img
-                                                                src="<?php echo esc_url($seminario_item['image_url']); ?>"
-                                                                alt="<?php echo esc_attr($seminario_item['title']); ?>"
-                                                                class="seminario-card__image"
-                                                                loading="lazy"
-                                                                decoding="async"
-                                                            >
-                                                            <?php
-                                                        }
-                                                        ?>
-                                                    <?php else : ?>
-                                                        <div class="seminario-card__fallback seminario-card__fallback--<?php echo esc_attr($seminario_item['fallback']); ?>" aria-hidden="true">
-                                                            <span>FLACSO</span>
-                                                        </div>
-                                                    <?php endif; ?>
-
-                                                    <div class="seminario-card__overlay" aria-hidden="true"></div>
-
-                                                    <div class="seminario-card__badges" aria-hidden="true">
-                                                        <?php if ($seminario_item['is_started_recent']) : ?>
-                                                            <span class="seminarios-chip seminarios-chip--dark"><?php esc_html_e('Iniciado recientemente', 'flacso-uruguay'); ?></span>
-                                                        <?php elseif ($seminario_item['is_upcoming']) : ?>
-                                                            <span class="seminarios-chip seminarios-chip--sky"><?php esc_html_e('Próximamente', 'flacso-uruguay'); ?></span>
-                                                        <?php endif; ?>
-                                                    </div>
-                                                    <span class="flacso-formacion-card__badge"><?php esc_html_e('Seminario', 'flacso-uruguay'); ?></span>
-                                                </a>
-
-                                                <div class="seminario-card__content flacso-formacion-card__body">
-                                                    <h4 class="seminario-card__title flacso-formacion-card__title">
-                                                        <a href="<?php echo esc_url($seminario_item['permalink']); ?>"><?php echo esc_html($seminario_item['title']); ?></a>
-                                                    </h4>
-
-                                                    <p class="seminario-card__description flacso-formacion-card__excerpt"><?php echo esc_html($seminario_item['description']); ?></p>
-
-                                                    <ul class="seminario-card__meta" role="list">
-                                                        <li class="seminario-meta--date">
-                                                            <i class="bi bi-calendar3" aria-hidden="true"></i>
-                                                            <span><?php echo esc_html($seminario_item['date_long']); ?></span>
-                                                        </li>
-                                                        <?php if ($seminario_item['is_upcoming']) : ?>
-                                                            <li class="seminario-meta--urgency">
-                                                                <i class="bi bi-clock" aria-hidden="true"></i>
-                                                                <span>
-                                                                    <?php
-                                                                    if ($seminario_item['days_left'] === 0) {
-                                                                        echo esc_html(__('Comienza hoy', 'flacso-uruguay'));
-                                                                    } elseif ($seminario_item['days_left'] === 1) {
-                                                                        echo esc_html(__('Falta 1 día', 'flacso-uruguay'));
-                                                                    } else {
-                                                                        echo esc_html(sprintf(__('Faltan %d días', 'flacso-uruguay'), $seminario_item['days_left']));
-                                                                    }
-                                                                    ?>
-                                                                </span>
-                                                            </li>
-                                                        <?php elseif ($seminario_item['is_started_recent']) : ?>
-                                                            <li class="seminario-meta--urgency">
-                                                                <i class="bi bi-clock" aria-hidden="true"></i>
-                                                                <span>
-                                                                    <?php
-                                                                    if ($seminario_item['days_since_start'] === 1) {
-                                                                        echo esc_html(__('Inició hace 1 día', 'flacso-uruguay'));
-                                                                    } else {
-                                                                        echo esc_html(sprintf(__('Inició hace %d días', 'flacso-uruguay'), $seminario_item['days_since_start']));
-                                                                    }
-                                                                    ?>
-                                                                </span>
-                                                            </li>
-                                                        <?php endif; ?>
-                                                        <li class="seminario-meta--modality">
-                                                            <i class="bi bi-laptop" aria-hidden="true"></i>
-                                                            <span><?php echo esc_html($seminario_item['modality']); ?></span>
-                                                        </li>
-                                                        <?php if (!empty($seminario_item['credits'])) : ?>
-                                                            <li class="seminario-meta--credits">
-                                                                <i class="bi bi-journal-check" aria-hidden="true"></i>
-                                                                <span><?php echo esc_html($seminario_item['credits'] . ' ' . __('créditos', 'flacso-uruguay')); ?></span>
-                                                            </li>
-                                                        <?php endif; ?>
-                                                        <li class="seminario-meta--teachers">
-                                                            <i class="bi bi-people" aria-hidden="true"></i>
-                                                            <span><?php echo esc_html($seminario_item['docentes_label']); ?></span>
-                                                        </li>
-                                                    </ul>
-
-                                                    <div class="seminario-card__footer flacso-formacion-card__footer">
-                                                        <span class="flacso-formacion-card__status<?php echo $seminario_item['is_open'] ? ' is-open' : ''; ?>">
-                                                            <?php echo esc_html($seminario_item['is_open'] ? __('Inscripciones abiertas', 'flacso-uruguay') : __('Próxima apertura', 'flacso-uruguay')); ?>
-                                                        </span>
-                                                        <a class="seminario-card__cta flacso-formacion-card__action" href="<?php echo esc_url($seminario_item['permalink']); ?>">
-                                                            <?php esc_html_e('Ver el seminario', 'flacso-uruguay'); ?>
-                                                        </a>
-                                                    </div>
-                                                </div>
+                                                <?php get_template_part('template-parts/components/academic-card', null, $seminario_item['card']); ?>
                                             </article>
                                         <?php endforeach; ?>
                                     </div>

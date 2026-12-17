@@ -69,19 +69,6 @@ foreach ($ofertas_posts as $post_obj) {
     $ofertas_por_tipo[$tipo][] = $context;
 }
 
-// Extraer exclusivamente el color principal validado de cada Oferta Académica.
-// Las tonalidades vienen del modelo canónico, no de colores fijos por categoría.
-$flacso_formacion_offer_accent = static function (array $item): string {
-    $raw = $item['color_principal']
-        ?? ($item['academic']['color_principal']
-        ?? ($item['academic']['colores_presentacion']['principal'] ?? ''));
-    if (!is_string($raw)) {
-        return '';
-    }
-    $color = trim($raw);
-    return preg_match('/^#[0-9a-fA-F]{6}$/', $color) ? strtolower($color) : '';
-};
-
 // Seminarios destacados
 $seminarios = function_exists('flacso_theme_get_seminars_catalog')
     ? flacso_theme_get_seminars_catalog()
@@ -120,69 +107,10 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
             </nav>
     </div>
 
-    <?php
-    $flacso_formacion_card_sizes = '(max-width: 600px) 40vw, (max-width: 900px) 46vw, (max-width: 1100px) 31vw, 400px';
-    $flacso_formacion_card_meta = static function (string $fechas, string $carga_horaria): array {
-        $meta = [];
-        if ($fechas !== '') {
-            $meta[] = ['icon' => 'bi-calendar3', 'text' => $fechas];
-        }
-        if ($carga_horaria !== '' && is_numeric($carga_horaria) && (float) $carga_horaria > 0) {
-            $meta[] = ['icon' => 'bi-clock', 'text' => $carga_horaria . ' hs.'];
-        }
-        return $meta;
-    };
-
-    $render_formacion_card = static function (array $item) use ($flacso_formacion_offer_accent, $flacso_formacion_card_sizes, $flacso_formacion_card_meta): void {
-        $accent = $flacso_formacion_offer_accent($item);
-        $is_open = !empty($item['registration']['is_open']);
-        $fecha_inicio = (string) ($item['instance']['fecha_inicio'] ?? '');
-        $carga_horaria = (string) ($item['academic']['carga_horaria'] ?? '');
-        $fechas_card = !empty($item['instance']['fechas_formateadas']) ? $item['instance']['fechas_formateadas'] : ($fecha_inicio !== '' ? flacso_theme_format_date_es($fecha_inicio, false) : '');
-        get_template_part('template-parts/components/academic-card', null, [
-            'title'       => (string) $item['title'],
-            'url'         => (string) $item['permalink'],
-            'badge'       => (string) $item['type_label'],
-            'type'        => (string) $item['type'],
-            'description' => !empty($item['academic']['presentacion']) ? wp_trim_words(wp_strip_all_tags($item['academic']['presentacion']), 22) : '',
-            'image_id'    => (int) ($item['thumbnail_id'] ?? 0),
-            'image_url'   => (string) ($item['thumbnail_url'] ?? ''),
-            'image_sizes' => $flacso_formacion_card_sizes,
-            'accent'      => $accent,
-            'is_open'     => $is_open,
-            'status'      => (string) ($item['instance']['estado'] ?? ''),
-            'meta'        => $flacso_formacion_card_meta((string) $fechas_card, $carga_horaria),
-        ]);
-    };
-    ?>
-
     <div class="flacso-page-shell flacso-formacion-catalog">
 
         <?php foreach ($tipos_oferta as $slug => $info) : ?>
-            <?php if (!empty($ofertas_por_tipo[$slug])) :
-                $group_open = [];
-                $group_closed = [];
-                foreach ($ofertas_por_tipo[$slug] as $item) {
-                    if (!empty($item['registration']['is_open'])) {
-                        $group_open[] = $item;
-                    } else {
-                        $group_closed[] = $item;
-                    }
-                }
-                $sort_formacion = static function (array $a, array $b): int {
-                    $a_date = (string) ($a['instance']['fecha_inicio'] ?? '');
-                    $b_date = (string) ($b['instance']['fecha_inicio'] ?? '');
-                    $a_ts = $a_date !== '' ? strtotime($a_date) : PHP_INT_MAX;
-                    $b_ts = $b_date !== '' ? strtotime($b_date) : PHP_INT_MAX;
-                    if ($a_ts === $b_ts) {
-                        return strcasecmp((string) ($a['title'] ?? ''), (string) ($b['title'] ?? ''));
-                    }
-                    return $a_ts <=> $b_ts;
-                };
-                usort($group_open, $sort_formacion);
-                usort($group_closed, $sort_formacion);
-
-            ?>
+            <?php if (!empty($ofertas_por_tipo[$slug])) : ?>
                 <section id="<?php echo esc_attr($slug); ?>" class="flacso-formacion-group" aria-labelledby="heading-<?php echo esc_attr($slug); ?>">
                     <header class="flacso-formacion-group__header">
                         <div class="flacso-formacion-group__heading">
@@ -200,47 +128,7 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
                         </a>
                     </header>
 
-                    <?php if (!empty($group_open) && !empty($group_closed)) : ?>
-                        <div class="flacso-formacion-subgroup">
-                            <div class="flacso-formacion-subgroup__header">
-                                <h3 class="flacso-formacion-subgroup__title flacso-formacion-subgroup__title--open">
-                                    <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
-                                    <?php esc_html_e('Inscripciones abiertas', 'flacso-uruguay'); ?>
-                                </h3>
-                                <span class="flacso-formacion-subgroup__count flacso-formacion-subgroup__count--open">
-                                    <?php echo count($group_open); ?>
-                                </span>
-                            </div>
-                            <div class="flacso-formacion-grid">
-                                <?php foreach ($group_open as $item) : ?>
-                                    <?php $render_formacion_card($item); ?>
-                                <?php endforeach; ?>
-                            </div>
-                        </div>
-
-                        <div class="flacso-formacion-subgroup flacso-formacion-subgroup--closed">
-                            <div class="flacso-formacion-subgroup__header">
-                                <h3 class="flacso-formacion-subgroup__title flacso-formacion-subgroup__title--soon">
-                                    <i class="bi bi-clock-history text-secondary" aria-hidden="true"></i>
-                                    <?php esc_html_e('Sin inscripciones abiertas', 'flacso-uruguay'); ?>
-                                </h3>
-                                <span class="flacso-formacion-subgroup__count flacso-formacion-subgroup__count--soon">
-                                    <?php echo count($group_closed); ?>
-                                </span>
-                            </div>
-                            <div class="flacso-formacion-grid">
-                                <?php foreach ($group_closed as $item) : ?>
-                                    <?php $render_formacion_card($item); ?>
-                                <?php endforeach; ?>
-                            </div>
-                        </div>
-                    <?php else : ?>
-                        <div class="flacso-formacion-grid">
-                            <?php foreach (array_merge($group_open, $group_closed) as $item) : ?>
-                                <?php $render_formacion_card($item); ?>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endif; ?>
+                    <?php flacso_child_academic_listing($ofertas_por_tipo[$slug]); ?>
                 </section>
             <?php endif; ?>
         <?php endforeach; ?>
@@ -254,29 +142,7 @@ $seminarios = function_exists('flacso_theme_get_seminars_catalog')
                     </a>
                 </header>
 
-                <div class="flacso-formacion-grid">
-                    <?php foreach (array_slice($seminarios, 0, 6) as $sem) :
-                        $is_open = !empty($sem['registration']['is_open']);
-                        $fecha_inicio = (string) ($sem['instance']['fecha_inicio'] ?? '');
-                        $carga_horaria = (string) ($sem['academic']['carga_horaria'] ?? '');
-                    ?>
-                        <?php
-                        get_template_part('template-parts/components/academic-card', null, [
-                            'title'       => (string) $sem['title'],
-                            'url'         => (string) $sem['permalink'],
-                            'badge'       => __('Seminario', 'flacso-uruguay'),
-                            'type'        => 'seminario',
-                            'description' => !empty($sem['academic']['presentacion']) ? wp_trim_words(wp_strip_all_tags($sem['academic']['presentacion']), 20) : '',
-                            'image_id'    => (int) ($sem['thumbnail_id'] ?? 0),
-                            'image_url'   => (string) ($sem['thumbnail_url'] ?? ''),
-                            'image_sizes' => $flacso_formacion_card_sizes,
-                            'is_open'     => $is_open,
-                            'status'      => (string) ($sem['instance']['estado'] ?? ''),
-                            'meta'        => $flacso_formacion_card_meta($fecha_inicio !== '' ? flacso_theme_format_date_es($fecha_inicio, false) : '', $carga_horaria),
-                        ]);
-                        ?>
-                    <?php endforeach; ?>
-                </div>
+                <?php flacso_child_academic_grid(array_slice($seminarios, 0, 6)); ?>
             </section>
         <?php endif; ?>
 

@@ -32,11 +32,9 @@ function render_card(string $partial, array $args): string {
 $full = render_card($partial, [
     'title'       => 'Maestría "Género" & más',
     'url'         => 'https://x/maestria',
-    'badge'       => 'Maestrías',
     'description' => 'Presentación breve.',
     'image_id'    => 5,
     'image_url'   => 'https://x/a.jpg',
-    'image_sizes' => '(max-width: 600px) 40vw, 400px',
     'accent'      => '#0a3470',
     'is_open'     => true,
     'meta'        => [['icon' => 'bi-calendar3', 'text' => '3 mar'], ['icon' => 'bi-clock', 'text' => '120 hs.', 'datetime' => '2026-03-03']],
@@ -47,8 +45,8 @@ ac_check(strpos($full, 'class="flacso-formacion-card flacso-formacion-card--acce
 ac_check(strpos($full, 'style="--offer-accent: #0a3470;"') !== false, 'con acento: --offer-accent en línea');
 ac_check(strpos($full, 'Maestría &quot;Género&quot; &amp; más') !== false && strpos($full, 'Maestría "Género"') === false, 'el título se escapa (comillas y &)');
 ac_check(strpos($full, 'aria-label="Ver X"') !== false && strpos($full, 'data-offer-title="T&quot;1"') !== false, 'atributos extra del enlace, escapados');
-ac_check(strpos($full, 'data-size') === false && strpos($full, 'sizes="(max-width: 600px) 40vw, 400px"') !== false && strpos($full, 'display:none;') !== false, 'con imagen: sizes y respaldo oculto');
-ac_check(strpos($full, '<span class="flacso-formacion-card__badge">Maestrías</span>') !== false, 'etiqueta');
+ac_check(strpos($full, 'data-size') === false && strpos($full, 'sizes="(max-width: 720px) 40vw, 230px"') !== false && strpos($full, 'display:none;') !== false, 'con imagen: sizes y respaldo oculto');
+ac_check(strpos($full, 'alt=""') !== false, 'la foto es decorativa: el título ya nombra el enlace');
 ac_check(strpos($full, 'flacso-formacion-card__excerpt') !== false && strpos($full, 'Presentación breve.') !== false, 'descripción');
 ac_check(substr_count($full, 'flacso-formacion-card__meta-item') === 2 && strpos($full, '<time datetime="2026-03-03">120 hs.</time>') !== false, 'datos con icono y <time> cuando hay datetime');
 ac_check(strpos($full, 'flacso-formacion-card__status is-open') !== false && strpos($full, 'Inscripciones abiertas') !== false, 'estado abierta');
@@ -71,9 +69,10 @@ foreach ([['finalizada', false, 'Sin convocatoria vigente'], ['cancelada', false
 
 // Las plantillas usan el componente y ya no repiten la anatomía.
 foreach (['formacion-page.php', 'taxonomy-tipo-oferta-academica.php'] as $file) {
+    // El listado único está en inc/academic-cards.php; su salida se prueba en academic-cards-listing-test.php.
     $src = (string) file_get_contents($root . '/' . $file);
-    ac_check(preg_match("/get_template_part\(\s*'template-parts\/components\/academic-card'/", $src) === 1, "$file usa el componente");
-    ac_check(strpos($src, "'status'") !== false && strpos($src, 'Sin inscripciones abiertas') !== false && strpos($src, "esc_html_e('Próxima apertura'") === false, "$file pasa status y rotula el grupo");
+    ac_check(strpos($src, 'flacso_child_academic_listing(') !== false && strpos($src, 'components/academic-card') === false, "$file usa el listado compartido");
+    ac_check(strpos($src, 'Próxima apertura') === false, "$file no rotula un grupo como próxima apertura");
     ac_check(strpos($src, 'flacso-formacion-card__body') === false, "$file ya no repite el cuerpo de la tarjeta");
 }
 

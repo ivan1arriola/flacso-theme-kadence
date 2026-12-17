@@ -33,6 +33,10 @@ foreach (glob($root . '/assets/css/*.css') as $file) {
     if (basename($file) === 'preinscripcion-seminario.css') { continue; }
     sc_check(preg_match('/(?:^|[\s,}])\.flacso-(?:page-band|page-shell|btn|search|filter|filter__item|person)\s*[{,]/m', sc_read($file)) !== 1, basename($file) . ' no redefine un componente compartido');
 }
+sc_check(strpos($assets, "\$components[] = 'academic-card';") !== false, 'los listados cargan la hoja de la tarjeta académica');
+foreach (glob($root . '/assets/css/*.css') as $file) {
+    sc_check(strpos(sc_read($file), '.flacso-formacion-card') === false && strpos(sc_read($file), '.flacso-formacion-grid') === false, basename($file) . ' no redefine la tarjeta académica');
+}
 $controls = sc_read($root . '/assets/css/components/controls.css');
 sc_check(preg_match('/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(|!important|gradient\(/', $controls) === 0, 'controls.css usa solo la paleta, sin !important ni degradados');
 sc_check(preg_match('/\.flacso-filter__item\s*\{[^}]*min-height:\s*44px/', $controls) === 1, 'los filtros miden al menos 44 px de alto');
@@ -43,7 +47,7 @@ sc_check(preg_match('/idflacso_quienes_hero::before\s*\{[^}]*color-mix\(in srgb,
 sc_check(preg_match('/idflacso_quienes_hero::before\s*\{[^}]*display:\s*block/s', $about) === 1, 'la capa oscura de Quiénes somos tiene display: block (el clearfix de Kadence la deja en 0 x 0)');
 // Colores: paleta de Kadence en las hojas de las páginas públicas revisadas. La única excepción es --offer-accent, que llega desde PHP.
 $palette_only = ['style.css', 'oferta-academica/style.css'];
-foreach (['archive-docente', 'convenio', 'formacion-page', 'front-page', 'page-contacto', 'page-faq', 'seminarios-listado', 'seminarios-listado-current', 'seminarios-listado-polish', 'single-docente', 'single-post', 'site-chrome', 'sobre-nosotros', 'taxonomy-oferta', 'type-listing-cards'] as $sheet) {
+foreach (['archive-docente', 'convenio', 'formacion-page', 'front-page', 'page-contacto', 'page-faq', 'seminarios-listado', 'seminarios-listado-current', 'seminarios-listado-polish', 'single-docente', 'single-post', 'site-chrome', 'sobre-nosotros', 'taxonomy-oferta', 'components/academic-card'] as $sheet) {
     $palette_only[] = 'assets/css/' . $sheet . '.css';
 }
 foreach ($palette_only as $sheet) {
