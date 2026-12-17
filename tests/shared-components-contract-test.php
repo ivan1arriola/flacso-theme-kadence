@@ -40,6 +40,7 @@ sc_check(preg_match('/\.flacso-search > input:focus-visible\s*\{[^}]*outline:\s*
 
 $about = sc_read($root . '/assets/css/sobre-nosotros.css');
 sc_check(preg_match('/idflacso_quienes_hero::before\s*\{[^}]*color-mix\(in srgb, var\(--global-palette3\) (\d+)%/s', $about, $o) === 1 && (int) $o[1] >= 60, 'la foto de Quiénes somos lleva una capa oscura suficiente para el texto blanco');
+sc_check(preg_match('/idflacso_quienes_hero::before\s*\{[^}]*display:\s*block/s', $about) === 1, 'la capa oscura de Quiénes somos tiene display: block (el clearfix de Kadence la deja en 0 x 0)');
 // Colores: paleta de Kadence en las hojas de las páginas públicas revisadas. La única excepción es --offer-accent, que llega desde PHP.
 $palette_only = ['style.css', 'oferta-academica/style.css'];
 foreach (['archive-docente', 'convenio', 'formacion-page', 'front-page', 'page-contacto', 'page-faq', 'seminarios-listado', 'seminarios-listado-current', 'seminarios-listado-polish', 'single-docente', 'single-post', 'site-chrome', 'sobre-nosotros', 'taxonomy-oferta', 'type-listing-cards'] as $sheet) {

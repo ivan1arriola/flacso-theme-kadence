@@ -11,6 +11,7 @@
 }
 .page-id-13649 .kb-row-layout-idflacso_quienes_hero::before {
   content: "";
+  display: block; /* Kadence le pone display: table (clearfix) y el pseudoelemento mide 0 x 0. */
   position: absolute;
   inset: 0;
   background: color-mix(in srgb, var(--global-palette3) 72%, transparent);
