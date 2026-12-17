@@ -9,7 +9,9 @@ $js = file_get_contents($root . '/assets/js/page-faq.js');
 
 $checks = [
     [$template, "FLACSO_Preguntas_Frecuentes::render", 'La plantilla debe delegar el contenido al plugin.'],
-    [$template, "'nivel_titulo' => 'h1'", 'La página debe tener un encabezado principal.'],
+    [$template, "get_template_part('template-parts/components/page-header'", 'La página utiliza el encabezado compartido.'],
+    [$template, "'mostrar_encabezado' => false", 'Las preguntas no duplican el encabezado de página.'],
+    [$template, "'nivel_titulo' => 'h1'", 'Las preguntas conservan el nivel h2 debajo del encabezado principal.'],
     [$functions, "'page-preguntas-frecuentes.php'       => 'page-faq'", 'Los assets FAQ deben cargarse sólo en su plantilla.'],
     [$css, '.flacso-faq__grid', 'Falta la cuadrícula visual de preguntas.'],
     [$js, 'IntersectionObserver', 'Falta la mejora progresiva de animación.'],

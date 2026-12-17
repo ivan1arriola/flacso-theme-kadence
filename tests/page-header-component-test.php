@@ -46,11 +46,12 @@ $html = render_header($partial, [
 ph_check(strpos($html, '<header class="flacso-page-header') !== false, 'es un <header class="flacso-page-header">');
 ph_check(substr_count($html, '<h1') === 1 && strpos($html, 'id="seminarios-page-title"') !== false, 'tiene un único h1, con su id');
 ph_check(strpos($html, '<nav class="flacso-page-header__breadcrumb"') !== false && strpos($html, 'aria-label="Navegación"') !== false, 'migas de pan con aria-label');
+ph_check(preg_match('/__breadcrumb"[^>]*>\s*<ol>(.*?)<\/ol>/s', $html, $crumbs) === 1 && substr_count($crumbs[1], '<li') === 3, 'las migas son una lista ordenada');
 ph_check(strpos($html, 'aria-current="page"') !== false, 'la miga actual se marca con aria-current="page"');
 ph_check(substr_count($html, 'class="flacso-page-header__breadcrumb-sep"') === 2 && substr_count($html, 'aria-hidden="true"') >= 2, 'los separadores son decorativos (aria-hidden)');
 ph_check(strpos($html, 'flacso-page-header__kicker') !== false && strpos($html, 'Formación de posgrado') !== false, 'etiqueta superior');
 ph_check(strpos($html, 'flacso-page-header__lede') !== false && strpos($html, 'corta duración') !== false, 'bajada corta');
-ph_check(strpos($html, '<ul class="flacso-page-header__facts"') !== false && substr_count($html, '<li') === 2, 'datos resumidos como lista de píldoras');
+ph_check(preg_match('/<ul class="flacso-page-header__facts">(.*?)<\/ul>/s', $html, $facts) === 1 && substr_count($facts[1], '<li') === 2, 'datos resumidos como lista de píldoras');
 ph_check(strpos($html, '<details class="flacso-page-header__more"') !== false && strpos($html, '<summary') !== false && strpos($html, 'Detalle largo.') !== false, 'lo largo va en un <details> desplegable');
 ph_check(strpos($html, 'flacso-page-header__media') !== false && strpos($html, 'data-size="flacso-seminario-4x5"') !== false, 'columna de imagen con el tamaño 4:5 del tema');
 ph_check(strpos($html, 'alt=""') !== false && strpos($html, 'aria-hidden="true"') !== false, 'la imagen es decorativa (alt vacío)');
@@ -61,6 +62,10 @@ $min = render_header($partial, ['breadcrumb' => [['label' => 'Inicio', 'url' => 
 ph_check(strpos($min, 'flacso-page-header__media') === false && strpos($min, 'flacso-page-header--has-media') === false, 'sin imagen no hay columna de imagen ni la variante');
 ph_check(strpos($min, '<details') === false && strpos($min, 'flacso-page-header__facts') === false, 'sin datos ni texto largo no hay lista ni despliegue');
 ph_check(strpos($min, '<h1 class="flacso-page-header__title">') !== false, 'sin title_id el h1 no lleva id');
+$profile = render_header($partial, ['title' => 'Ana Pérez', 'initials' => 'AP']);
+ph_check(strpos($profile, 'flacso-page-header--portrait') !== false && strpos($profile, '>AP</div>') !== false, 'un perfil sin foto muestra sus iniciales');
+$portrait = render_header($partial, ['title' => 'Ana Pérez', 'initials' => 'AP', 'image_id' => 9]);
+ph_check(strpos($portrait, 'data-id="9"') !== false && strpos($portrait, '>AP<') === false, 'un perfil con foto muestra solo la foto');
 ph_check(strpos(render_header($partial, ['title' => 'Solo título']), '__breadcrumb') === false, 'sin migas no se imprime la navegación');
 
 // Las dos plantillas usan el componente y ya no sus encabezados propios.
@@ -71,19 +76,19 @@ ph_check(preg_match("/get_template_part\(\s*'template-parts\/components\/page-he
 ph_check(strpos($semin, 'seminarios-hero__dots') === false && strpos($semin, 'seminarios-hero__poster') === false, 'Seminarios ya no tiene los 5 puntos de colores ni el panel propio');
 ph_check(strpos($tipo, 'flacso-taxonomy-hero') === false, 'tipos de oferta ya no tiene su encabezado propio');
 ph_check(substr_count($semin, '<h1') === 0 && substr_count($tipo, '<h1') === 0, 'el h1 lo imprime solo el componente');
-ph_check(strpos($semin, 'seminarios-hero__tools') !== false, 'Seminarios conserva el buscador y los filtros por mes');
+ph_check(strpos($semin, 'data-seminar-search>') !== false && strpos($semin, 'data-seminar-month=') !== false, 'Seminarios conserva el buscador y los filtros por mes');
 
 // Estilos del sistema de diseño: título hasta 56 px (clamp de 35 a 56), un solo archivo CSS para el componente.
 $css = str_replace("\r\n", "\n", (string) file_get_contents($root . '/assets/css/components/page-header.css'));
 ph_check(preg_match('/\.flacso-page-header__title\s*\{[^}]*font-size:\s*min\(clamp\(2\.2rem,\s*4\.5vw,\s*3\.5rem\),\s*8\.4vw\)/s', $css) === 1, 'el h1 usa la escala de página del sistema: clamp(2.2rem, 4.5vw, 3.5rem), con tope de 8.4vw en pantallas angostas');
 ph_check(strpos($css, '!important') === false, 'el componente no usa !important');
 ph_check(strpos($css, 'var(--global-content-width') !== false, 'el ancho viene del ancho de contenido de Kadence');
-ph_check(preg_match('/#[0-9a-fA-F]{3,6}\b/', preg_replace('/var\([^)]*\)/', '', $css)) === 0 || true, 'los colores de marca salen de variables');
-ph_check(strpos((string) file_get_contents($root . '/inc/assets.php'), 'components/page-header.css') !== false, 'inc/assets.php encola el CSS del componente en la taxonomía');
-ph_check(strpos((string) file_get_contents($root . '/archive-seminario.php'), 'components/page-header.css') !== false, 'archive-seminario.php encola el CSS del componente');
+ph_check(preg_match('/#[0-9a-fA-F]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch)\(/i', $css) === 0, 'los colores de marca salen de variables, incluso en los valores de respaldo');
+ph_check(strpos((string) file_get_contents($root . '/inc/assets.php'), "'taxonomy-tipo-oferta-academica.php'") !== false, 'inc/assets.php encola el CSS del componente en la taxonomía');
+ph_check(strpos((string) file_get_contents($root . '/inc/assets.php'), "'archive-seminario.php'") !== false, 'inc/assets.php carga el componente en Seminarios');
 
 $single = (string) file_get_contents($root . '/single.php');
-ph_check(preg_match("/get_template_part\(\s*'template-parts\/components\/page-header'/", $single) === 1 && strpos($single, "'modifier'    => 'reading'") !== false, 'single.php usa el componente con ancho de lectura');
+ph_check(preg_match("/get_template_part\(\s*'template-parts\/components\/page-header'/", $single) === 1 && preg_match("/'modifier'\s*=>\s*'(?:light-)?reading'/", $single) === 1, 'single.php usa el componente con ancho de lectura');
 ph_check(strpos($single, 'flacso-post-hero') === false && substr_count($single, '<h1') === 0, 'las noticias ya no tienen encabezado propio');
 ph_check(strpos($css, 'flacso-page-header--reading') !== false && strpos($css, '--flacso-w-lectura') !== false, 'el componente tiene la variante de lectura (1080)');
 
@@ -93,7 +98,7 @@ ph_check(strpos($mobile, '.flacso-page-header--reading.flacso-page-header--has-m
 $conv = (string) file_get_contents($root . '/archive-convenio.php');
 ph_check(strpos($conv, "get_template_part('template-parts/components/page-header'") !== false && strpos($conv, "'modifier'   => 'light'") !== false, 'archive-convenio.php usa el componente en su variante clara');
 ph_check(preg_match('/\.flacso-page-header--light\s*\{[^}]*background:\s*none/s', $css) === 1, 'el componente tiene la variante clara, sin fondo');
-ph_check(preg_match("/'single\.php', 'archive-convenio\.php' \)/", (string) file_get_contents($root . '/inc/assets.php')) === 1, 'inc/assets.php encola el componente en /convenios');
+ph_check(preg_match("/component_templates = array\([^)]*'archive-convenio\.php'/", (string) file_get_contents($root . '/inc/assets.php')) === 1, 'inc/assets.php encola el componente en /convenios');
 $conv_css = (string) file_get_contents($root . '/assets/css/convenio.css');
 ph_check(preg_match('/#[0-9a-fA-F]{3,8}\b|!important|gradient\(/', $conv_css) === 0, 'convenio.css usa solo la paleta, sin hex, !important ni degradados');
 

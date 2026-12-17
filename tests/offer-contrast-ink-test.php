@@ -47,8 +47,8 @@ for ($r = 0; $r <= 255; $r += 15) {
     }
 }
 
-check_contrast_ink(strpos($template, '$offer_ink = flacso_child_contrast_ink($offer_color);') !== false, 'la plantilla elige la letra con el helper WCAG');
-check_contrast_ink(substr_count($template, 'esc_attr($offer_ink)') === 2, 'botones del encabezado y del formulario usan la misma letra');
+check_contrast_ink(strpos($template, 'flacso_child_contrast_ink($offer_color)') !== false, 'la plantilla elige el tratamiento de la insignia con el helper WCAG');
+check_contrast_ink(strpos($template, '--offer-badge-surface:%s') !== false && strpos($template, '--oa-brand-contrast:%s') === false, 'la excepción de acento se limita a la insignia');
 check_contrast_ink(strpos($template, "'#082b60' : '#ffffff'") === false && strpos($template, "'#ffffff' : '#082b60'") === false, 'sin la elección anterior con azul marino');
 
 echo "OK offer contrast ink\n";

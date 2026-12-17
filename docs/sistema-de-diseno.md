@@ -87,7 +87,7 @@ Medido el 22/11/2026, `/formacion/` descargaba 67,7 MB de imágenes de tarjetas 
 
 - **Tamaños:** `flacso-card` (480×600) y los 4:5 del tema (`flacso-oferta-4x5` y `flacso-seminario-4x5`, 800×1000), registrados en `inc/media.php`.
 - **Nunca el original:** el filtro `image_downsize` (`flacso_child_image_downsize_fallback`) entrega el mayor tamaño reducido que exista cuando falta el del tema (imágenes subidas antes de que se registraran). Una plantilla nueva de listado usa `flacso_child_card_image_html()`, que agrega `srcset`, `sizes`, `loading="lazy"` y `decoding="async"`.
-- **`sizes` según el ancho real de la tarjeta**, medido en producción: 154–159 px a 412 px, 346 px a 768 px, 307 px a 1024 px y 392 px a 1280 px, es decir `(max-width: 600px) 40vw, (max-width: 900px) 46vw, (max-width: 1100px) 31vw, 400px`. Con un `sizes` mayor, un teléfono retina descarga la variante de 800 px (1,2 MB).
+- **`sizes` según el ancho real de la tarjeta**, definido una sola vez en `template-parts/components/academic-card.php`: el afiche ocupa el 40 % de la tarjeta con un tope de 230 px, es decir `(max-width: 720px) 40vw, 230px`. Con un `sizes` mayor, un teléfono retina descarga la variante de 800 px (1,2 MB).
 - **WebP acotado (`inc/webp-cards.php`):** se genera un `.webp` (calidad 82) junto al PNG o JPEG de los tamaños `-480x600` y `-800x1000`, y se sirve solo en las tarjetas; si no existe, se sirve el PNG. **No usar el filtro global `image_editor_output_format`:** convertiría todas las imágenes del sitio, incluida la de las vistas previas de enlaces (`og_meta_size`). Se genera al subir y se borra con el adjunto.
 - Una imagen de listado nueva en otro tamaño no recibe WebP: hay que sumar su tamaño a `FLACSO_CHILD_WEBP_CARD_SIZES` y sus pruebas.
 

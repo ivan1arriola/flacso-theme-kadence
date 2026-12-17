@@ -250,7 +250,7 @@ function flacso_home_news_card($post, string $variant, bool $is_pinned = false):
     $meta = '<p class="news-meta">' . ($category !== '' ? esc_html($category) . ' · ' : '')
         . '<time datetime="' . esc_attr(get_the_date('c', $id)) . '">' . esc_html(get_the_date('j M Y', $id)) . '</time></p>';
     $heading = '<h3><a href="' . esc_url($url) . '">' . esc_html($title) . '</a></h3>';
-    $link = '<a class="text-link" href="' . esc_url($url) . '">' . esc_html__('Leer noticia', 'flacso-uruguay') . ' <span aria-hidden="true">↗</span></a>';
+    $link = '<a class="text-link" href="' . esc_url($url) . '">' . esc_html__('Leer noticia', 'flacso-uruguay') . '</a>';
     if ($is_feature) {
         $pin = $is_pinned ? '<p class="pin-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3 7 7-4 1-4 5-2-2-6 6M4 13l7-7 1-4"/></svg> ' . esc_html__('NOTICIA FIJADA', 'flacso-uruguay') . '</p>' : '';
         echo '<article class="news-card feature' . ($variant === 'secondary' ? ' secondary' : '') . $visual_class . '">' . $poster . '<div>' . $pin . $meta . $heading . $link . '</div></article>';

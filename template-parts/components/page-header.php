@@ -2,7 +2,7 @@
 /**
  * Encabezado de página compartido (componente C1): migas, etiqueta, título, bajada, datos, texto largo desplegable e imagen.
  *
- * Args: breadcrumb [[label,url?]], kicker, title, title_id, lede, facts[], more_label, more_html, image_id, image_size, image_sizes, modifier (p. ej. reading).
+ * Args: breadcrumb [[label,url?]], kicker, title, title_id, lede, facts[], more_label, more_html, image_id, image_size, image_sizes, modifier (p. ej. light), initials (perfil: retrato, o estas iniciales si no hay foto).
  *
  * @package kadence-child-flacso
  */
@@ -17,12 +17,15 @@ $facts  = isset( $args['facts'] ) && is_array( $args['facts'] ) ? $args['facts']
 $image  = (int) ( $args['image_id'] ?? 0 );
 $more   = (string) ( $args['more_html'] ?? '' );
 $last   = count( $crumbs ) - 1;
+$initials = (string) ( $args['initials'] ?? '' );
 ?>
-<header class="flacso-page-header<?php echo $image ? ' flacso-page-header--has-media' : ''; ?><?php echo ! empty( $args['modifier'] ) ? ' flacso-page-header--' . esc_attr( $args['modifier'] ) : ''; ?>">
+<header class="flacso-page-header<?php echo $image || '' !== $initials ? ' flacso-page-header--has-media' : ''; ?><?php echo '' !== $initials ? ' flacso-page-header--portrait' : ''; ?><?php echo ! empty( $args['modifier'] ) ? ' flacso-page-header--' . esc_attr( $args['modifier'] ) : ''; ?>">
 	<div class="flacso-page-header__body">
 		<?php if ( $crumbs ) : ?>
 			<nav class="flacso-page-header__breadcrumb" aria-label="<?php esc_attr_e( 'Navegación', 'flacso-uruguay' ); ?>">
+				<ol>
 				<?php foreach ( $crumbs as $i => $crumb ) : ?>
+					<li>
 					<?php if ( $i === $last || empty( $crumb['url'] ) ) : ?>
 						<span<?php echo $i === $last ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $crumb['label'] ); ?></span>
 					<?php else : ?>
@@ -31,7 +34,9 @@ $last   = count( $crumbs ) - 1;
 					<?php if ( $i < $last ) : ?>
 						<span class="flacso-page-header__breadcrumb-sep" aria-hidden="true">/</span>
 					<?php endif; ?>
+					</li>
 				<?php endforeach; ?>
+				</ol>
 			</nav>
 		<?php endif; ?>
 
@@ -79,5 +84,7 @@ $last   = count( $crumbs ) - 1;
 			);
 			?>
 		</div>
+	<?php elseif ( '' !== $initials ) : ?>
+		<div class="flacso-page-header__media flacso-page-header__initials" aria-hidden="true"><?php echo esc_html( $initials ); ?></div>
 	<?php endif; ?>
 </header>

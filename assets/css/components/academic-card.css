@@ -1,0 +1,82 @@
+/* Tarjeta académica: Formación, listados por tipo y Seminarios. Una sola composición: afiche 4:5 a la izquierda, datos a la derecha.
+   Colores de la paleta de Kadence; la única excepción es --offer-accent, que llega desde PHP. */
+.flacso-formacion-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+details > .flacso-formacion-grid { padding: 1rem; }
+
+.flacso-formacion-card {
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, min(40%, 230px)) minmax(0, 1fr);
+	height: 100%;
+	overflow: hidden;
+	border: 1px solid var(--global-palette6);
+	border-radius: var(--flacso-radius-md);
+	background: var(--global-palette9);
+	color: var(--global-palette4);
+	text-decoration: none;
+	transition: border-color .2s ease;
+}
+.flacso-formacion-card:hover { border-color: var(--global-palette1); color: var(--global-palette4); }
+.flacso-formacion-card:focus-visible { outline: 3px solid var(--global-palette1); outline-offset: 3px; }
+
+/* 4:5 como mínimo; si el texto es más alto, la foto acompaña la altura de la tarjeta. */
+.flacso-formacion-card__media {
+	position: relative;
+	border-top: 4px solid var(--offer-accent, var(--global-palette1));
+	background: var(--global-palette7);
+}
+.flacso-formacion-card__media::before { content: ""; display: block; aspect-ratio: 4 / 5; }
+.flacso-formacion-card__media > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.flacso-formacion-card__placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--global-palette1); font-size: 2.75rem; }
+
+.flacso-formacion-card__body { display: flex; flex-direction: column; min-width: 0; padding: 1.25rem; }
+.flacso-formacion-card__title { margin: 0 0 .5rem; color: var(--global-palette1); font-size: 1.25rem; font-weight: 700; line-height: 1.25; overflow-wrap: break-word; }
+.flacso-formacion-card:hover .flacso-formacion-card__title { text-decoration: underline; text-underline-offset: .2em; }
+.flacso-formacion-card__excerpt { display: -webkit-box; margin: 0 0 1rem; overflow: hidden; color: var(--global-palette5); font-size: .9375rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.flacso-formacion-card__meta { display: grid; gap: .35rem; margin: 0 0 1rem; font-size: .9375rem; line-height: 1.4; }
+.flacso-formacion-card__meta-item { display: flex; gap: .5rem; }
+.flacso-formacion-card__meta-item > .bi { flex: none; color: var(--global-palette1); line-height: inherit; }
+
+.flacso-formacion-card__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: .5rem 1rem;
+	margin-top: auto;
+	padding-top: .75rem;
+	border-top: 1px solid var(--global-palette7);
+	font-size: .875rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+.flacso-formacion-card__status { display: inline-flex; align-items: center; gap: .4rem; color: var(--global-palette5); }
+.flacso-formacion-card__status.is-open { color: var(--global-palette11); }
+/* El color de la oferta subraya; el texto queda en azul porque hay acentos demasiado claros para leerse. */
+.flacso-formacion-card__action {
+	color: var(--global-palette1);
+	text-decoration: underline;
+	text-decoration-color: var(--offer-accent, var(--global-palette1));
+	text-decoration-thickness: 2px;
+	text-underline-offset: .3em;
+}
+
+@media (max-width: 1024px) {
+	.flacso-formacion-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+@media (max-width: 720px) {
+	details > .flacso-formacion-grid { padding: .65rem; }
+	.flacso-formacion-card__body { padding: .875rem; }
+	.flacso-formacion-card__title { font-size: 1.0625rem; }
+	.flacso-formacion-card__excerpt { display: none; }
+	.flacso-formacion-card__meta { margin-bottom: .75rem; font-size: .875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.flacso-formacion-card { transition: none; }
+}

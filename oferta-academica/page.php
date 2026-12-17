@@ -24,7 +24,7 @@ if (empty($context)) {
 
 $post_id       = (int) $context['offer_id'];
 $offer_code    = function_exists('flacso_tracking_offer_code') ? flacso_tracking_offer_code($post_id) : '';
-$offer_cta_attrs = static function (string $placement) use ($offer_code): string {
+$offer_cta_attrs = static function (string $placement) use ($offer_code, $post_id): string {
     return ' data-flacso-preinscription-cta="1" data-flacso-offer-code="' . esc_attr($offer_code) . '" data-flacso-offer-type="oferta" data-flacso-offer-name="' . esc_attr(get_the_title($post_id)) . '" data-flacso-cta-placement="' . esc_attr($placement) . '"';
 };
 $title         = (string) $context['title'];
@@ -46,14 +46,13 @@ if (preg_match($prefix_pattern, $title, $matches)) {
 
 // Color principal de la oferta académica.
 // Si no hay un color válido configurado, se usa el azul institucional FLACSO.
-$offer_color_fallback = '#0a3470';
 $offer_color_candidates = [
     $academic['color_principal'] ?? '',
     $academic['colores_presentacion']['principal'] ?? '',
     $context['color_principal'] ?? '',
 ];
 
-$offer_color = $offer_color_fallback;
+$offer_color = '';
 foreach ($offer_color_candidates as $candidate) {
     if (!is_string($candidate)) {
         continue;
@@ -66,47 +65,16 @@ foreach ($offer_color_candidates as $candidate) {
     }
 }
 
-$offer_r = hexdec(substr($offer_color, 1, 2));
-$offer_g = hexdec(substr($offer_color, 3, 2));
-$offer_b = hexdec(substr($offer_color, 5, 2));
-
-$offer_dark = sprintf(
-    '#%02x%02x%02x',
-    max(0, min(255, (int) round($offer_r * 0.68))),
-    max(0, min(255, (int) round($offer_g * 0.68))),
-    max(0, min(255, (int) round($offer_b * 0.68)))
-);
-
-$offer_deep = sprintf(
-    '#%02x%02x%02x',
-    max(0, min(255, (int) round($offer_r * 0.42))),
-    max(0, min(255, (int) round($offer_g * 0.42))),
-    max(0, min(255, (int) round($offer_b * 0.42)))
-);
-
-$offer_light = sprintf(
-    '#%02x%02x%02x',
-    max(0, min(255, (int) round($offer_r + (255 - $offer_r) * 0.82))),
-    max(0, min(255, (int) round($offer_g + (255 - $offer_g) * 0.82))),
-    max(0, min(255, (int) round($offer_b + (255 - $offer_b) * 0.82)))
-);
-
-// Texto sobre el color de la Oferta (botones, etiquetas, encabezado del formulario):
-// blanco o negro, el de mayor contraste WCAG 2, que siempre cumple AA.
-$offer_ink = flacso_child_contrast_ink($offer_color);
-
-$offer_style_vars = sprintf(
-    '--oa-brand:%s;--oa-brand-rgb:%d,%d,%d;--oa-brand-dark:%s;--oa-brand-deep:%s;--oa-brand-light:%s;--oa-brand-contrast:%s;--oa-hero-brand-ink:%s;',
-    esc_attr($offer_color),
-    $offer_r,
-    $offer_g,
-    $offer_b,
-    esc_attr($offer_dark),
-    esc_attr($offer_deep),
-    esc_attr($offer_light),
-    esc_attr($offer_ink),
-    esc_attr($offer_ink)
-);
+$offer_style_vars = '';
+if ('' !== $offer_color) {
+    $use_light_ink = '#ffffff' === flacso_child_contrast_ink($offer_color);
+    $offer_style_vars = sprintf(
+        '--offer-accent:%s;--offer-badge-surface:%s;--oa-hero-brand-ink:%s;',
+        $offer_color,
+        $use_light_ink ? 'var(--offer-accent)' : 'color-mix(in srgb, var(--offer-accent) 28%, var(--global-palette9))',
+        $use_light_ink ? 'var(--global-palette9)' : 'var(--global-palette3)'
+    );
+}
 
 $raw_content           = get_post_field('post_content', $post_id);
 $filtered_main_content = trim((string) apply_filters('the_content', $raw_content));
@@ -544,7 +512,7 @@ $main_content_cards = $build_main_content_cards($main_content_html);
                                                 <?php if ($inscripciones_abiertas) : ?>
                                                     <span class="badge-open"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i><?php esc_html_e('Inscripciones abiertas', 'flacso-uruguay'); ?></span>
                                                 <?php else : ?>
-                                                    <span class="badge-open" style="background:#edf2f8;color:#173968;border-color:#d5e0ed;"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i><?php esc_html_e('Planificada', 'flacso-uruguay'); ?></span>
+                                                    <span class="badge-open badge-open--planned"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i><?php esc_html_e('Planificada', 'flacso-uruguay'); ?></span>
                                                 <?php endif; ?>
                                             </div>
 
@@ -833,7 +801,6 @@ $main_content_cards = $build_main_content_cards($main_content_html);
                         <?php if ($has_preinscription_cta) : ?>
                             <a class="flacso-mobile-actions__register" href="<?php echo esc_url($preinscripcion_url); ?>"<?php echo $offer_cta_attrs('flotante'); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
                                 <?php esc_html_e('Preinscribirme', 'flacso-uruguay'); ?>
-                                <span aria-hidden="true">→</span>
                             </a>
                         <?php endif; ?>
                     </nav>

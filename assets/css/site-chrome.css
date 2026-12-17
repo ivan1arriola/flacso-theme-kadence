@@ -1,9 +1,9 @@
 :root {
-    --flacso-chrome-blue: var(--global-palette1, #163970);
-    --flacso-chrome-navy: var(--global-palette3, #0d203e);
-    --flacso-chrome-yellow: var(--global-palette2, #fed222);
-    --flacso-chrome-line: var(--global-gray-400, #dce3ec);
-    --flacso-chrome-muted: var(--global-palette5, #6f7b8e);
+    --flacso-chrome-blue: var(--global-palette1);
+    --flacso-chrome-navy: var(--global-palette3);
+    --flacso-chrome-yellow: var(--global-palette2);
+    --flacso-chrome-line: var(--global-palette6);
+    --flacso-chrome-muted: var(--global-palette5);
     --flacso-chrome-width: var(--global-content-width, 1180px);
     --flacso-content-inset: 40px; /* Margen total, compartido por cabecera, portada y pie. */
 }
@@ -28,9 +28,9 @@
     z-index: 100000;
     top: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid rgba(211, 220, 232, 0.86);
-    box-shadow: 0 8px 30px rgba(13, 32, 62, 0.04);
+    background: color-mix(in srgb, var(--global-palette9) 96%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--global-palette6) 86%, transparent);
+    box-shadow: 0 8px 30px color-mix(in srgb, var(--global-palette3) 4%, transparent);
     backdrop-filter: blur(14px);
     overflow: visible !important;
     isolation: isolate;
@@ -50,7 +50,7 @@
 
 .flacso-topbar {
     background: var(--flacso-chrome-navy);
-    color: #dce8fa;
+    color: var(--global-palette6);
     font-size: 0.78rem;
 }
 
@@ -81,7 +81,7 @@
 }
 
 .flacso-topbar a {
-    color: #edf5ff;
+    color: var(--global-palette6);
     font-weight: 650;
     text-decoration: none;
 }
@@ -156,7 +156,7 @@
     display: flex;
     min-height: 84px;
     align-items: center;
-    color: #28344a;
+    color: var(--global-palette4);
     font-size: 0.92rem;
     font-weight: 720;
     line-height: 1.2;
@@ -224,8 +224,8 @@
     padding: 0.65rem;
     border: 1px solid var(--flacso-chrome-line);
     border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 20px 55px rgba(13, 32, 62, 0.15);
+    background: var(--global-palette9);
+    box-shadow: 0 20px 55px color-mix(in srgb, var(--global-palette3) 15%, transparent);
     opacity: 0;
     transform: translateY(8px);
     transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
@@ -252,7 +252,7 @@
     display: block;
     padding: 0.72rem 0.85rem;
     border-radius: 10px;
-    color: #344056;
+    color: var(--global-palette4);
     font-size: 0.88rem;
     font-weight: 650;
     text-decoration: none;
@@ -260,7 +260,7 @@
 
 .flacso-navbar__menu .sub-menu a:hover,
 .flacso-navbar__menu .sub-menu a:focus-visible {
-    background: #f4f7fb;
+    background: var(--global-palette7);
     color: var(--flacso-chrome-blue);
 }
 
@@ -273,7 +273,7 @@
 .flacso-navbar__menu .sub-menu a[aria-current="page"] {
     position: relative;
     padding-left: 1rem;
-    background: #eef4fb;
+    background: var(--global-palette7);
     color: var(--flacso-chrome-blue);
     font-weight: 800;
 }
@@ -317,7 +317,7 @@
     place-items: center;
     border: 1px solid var(--flacso-chrome-line);
     border-radius: 50%;
-    background: #fff;
+    background: var(--global-palette9);
     color: var(--flacso-chrome-blue);
     cursor: pointer;
 }
@@ -329,7 +329,7 @@
 .flacso-navbar__menu-button:focus,
 .flacso-navbar__menu-button:active {
     border-color: var(--flacso-chrome-blue);
-    background: #f1f5fa;
+    background: var(--global-palette7);
     color: var(--flacso-chrome-blue);
     box-shadow: none;
 }
@@ -359,7 +359,7 @@
     border-radius: 999px;
     background: var(--global-palette2, var(--flacso-chrome-yellow));
     color: var(--global-palette3, var(--flacso-chrome-navy));
-    box-shadow: 0 10px 24px rgba(9, 25, 49, 0.16);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--global-palette3) 16%, transparent);
     font-size: 0.88rem;
     font-weight: 800;
     text-decoration: none;
@@ -410,7 +410,7 @@
     position: relative;
     z-index: 100002;
     border-top: 1px solid var(--flacso-chrome-line);
-    background: #fff;
+    background: var(--global-palette9);
 }
 
 .flacso-header-search[hidden] {
@@ -433,7 +433,7 @@
     border: 0;
     background: transparent;
     box-shadow: none;
-    color: #172033;
+    color: var(--global-palette4);
     font-size: 1rem;
 }
 
@@ -454,7 +454,7 @@
     border: 0;
     border-radius: 999px;
     background: var(--flacso-chrome-blue);
-    color: #fff;
+    color: var(--global-palette9);
     font-weight: 750;
 }
 
@@ -462,7 +462,7 @@
 .flacso-header-search__form button:focus,
 .flacso-header-search__form button:active {
     background: var(--flacso-chrome-navy);
-    color: #fff;
+    color: var(--global-palette9);
     box-shadow: none;
 }
 
@@ -474,10 +474,8 @@
 /* Footer */
 .flacso-footer {
     position: relative;
-    background:
-        radial-gradient(circle at 92% 8%, rgba(254, 210, 34, 0.07), transparent 24rem),
-        var(--flacso-chrome-navy);
-    color: #c2cee0;
+    background: var(--flacso-chrome-navy);
+    color: var(--global-palette6);
 }
 
 .flacso-footer__grid {
@@ -489,7 +487,7 @@
 
 .flacso-footer__brand {
     display: inline-flex;
-    color: #fff;
+    color: var(--global-palette9);
     font-size: 1.25rem;
     text-decoration: none;
 }
@@ -505,13 +503,13 @@
 .flacso-footer__identity > p {
     max-width: 350px;
     margin: 1.25rem 0;
-    color: #c2cee0;
+    color: var(--global-palette6);
     font-size: 0.92rem;
 }
 
 .flacso-footer h2 {
     margin: 0 0 1.15rem;
-    color: #fff;
+    color: var(--global-palette9);
     font-size: 1rem;
     font-weight: 800;
     letter-spacing: 0.01em;
@@ -528,7 +526,7 @@
 
 .flacso-footer__menu a,
 .flacso-footer__contact a {
-    color: #c2cee0;
+    color: var(--global-palette6);
     font-size: 0.89rem;
     text-decoration: none;
 }
@@ -541,7 +539,7 @@
 }
 
 .flacso-footer__contact {
-    color: #9fb0c8;
+    color: var(--global-palette6);
     font-size: 0.84rem;
 }
 
@@ -551,8 +549,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    color: #93a5bd;
+    border-top: 1px solid color-mix(in srgb, var(--global-palette9) 10%, transparent);
+    color: var(--global-palette6);
     font-size: 0.79rem;
 }
 
@@ -567,7 +565,7 @@
 }
 
 .flacso-footer__bottom a {
-    color: #b6c4d7;
+    color: var(--global-palette6);
     text-decoration: none;
 }
 
@@ -608,8 +606,8 @@
         padding: 0 1.15rem 1.5rem;
         overflow-y: auto;
         border-left: 1px solid var(--flacso-chrome-line);
-        background: #fff;
-        box-shadow: -24px 0 60px rgba(13, 32, 62, 0.24);
+        background: var(--global-palette9);
+        box-shadow: -24px 0 60px color-mix(in srgb, var(--global-palette3) 24%, transparent);
         opacity: 1;
         transform: translateX(105%);
         transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
@@ -633,7 +631,7 @@
         padding: 0;
         border: 0;
         border-bottom: 1px solid var(--flacso-chrome-line);
-        background: #fff;
+        background: var(--global-palette9);
         color: var(--flacso-chrome-navy);
         font-size: 1rem;
         font-weight: 800;
@@ -656,7 +654,7 @@
         inset: 0;
         display: block;
         border: 0;
-        background: rgba(7, 20, 43, 0.58);
+        background: color-mix(in srgb, var(--global-palette3) 58%, transparent);
         opacity: 0;
         cursor: pointer;
         transition: opacity 0.2s ease, visibility 0.2s;
@@ -677,7 +675,7 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr) 46px;
         align-items: center;
-        border-bottom: 1px solid #edf1f6;
+        border-bottom: 1px solid var(--global-palette6);
     }
 
     .flacso-navbar__menu > li > a {
@@ -700,7 +698,7 @@
         place-items: center;
         border: 0;
         border-radius: 50%;
-        background: #f1f5fa;
+        background: var(--global-palette7);
         color: var(--flacso-chrome-blue);
         cursor: pointer;
     }
@@ -881,7 +879,7 @@
     .flacso-navbar__navigation {
         width: min(420px, calc(100vw - 24px));
         padding: env(safe-area-inset-top, 0px) 1rem 1.5rem;
-        background: #fbfcfe;
+        background: var(--global-palette8);
     }
 
     /* Dos clases: la regla global `body:not(.wp-admin) :where(button)` (min-height 44px hasta 782px) pesa (0,1,1). */
@@ -889,7 +887,7 @@
         min-height: 72px;
         height: auto;
         padding: 0.9rem 0.6rem;
-        background: rgba(251, 252, 254, 0.98);
+        background: color-mix(in srgb, var(--global-palette8) 98%, transparent);
         font-size: 1.05rem;
         letter-spacing: -0.01em;
     }
@@ -899,7 +897,7 @@
     .flacso-navbar__drawer-close:hover,
     .flacso-navbar__drawer-close:focus,
     .flacso-navbar__drawer-close:active {
-        background: rgba(251, 252, 254, 0.98);
+        background: color-mix(in srgb, var(--global-palette8) 98%, transparent);
         color: var(--flacso-chrome-navy);
         box-shadow: none;
     }
@@ -931,14 +929,14 @@
         grid-template-columns: minmax(0, 1fr) 44px;
         border: 1px solid transparent;
         border-radius: 14px;
-        background: #fff;
+        background: var(--global-palette9);
         transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .flacso-navbar__menu > li > a {
         min-height: 56px;
         padding: 0.75rem 0.35rem 0.75rem 0.9rem;
-        color: #263349;
+        color: var(--global-palette4);
         font-size: 0.98rem;
         font-weight: 760;
         line-height: 1.25;
@@ -950,35 +948,35 @@
 
     .flacso-navbar__menu > li:hover,
     .flacso-navbar__menu > li:focus-within {
-        border-color: #e4e9f1;
+        border-color: var(--global-palette6);
     }
 
     .flacso-navbar__menu > .menu-item-has-children.is-submenu-open {
-        border-color: #dce4ef;
-        background: #f6f8fb;
-        box-shadow: 0 8px 22px rgba(13, 32, 62, 0.06);
+        border-color: var(--global-palette6);
+        background: var(--global-palette8);
+        box-shadow: 0 8px 22px color-mix(in srgb, var(--global-palette3) 6%, transparent);
     }
 
     .flacso-navbar__menu > .current-menu-item,
     .flacso-navbar__menu > .current-menu-ancestor {
-        border-color: #d9e3f0;
+        border-color: var(--global-palette6);
     }
 
     .flacso-navbar__submenu-toggle {
         width: 36px;
         height: 36px;
         margin-right: 0.35rem;
-        border: 1px solid #e1e7ef;
+        border: 1px solid var(--global-palette6);
         border-radius: 10px;
-        background: #f5f7fa;
+        background: var(--global-palette8);
         transition: background 0.18s ease, border-color 0.18s ease;
     }
 
     .flacso-navbar__submenu-toggle:hover,
     .flacso-navbar__submenu-toggle:focus-visible,
     .flacso-navbar__submenu-toggle[aria-expanded="true"] {
-        border-color: #cfd9e6;
-        background: #eaf0f7;
+        border-color: var(--global-palette6);
+        background: var(--global-palette7);
     }
 
     .flacso-navbar__submenu-toggle svg {
@@ -999,7 +997,7 @@
     .flacso-navbar__menu .menu-item-has-children.is-submenu-open:focus-within > .sub-menu {
         max-height: 900px;
         padding: 0.35rem 0 0.55rem;
-        border-top-color: #e2e8f0;
+        border-top-color: var(--global-palette6);
     }
 
     .flacso-navbar__menu .sub-menu li {
@@ -1012,7 +1010,7 @@
         align-items: center;
         padding: 0.62rem 0.75rem 0.62rem 1rem;
         border-radius: 9px;
-        color: #475569;
+        color: var(--global-palette5);
         font-size: 0.91rem;
         font-weight: 650;
         line-height: 1.3;
@@ -1020,7 +1018,7 @@
 
     .flacso-navbar__menu .sub-menu a:hover,
     .flacso-navbar__menu .sub-menu a:focus-visible {
-        background: #edf2f8;
+        background: var(--global-palette7);
         color: var(--flacso-chrome-blue);
     }
 
@@ -1032,7 +1030,7 @@
     ) > a,
     .flacso-navbar__menu .sub-menu a[aria-current="page"] {
         padding-left: 1rem;
-        background: #eaf1f9;
+        background: var(--global-palette7);
     }
 
     .flacso-navbar__menu .sub-menu :is(
@@ -1069,9 +1067,7 @@
 
 @media (max-width: 680px) {
     .flacso-footer {
-        background:
-            radial-gradient(circle at 92% 0%, rgba(254,210,34,.08), transparent 14rem),
-            #123a72;
+        background: var(--flacso-chrome-navy);
     }
 
     .flacso-footer__grid {
@@ -1087,7 +1083,7 @@
         gap: .75rem;
         padding-bottom: 1.35rem;
         margin-bottom: .35rem;
-        border-bottom: 1px solid rgba(255,255,255,.10);
+        border-bottom: 1px solid color-mix(in srgb, var(--global-palette9) 10%, transparent);
     }
 
     .flacso-footer__brand {
@@ -1102,7 +1098,7 @@
     .flacso-footer__identity > p {
         max-width: 30rem;
         margin: 0 !important;
-        color: #d8e2ef;
+        color: var(--global-palette6);
         font-size: .78rem;
         line-height: 1.55;
     }
@@ -1111,7 +1107,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: .4rem .8rem;
-        color: #b9c8db;
+        color: var(--global-palette6);
         font-size: 0.75rem;
         line-height: 1.4;
     }
@@ -1126,13 +1122,13 @@
 
     .flacso-footer__grid > div:not(.flacso-footer__identity) {
         padding: 1.1rem .75rem 1rem 0;
-        border-bottom: 1px solid rgba(255,255,255,.08);
+        border-bottom: 1px solid color-mix(in srgb, var(--global-palette9) 8%, transparent);
     }
 
     .flacso-footer__grid > div:nth-child(3) {
         padding-right: 0;
         padding-left: .75rem;
-        border-left: 1px solid rgba(255,255,255,.08);
+        border-left: 1px solid color-mix(in srgb, var(--global-palette9) 8%, transparent);
     }
 
     .flacso-footer__grid > div:last-child {
@@ -1157,7 +1153,7 @@
         display: inline-flex;
         min-height: 44px;
         align-items: center;
-        color: #cbd7e7;
+        color: var(--global-palette6);
         font-size: 0.75rem;
         line-height: 1.25;
     }
@@ -1176,9 +1172,9 @@
     .flacso-footer__grid > div:last-child .flacso-footer__menu a {
         min-height: 44px;
         padding: .35rem .6rem;
-        border: 1px solid rgba(255,255,255,.13);
+        border: 1px solid color-mix(in srgb, var(--global-palette9) 13%, transparent);
         border-radius: 999px;
-        background: rgba(255,255,255,.045);
+        background: color-mix(in srgb, var(--global-palette9) 4.5%, transparent);
     }
 
     .flacso-footer__bottom {

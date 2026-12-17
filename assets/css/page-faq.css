@@ -1,50 +1,9 @@
 .flacso-faq-page {
-    padding: clamp(2rem, 5vw, 4.5rem) 1rem clamp(3.5rem, 7vw, 6rem);
-    background:
-        radial-gradient(circle at 10% 0%, rgb(22 57 112 / 9%), transparent 32rem),
-        var(--flacso-color-background, #f8fafc);
+    background: var(--global-palette8);
+    color: var(--global-palette4);
 }
-
-.flacso-faq-page__shell,
-.flacso-faq {
-    width: min(100%, 1120px);
-    margin-inline: auto;
-}
-
-.flacso-faq-page__breadcrumb {
-    display: flex;
-    gap: 0.55rem;
-    align-items: center;
-    margin-bottom: clamp(2rem, 4vw, 3.5rem);
-    color: var(--flacso-color-muted, #64748b);
-    font-size: 0.92rem;
-}
-
-.flacso-faq-page__breadcrumb a {
-    color: var(--flacso-color-primary, #163970);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.flacso-faq__header {
-    max-width: 780px;
-    margin: 0 auto clamp(2rem, 5vw, 3.75rem);
-    text-align: center;
-}
-
-.flacso-faq__title {
-    margin: 0 0 1rem;
-    color: var(--flacso-color-primary-dark, #051938);
-    font-size: clamp(2.25rem, 5vw, 4.25rem);
-    line-height: 1.04;
-    letter-spacing: -0.04em;
-}
-
-.flacso-faq__intro {
-    margin: 0;
-    color: var(--flacso-color-muted, #64748b);
-    font-size: clamp(1rem, 1.8vw, 1.18rem);
-    line-height: 1.75;
+.flacso-faq-page__content {
+    padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem);
 }
 
 .flacso-faq__grid {
@@ -55,10 +14,9 @@
 
 .flacso-faq__item {
     padding: clamp(1.25rem, 2.5vw, 1.8rem);
-    border: 1px solid rgb(22 57 112 / 12%);
+    border: 1px solid var(--global-palette6);
     border-radius: var(--flacso-radius-md, 1rem);
-    background: var(--flacso-color-surface, #fff);
-    box-shadow: var(--flacso-shadow-card, 0 8px 24px rgb(7 28 61 / 10%));
+    background: var(--global-palette9);
 }
 
 /* La entrada es solo un desplazamiento: las respuestas nunca quedan invisibles (capturas, impresión, búsqueda en la página). */
@@ -77,7 +35,7 @@
     gap: 0.85rem;
     align-items: flex-start;
     margin: 0 0 0.85rem;
-    color: var(--flacso-color-primary-dark, #051938);
+    color: var(--global-palette1);
     font-size: clamp(1.08rem, 1.6vw, 1.25rem);
     line-height: 1.4;
 }
@@ -89,17 +47,16 @@
     justify-content: center;
     width: 2rem;
     height: 2rem;
-    border-radius: 0.65rem;
-    background: var(--flacso-color-primary, #163970);
-    color: #fff;
+    border-radius: var(--flacso-radius-md);
+    background: var(--global-palette1);
+    color: var(--global-palette9);
     font-size: 0.88rem;
     line-height: 1;
-    box-shadow: 0 0.45rem 1rem rgb(22 57 112 / 20%);
 }
 
 .flacso-faq__answer {
     padding-left: 2.85rem;
-    color: var(--flacso-color-text, #1f2937);
+    color: var(--global-palette4);
     font-size: 1rem;
     line-height: 1.7;
 }
@@ -119,7 +76,7 @@
 }
 
 .flacso-faq__answer a {
-    color: var(--flacso-color-primary, #163970);
+    color: var(--global-palette1);
     font-weight: 700;
     text-underline-offset: 0.18em;
 }
@@ -127,8 +84,8 @@
 .flacso-faq__empty {
     padding: 1.25rem;
     border-radius: var(--flacso-radius-sm, 0.5rem);
-    background: #fff8d6;
-    color: var(--flacso-color-text, #1f2937);
+    background: var(--global-palette7);
+    color: var(--global-palette4);
     text-align: center;
 }
 
