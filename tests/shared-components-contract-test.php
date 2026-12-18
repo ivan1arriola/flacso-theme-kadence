@@ -47,7 +47,7 @@ sc_check(preg_match('/idflacso_quienes_hero::before\s*\{[^}]*color-mix\(in srgb,
 sc_check(preg_match('/idflacso_quienes_hero::before\s*\{[^}]*display:\s*block/s', $about) === 1, 'la capa oscura de Quiénes somos tiene display: block (el clearfix de Kadence la deja en 0 x 0)');
 // Colores: paleta de Kadence en las hojas de las páginas públicas revisadas. La única excepción es --offer-accent, que llega desde PHP.
 $palette_only = ['style.css', 'oferta-academica/style.css'];
-foreach (['archive-docente', 'convenio', 'formacion-page', 'front-page', 'page-contacto', 'page-faq', 'seminarios-listado', 'seminarios-listado-current', 'seminarios-listado-polish', 'single-docente', 'single-post', 'site-chrome', 'sobre-nosotros', 'taxonomy-oferta', 'components/academic-card'] as $sheet) {
+foreach (['archive-docente', 'convenio', 'formacion-page', 'front-page', 'page-contacto', 'page-faq', 'seminarios-listado', 'seminarios-listado-current', 'seminarios-listado-polish', 'single-docente', 'single-seminario', 'single-post', 'site-chrome', 'sobre-nosotros', 'taxonomy-oferta', 'components/academic-card'] as $sheet) {
     $palette_only[] = 'assets/css/' . $sheet . '.css';
 }
 foreach ($palette_only as $sheet) {
@@ -58,4 +58,9 @@ foreach ($palette_only as $sheet) {
 foreach (['oferta-academica/style.css', 'assets/css/taxonomy-oferta.css', 'assets/css/formacion-page.css', 'assets/css/seminarios-listado-polish.css', 'assets/css/site-chrome.css'] as $sheet) {
     sc_check(strpos(sc_read($root . '/' . $sheet), 'gradient(') === false, $sheet . ' no usa degradados decorativos');
 }
+$seminar_sheet = sc_read($root . '/assets/css/single-seminario.css');
+sc_check(strpos($seminar_sheet, '!important') === false && strpos($seminar_sheet, 'gradient(') === false, 'single-seminario.css no usa !important ni degradados');
+$seminar_view = sc_read($root . '/template-parts/oferta/seminario.php');
+sc_check(strpos($seminar_view, "'template-parts/components/page-header'") !== false && strpos($seminar_view, '<h1') === false, 'la página del seminario usa el encabezado compartido y no imprime otro h1');
+sc_check(preg_match('/\sstyle="/', $seminar_view) === 0, 'la página del seminario no usa estilos en línea');
 echo "OK componentes compartidos\n";

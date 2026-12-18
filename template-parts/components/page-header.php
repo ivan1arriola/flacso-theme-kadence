@@ -2,7 +2,7 @@
 /**
  * Encabezado de página compartido (componente C1): migas, etiqueta, título, bajada, datos, texto largo desplegable e imagen.
  *
- * Args: breadcrumb [[label,url?]], kicker, title, title_id, lede, facts[], more_label, more_html, image_id, image_size, image_sizes, modifier (p. ej. light), initials (perfil: retrato, o estas iniciales si no hay foto).
+ * Args: breadcrumb [[label,url?]], kicker, title, subtitle (segunda línea del título), title_id, lede, facts[], more_label, more_html, image_id, image_size, image_sizes, modifier (p. ej. light), initials (perfil: retrato, o estas iniciales si no hay foto).
  *
  * @package kadence-child-flacso
  */
@@ -44,7 +44,7 @@ $initials = (string) ( $args['initials'] ?? '' );
 			<p class="flacso-page-header__kicker"><?php echo esc_html( $args['kicker'] ); ?></p>
 		<?php endif; ?>
 
-		<h1 class="flacso-page-header__title"<?php echo ! empty( $args['title_id'] ) ? ' id="' . esc_attr( $args['title_id'] ) . '"' : ''; ?>><?php echo esc_html( $args['title'] ?? '' ); ?></h1>
+		<h1 class="flacso-page-header__title"<?php echo ! empty( $args['title_id'] ) ? ' id="' . esc_attr( $args['title_id'] ) . '"' : ''; ?>><?php echo esc_html( $args['title'] ?? '' ); ?><?php if ( ! empty( $args['subtitle'] ) ) : ?> <span class="flacso-page-header__subtitle"><?php echo esc_html( $args['subtitle'] ); ?></span><?php endif; ?></h1>
 
 		<?php if ( ! empty( $args['lede'] ) ) : ?>
 			<p class="flacso-page-header__lede"><?php echo esc_html( $args['lede'] ); ?></p>

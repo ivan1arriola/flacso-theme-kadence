@@ -642,24 +642,27 @@ assert_same(2, count($seminar_context["instance"]["docentes_ids"]), "Resuelve do
 assert_same(1, count($seminar_context["instance"]["encuentros"]), "Resuelve encuentros sincrónicos de la edición");
 assert_same(["", "", ""], [$seminar_context["academic"]["denominacion"], $seminar_context["instance"]["fecha_cierre_inscripcion"], $seminar_context["instance"]["requisitos_ingreso"]], "Sin datos nuevos el contexto queda vacío y no falla");
 assert_same([91], array_map(static fn($d) => $d->ID, $seminar_context["instance"]["coordinacion_posts"]), "Coordinación se resuelve desde la edición e ignora a quien no integra el equipo");
-assert_same(2, count($seminar_context["instance"]["docentes_posts"]), "El equipo completo se conserva para los seminarios integrados");
+assert_same(2, count($seminar_context["instance"]["docentes_posts"]), "docentes_posts conserva el equipo completo");
 
 $meeting = static fn(string $date, string $title = "", string $from = "18:30"): array => ["fecha" => $date, "hora_inicio" => $from, "hora_fin" => "21:00", "titulo" => $title];
-assert_same("2 encuentros, los miércoles de 18:30 a 21:00", flacso_theme_regular_meetings_summary([$meeting("2027-03-18", "Encuentro inaugural"), $meeting("2027-04-07"), $meeting("2027-05-19")]), "Resume los encuentros regulares sin contar el inaugural");
-assert_same("2 encuentros, los miércoles", flacso_theme_regular_meetings_summary([$meeting("2027-04-07"), $meeting("2027-05-19", "", "19:00")]), "Con horarios distintos no informa horario");
-assert_same("2 encuentros", flacso_theme_regular_meetings_summary([$meeting("2027-04-07"), $meeting("2027-05-20")]), "Con días distintos informa solo la cantidad");
-assert_same("", flacso_theme_regular_meetings_summary([$meeting("2027-04-07")]), "Un único encuentro no se resume");
+$grouped = flacso_theme_group_meetings([$meeting("2027-05-19"), $meeting("2027-04-07"), $meeting("2027-03-18", "Encuentro inaugural")]);
+assert_same("2 encuentros, los miércoles de 18:30 a 21:00", $grouped["summary"], "Resume los encuentros regulares sin contar el inaugural");
+assert_same([["title" => "Encuentro inaugural", "date" => "18 de March", "time" => "18:30 a 21:00"]], $grouped["named"], "Los encuentros con nombre van aparte");
+assert_same([["date" => "7 de April", "time" => ""], ["date" => "19 de May", "time" => ""]], $grouped["dates"], "Las fechas se ordenan y no repiten el horario común");
+$mixed = flacso_theme_group_meetings([$meeting("2027-04-07"), $meeting("2027-05-19", "", "19:00")]);
+assert_same(["2 encuentros, los miércoles", "19:00 a 21:00"], [$mixed["summary"], $mixed["dates"][1]["time"]], "Con horarios distintos cada fecha lleva el suyo");
+assert_same("2 encuentros, de 18:30 a 21:00", flacso_theme_group_meetings([$meeting("2027-04-07"), $meeting("2027-05-20")])["summary"], "Con días distintos informa solo el horario común");
+$single = flacso_theme_group_meetings([$meeting("2027-04-07")]);
+assert_same(["", "18:30 a 21:00"], [$single["summary"], $single["dates"][0]["time"]], "Un único encuentro no se resume y conserva su horario");
+assert_same(["named" => [], "summary" => "", "dates" => []], flacso_theme_group_meetings([]), "Sin encuentros no hay nada que mostrar");
 
-assert_same(22, $seminar_context["relations"]["integrated_parent"]["id"] ?? null, "El componente encuentra a su seminario integrado padre (mapa por petición)");
 assert_same([10], array_column($seminar_context["relations"]["related_programs"], "id"), "Los programas relacionados salen del mapa seminario→ofertas, sin repetir ofertas");
 
-// 3.b Seminario Integrado (hereda transitivamente docentes y fechas de componentes)
-$integrated_context = flacso_theme_get_seminar_context(22);
-assert_same(true, $integrated_context["is_integrated"], "Identifica seminario integrado");
-assert_same([91, 92], $integrated_context["instance"]["docentes_ids"], "Hereda transitivamente docentes de las ediciones componentes");
-assert_same("2026-09-01", $integrated_context["instance"]["fecha_inicio"], "Hereda transitivamente fecha inicio de componentes");
-assert_same("2026-11-15", $integrated_context["instance"]["fecha_fin"], "Hereda transitivamente fecha fin de componentes");
-assert_same(1, count($integrated_context["instance"]["encuentros"]), "Hereda transitivamente encuentros sincrónicos de componentes");
+// 3.b Los metadatos viejos de seminario integrado se ignoran
+$legacy_integrated = flacso_theme_get_seminar_context(22);
+assert_same([], $legacy_integrated["instance"]["docentes_ids"], "No hereda docentes de otros seminarios");
+assert_same(["related_programs"], array_keys($legacy_integrated["relations"]), "No expone padre ni componentes");
+assert_same(false, array_key_exists("is_integrated", $legacy_integrated), "No marca seminarios integrados");
 
 // 4. Catálogo de Seminarios
 $catalog = flacso_theme_get_seminars_catalog();

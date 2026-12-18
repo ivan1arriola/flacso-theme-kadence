@@ -60,6 +60,9 @@ ph_check(strpos($html, 'flacso-page-header--has-media') !== false, 'marca la var
 // Caso mínimo: sin imagen, sin datos, sin despliegue (tipos de oferta sin imagen cargada).
 $min = render_header($partial, ['breadcrumb' => [['label' => 'Inicio', 'url' => '/'], ['label' => 'Maestrías']], 'kicker' => 'Oferta académica', 'title' => 'Maestrías', 'lede' => 'Las maestrías son programas de posgrado.']);
 ph_check(strpos($min, 'flacso-page-header__media') === false && strpos($min, 'flacso-page-header--has-media') === false, 'sin imagen no hay columna de imagen ni la variante');
+$sub = render_header($partial, ['title' => 'Trabajo y cuerpos:', 'subtitle' => 'captura <b>algorítmica</b>']);
+ph_check(strpos($sub, 'Trabajo y cuerpos: <span class="flacso-page-header__subtitle">captura &lt;b&gt;algorítmica&lt;/b&gt;</span></h1>') !== false, 'el subtítulo va dentro del h1 y se escapa');
+ph_check(strpos($min, '__subtitle') === false, 'sin subtítulo no se imprime su etiqueta');
 ph_check(strpos($min, '<details') === false && strpos($min, 'flacso-page-header__facts') === false, 'sin datos ni texto largo no hay lista ni despliegue');
 ph_check(strpos($min, '<h1 class="flacso-page-header__title">') !== false, 'sin title_id el h1 no lleva id');
 $profile = render_header($partial, ['title' => 'Ana Pérez', 'initials' => 'AP']);

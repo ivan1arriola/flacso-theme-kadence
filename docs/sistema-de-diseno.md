@@ -64,6 +64,8 @@ Los CTA institucionales reutilizan la paleta nativa de Kadence; no agregan selec
 
 Encabezado de página (hero) · breadcrumb · encabezado de sección · tarjeta · botón (primario, marca, contorno) · insignia y estado (con ícono y texto, nunca solo color) · campo de formulario · filtro y búsqueda local · estado vacío · acordeón · paginación · enlace y flecha · tabla. El detalle (qué clases absorbe cada uno y qué estados debe tener) está en el plan maestro de la auditoría y se completa aquí cuando se implementa cada componente.
 
+- **Encabezado de página** (`template-parts/components/page-header.php`): acepta `subtitle`, que se muestra dentro del mismo `h1`. Lo usa la ficha de seminario.
+
 Reglas transversales: foco visible en todo elemento interactivo; contraste de texto de 4,5:1 (3:1 en componentes y texto grande); el estado nunca se comunica solo con color; tarjeta = un enlace envolvente; títulos h2 de sección y h3 de tarjeta, sin saltos.
 
 ## Reglas para quien edita el tema

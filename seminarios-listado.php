@@ -109,11 +109,6 @@ $seminarios_por_posgrado = [];
 foreach ($catalog_raw as $item_context) {
     $seminario_id = (int) $item_context['offer_id'];
 
-    // Si es componente de un seminario integrado, se omite como tarjeta independiente del listado
-    if (!empty($item_context['relations']['integrated_parent'])) {
-        continue;
-    }
-
     $fecha_inicio = (string) ($item_context['instance']['fecha_inicio'] ?? '');
     $inicio_obj = $parse_date($fecha_inicio);
     if (!$inicio_obj) {
