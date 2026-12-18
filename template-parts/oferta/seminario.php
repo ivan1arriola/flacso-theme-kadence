@@ -52,8 +52,23 @@ $has_valor_descuento    = !empty($instance['has_valor_descuento']);
 $es_gratuito            = !empty($instance['es_gratuito']);
 
 $encuentros = $instance['encuentros'] ?? [];
+$coordinacion_posts = $instance['coordinacion_posts'] ?? [];
+$coordinacion_ids   = array_map(static fn($docente): int => (int) $docente->ID, $coordinacion_posts);
+$docentes_posts     = array_values(array_filter($docentes_posts, static fn($docente): bool => !in_array((int) $docente->ID, $coordinacion_ids, true)));
+$tiene_encuentro_con_nombre = array_filter($encuentros, static fn($encuentro): bool => !empty($encuentro['titulo'])) !== [];
+$resumen_encuentros = $tiene_encuentro_con_nombre ? flacso_theme_regular_meetings_summary($encuentros) : '';
+
+// Las fechas límite solo orientan mientras se puede inscribir.
+$cierre_inscripcion   = $abierto_publico ? (string) ($instance['fecha_cierre_inscripcion'] ?? '') : '';
+$descuento_anticipado = $abierto_publico ? (string) ($instance['fecha_descuento_anticipado'] ?? '') : '';
+if ($descuento_anticipado < current_time('Y-m-d')) {
+    $descuento_anticipado = '';
+}
+$requisitos_ingreso  = trim((string) ($instance['requisitos_ingreso'] ?? ''));
+$has_enrollment_info = $cierre_inscripcion !== '' || $descuento_anticipado !== '' || $requisitos_ingreso !== '';
+
 $can_register = $abierto_publico && esc_url($preinscripcion_url) !== '';
-$has_information = !empty($instance['fecha_inicio']) || !empty($instance['fecha_fin']) || !empty($academic['carga_horaria']) || !empty($academic['creditos']) || !empty($instance['modalidad']) || !empty($instance['es_asincronico']) || !empty($academic['acredita_maestria']) || !empty($academic['acredita_doctorado']) || (!$is_integrated && !empty($academic['forma_aprobacion'])) || !empty($encuentros);
+$has_information = !empty($instance['fecha_inicio']) || !empty($instance['fecha_fin']) || !empty($academic['carga_horaria']) || !empty($academic['creditos']) || !empty($instance['modalidad']) || !empty($instance['es_asincronico']) || !empty($academic['acredita_maestria']) || !empty($academic['acredita_doctorado']) || (!$is_integrated && !empty($academic['forma_aprobacion'])) || !empty($encuentros) || $has_enrollment_info;
 $objetivos  = $academic['objetivos_especificos'] ?? [];
 $unidades   = $academic['unidades_academicas'] ?? [];
 
@@ -150,7 +165,11 @@ if (!empty($instance['modalidad']) || !empty($instance['es_asincronico'])) {
             </div>
 
             <div class="seminario-hero-content">
+                <?php if (!empty($academic['denominacion'])) : ?>
+                <p class="seminario-kicker"><?php echo esc_html($academic['denominacion']); ?><?php if (!empty($instance['anio'])) : ?> · <?php echo esc_html(sprintf(__('Ciclo %d', 'flacso-uruguay'), $instance['anio'])); ?><?php endif; ?></p>
+                <?php else : ?>
                 <p class="seminario-kicker"><?php echo $is_integrated ? esc_html__('Seminario integrado', 'flacso-uruguay') : esc_html__('Seminario', 'flacso-uruguay'); ?></p>
+                <?php endif; ?>
                 <?php
                 $title_parts = explode(':', $title, 2);
                 $has_subtitle = count($title_parts) === 2 && trim($title_parts[0]) !== '' && trim($title_parts[1]) !== '';
@@ -309,6 +328,38 @@ if (!empty($instance['modalidad']) || !empty($instance['es_asincronico'])) {
                     </article>
                 <?php endif; ?>
 
+                <?php if ($has_enrollment_info) : ?>
+                    <article class="seminario-info-card seminario-info-card--meetings">
+                        <div class="seminario-info-card-head">
+                            <div class="seminario-info-icon"><i class="bi bi-calendar-check" aria-hidden="true"></i></div>
+                            <h3><?php esc_html_e('Inscripción', 'flacso-uruguay'); ?></h3>
+                        </div>
+                        <div class="seminario-detail-list">
+                            <?php if ($cierre_inscripcion !== '') : ?>
+                                <div class="seminario-detail-row">
+                                    <span class="seminario-detail-label"><?php esc_html_e('Inscripciones hasta', 'flacso-uruguay'); ?></span>
+                                    <span class="seminario-detail-value"><?php echo esc_html(flacso_theme_format_date_es($cierre_inscripcion)); ?></span>
+                                </div>
+                            <?php endif; ?>
+                            <?php if ($descuento_anticipado !== '') : ?>
+                                <div class="seminario-detail-row">
+                                    <span class="seminario-detail-label"><?php esc_html_e('Descuento por inscripción anticipada hasta', 'flacso-uruguay'); ?></span>
+                                    <span class="seminario-detail-value"><?php echo esc_html(flacso_theme_format_date_es($descuento_anticipado)); ?></span>
+                                </div>
+                            <?php endif; ?>
+                            <?php if ($requisitos_ingreso !== '') : ?>
+                                <div class="seminario-prose"><?php echo flacso_theme_normalize_academic_rich_text(wpautop($requisitos_ingreso)); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+                            <?php endif; ?>
+                            <?php if (!empty($academic['correo'])) : ?>
+                                <div class="seminario-detail-row seminario-prose">
+                                    <span class="seminario-detail-label"><?php esc_html_e('Más información', 'flacso-uruguay'); ?></span>
+                                    <a href="<?php echo esc_url('mailto:' . $academic['correo']); ?>"><?php echo esc_html($academic['correo']); ?></a>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    </article>
+                <?php endif; ?>
+
                 <?php if (!empty($encuentros)) : ?>
                     <article class="seminario-info-card seminario-info-card--meetings">
                         <div class="seminario-info-card-head">
@@ -316,6 +367,9 @@ if (!empty($instance['modalidad']) || !empty($instance['es_asincronico'])) {
                             <h3><?php esc_html_e('Encuentros sincrónicos', 'flacso-uruguay'); ?></h3>
                         </div>
 
+                        <?php if ($resumen_encuentros !== '') : ?>
+                            <p class="seminario-detail-value"><?php echo esc_html($resumen_encuentros); ?></p>
+                        <?php endif; ?>
                         <div class="seminario-meetings">
                                 <?php foreach ($encuentros as $encuentro) :
                                     $fecha = $encuentro['fecha'] ?? '';
@@ -327,7 +381,7 @@ if (!empty($instance['modalidad']) || !empty($instance['es_asincronico'])) {
                                     $horario = trim($hora_inicio . (!empty($hora_fin) ? ' – ' . $hora_fin : ''));
                                 ?>
                                     <div class="seminario-meeting">
-                                        <span class="seminario-meeting-date"><?php echo esc_html(flacso_theme_format_date_es($fecha, false)); ?></span>
+                                        <span class="seminario-meeting-date"><?php if (!empty($encuentro['titulo'])) : ?><?php echo esc_html($encuentro['titulo']); ?>: <?php endif; ?><?php echo esc_html(flacso_theme_format_date_es($fecha, false)); ?></span>
                                         <?php if ($horario) : ?><span class="seminario-meeting-time"><?php echo esc_html($horario); ?></span><?php endif; ?>
                                         <?php if ($plataforma_display) : ?><span class="seminario-meeting-platform"><?php echo esc_html($plataforma_display); ?></span><?php endif; ?>
                                     </div>
@@ -533,6 +587,20 @@ if (!empty($instance['modalidad']) || !empty($instance['es_asincronico'])) {
                             <?php if ($titulo !== '') : ?><h3><?php echo esc_html($titulo); ?></h3><?php endif; ?>
                             <?php if ($contenido !== '') : ?><div class="seminario-prose"><?php echo flacso_theme_normalize_academic_rich_text($contenido); ?></div><?php endif; ?>
                         </article>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+        <?php endif; ?>
+
+        <?php if (!$is_integrated && !empty($coordinacion_posts)) : ?>
+            <section class="seminario-section" aria-labelledby="seminario-coordinacion-title">
+                <div class="seminario-section-header">
+                    <h2 id="seminario-coordinacion-title" class="seminario-section-title"><?php esc_html_e('Coordinación académica', 'flacso-uruguay'); ?></h2>
+                </div>
+
+                <div class="seminario-teachers-grid<?php echo count($coordinacion_posts) === 1 ? ' has-one-teacher' : ''; ?>">
+                    <?php foreach ($coordinacion_posts as $docente) : ?>
+                        <?php flacso_theme_render_teacher_card($docente); ?>
                     <?php endforeach; ?>
                 </div>
             </section>
