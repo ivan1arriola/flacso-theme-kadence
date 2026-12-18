@@ -415,6 +415,7 @@ final class FLACSO_Academic_Catalog {
                     "estado" => "planificada",
                     "modalidad" => "Virtual",
                     "docentes" => [91, 92],
+                    "coordinacion_academica" => [91, 999],
                     "tabla_precio_id" => 500,
                     "link_preinscripcion" => "https://preinscripciones.flacso.edu.uy/seminarios/20/ediciones/200/",
                     "preinscripcion_desde" => "2026-06-01",
@@ -639,6 +640,15 @@ assert_same(10200.0, $seminar_context["instance"]["valor_uyu_15_descuento"], "Le
 assert_same("https://preinscripciones.flacso.edu.uy/seminarios/20/ediciones/200/", $seminar_context["registration"]["url"], "URL de preinscripción externa de la edición");
 assert_same(2, count($seminar_context["instance"]["docentes_ids"]), "Resuelve docentes de la edición");
 assert_same(1, count($seminar_context["instance"]["encuentros"]), "Resuelve encuentros sincrónicos de la edición");
+assert_same(["", "", ""], [$seminar_context["academic"]["denominacion"], $seminar_context["instance"]["fecha_cierre_inscripcion"], $seminar_context["instance"]["requisitos_ingreso"]], "Sin datos nuevos el contexto queda vacío y no falla");
+assert_same([91], array_map(static fn($d) => $d->ID, $seminar_context["instance"]["coordinacion_posts"]), "Coordinación se resuelve desde la edición e ignora a quien no integra el equipo");
+assert_same(2, count($seminar_context["instance"]["docentes_posts"]), "El equipo completo se conserva para los seminarios integrados");
+
+$meeting = static fn(string $date, string $title = "", string $from = "18:30"): array => ["fecha" => $date, "hora_inicio" => $from, "hora_fin" => "21:00", "titulo" => $title];
+assert_same("2 encuentros, los miércoles de 18:30 a 21:00", flacso_theme_regular_meetings_summary([$meeting("2027-03-18", "Encuentro inaugural"), $meeting("2027-04-07"), $meeting("2027-05-19")]), "Resume los encuentros regulares sin contar el inaugural");
+assert_same("2 encuentros, los miércoles", flacso_theme_regular_meetings_summary([$meeting("2027-04-07"), $meeting("2027-05-19", "", "19:00")]), "Con horarios distintos no informa horario");
+assert_same("2 encuentros", flacso_theme_regular_meetings_summary([$meeting("2027-04-07"), $meeting("2027-05-20")]), "Con días distintos informa solo la cantidad");
+assert_same("", flacso_theme_regular_meetings_summary([$meeting("2027-04-07")]), "Un único encuentro no se resume");
 
 assert_same(22, $seminar_context["relations"]["integrated_parent"]["id"] ?? null, "El componente encuentra a su seminario integrado padre (mapa por petición)");
 assert_same([10], array_column($seminar_context["relations"]["related_programs"], "id"), "Los programas relacionados salen del mapa seminario→ofertas, sin repetir ofertas");
