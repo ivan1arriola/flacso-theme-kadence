@@ -29,8 +29,6 @@ sc_check($found >= 11, 'la búsqueda encuentra las plantillas que usan component
 
 // Una sola implementación de cada componente.
 foreach (glob($root . '/assets/css/*.css') as $file) {
-    // La preinscripción es un formulario aparte, con su propia hoja.
-    if (basename($file) === 'preinscripcion-seminario.css') { continue; }
     sc_check(preg_match('/(?:^|[\s,}])\.flacso-(?:page-band|page-shell|btn|search|filter|filter__item|person)\s*[{,]/m', sc_read($file)) !== 1, basename($file) . ' no redefine un componente compartido');
 }
 sc_check(strpos($assets, "\$components[] = 'academic-card';") !== false, 'los listados cargan la hoja de la tarjeta académica');
