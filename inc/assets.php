@@ -280,6 +280,7 @@ function flacso_child_enqueue_template_assets() {
         'single-convenio.php',
         'archive-docente.php',
         'single-docente.php',
+        'single-seminario.php',
         'archive-seminario.php',
         'page-autoridades.php',
         'page-contacto.php',

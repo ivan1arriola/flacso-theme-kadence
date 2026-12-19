@@ -57,6 +57,7 @@
 	line-height: 1.08;
 	overflow-wrap: anywhere;
 }
+.flacso-page-header__subtitle { display: block; margin-top: .35em; font-size: .6em; font-weight: 600; line-height: 1.25; }
 .flacso-page-header__lede { margin: 0; max-width: 60ch; font-size: 1.1rem; line-height: 1.6; }
 .flacso-page-header__facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
 .flacso-page-header__facts li { padding: .3rem .8rem; border: 1px solid currentColor; border-radius: 999px; font-size: .9rem; }

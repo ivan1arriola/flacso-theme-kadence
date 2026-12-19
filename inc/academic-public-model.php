@@ -427,7 +427,6 @@ function flacso_theme_get_offer_context(int $offer_id): array {
         "type"            => $type,
         "type_label"      => flacso_theme_get_offer_type_label($offer_id, $type),
         "is_seminar"      => false,
-        "is_integrated"   => false,
         "title"           => (string) ($data["nombre"] ?? get_the_title($offer_id)),
         "slug"            => (string) ($data["slug"] ?? $post->post_name),
         "permalink"       => get_permalink($offer_id),
@@ -443,11 +442,8 @@ function flacso_theme_get_offer_context(int $offer_id): array {
             "coordinacion" => $program_coordination,
         ],
         "relations"       => [
-            "is_integrated"         => false,
-            "integrated_parent"     => null,
-            "integrated_components" => [],
-            "seminarios"            => $raw_seminars,
-            "related_programs"      => [],
+            "seminarios"       => $raw_seminars,
+            "related_programs" => [],
         ],
     ];
 
@@ -459,34 +455,17 @@ function flacso_theme_get_offer_context(int $offer_id): array {
 }
 
 /**
- * Mapas de relaciones entre seminarios y ofertas, calculados una vez por petición.
- * Antes cada contexto de seminario recorría todos los seminarios y todas las ofertas (O(S·(S+O))).
+ * Ofertas que incluyen cada seminario, calculadas una vez por petición.
+ * Antes cada contexto de seminario recorría todas las ofertas.
  *
- * @return array{parent_of: array<int, WP_Post>, offers_of: array<int, WP_Post[]>}
+ * @return array<int, WP_Post[]>
  */
-function flacso_theme_seminar_relation_maps(): array {
-    static $maps = null;
-    if ($maps !== null) {
-        return $maps;
+function flacso_theme_seminar_offers_map(): array {
+    static $map = null;
+    if ($map !== null) {
+        return $map;
     }
-    $maps = ["parent_of" => [], "offers_of" => []];
-    foreach (get_posts([
-        "post_type"      => "seminario",
-        "post_status"    => "publish",
-        "posts_per_page" => -1,
-    ]) as $candidate) {
-        $components = get_post_meta($candidate->ID, "componentes", true);
-        if (!is_array($components)) {
-            continue;
-        }
-        foreach ($components as $comp) {
-            $component_id = absint($comp["seminario_id"] ?? 0);
-            // El primer seminario que lo incluye (orden de la consulta) es el padre; nunca uno mismo.
-            if ($component_id > 0 && $component_id !== (int) $candidate->ID && !isset($maps["parent_of"][$component_id])) {
-                $maps["parent_of"][$component_id] = $candidate;
-            }
-        }
-    }
+    $map = [];
     foreach (get_posts([
         "post_type"      => "oferta-academica",
         "post_status"    => "publish",
@@ -498,14 +477,14 @@ function flacso_theme_seminar_relation_maps(): array {
         }
         $seen = [];
         foreach ($offer_seminars as $item) {
-            $component_id = absint($item["seminario_id"] ?? 0);
-            if ($component_id > 0 && !isset($seen[$component_id])) {
-                $seen[$component_id] = true;
-                $maps["offers_of"][$component_id][] = $offer;
+            $seminar_id = absint($item["seminario_id"] ?? 0);
+            if ($seminar_id > 0 && !isset($seen[$seminar_id])) {
+                $seen[$seminar_id] = true;
+                $map[$seminar_id][] = $offer;
             }
         }
     }
-    return $maps;
+    return $map;
 }
 
 /**
@@ -561,7 +540,9 @@ function flacso_theme_get_seminar_context(int $seminar_id): array {
         "estado"                 => (string) ($current_edition["estado"] ?? "planificada"),
         "modalidad"              => flacso_theme_format_modality($current_edition["modalidad"] ?? ""),
         "encuentros"             => is_array($current_edition["encuentros_sincronicos"] ?? null) ? $current_edition["encuentros_sincronicos"] : [],
-        "es_asincronico"         => !empty($current_edition["es_asincronica"]) || empty($current_edition["encuentros_sincronicos"]),
+        // Sin encuentros cargados solo una modalidad virtual es asincrónica; en las demás, la agenda todavía no está cargada.
+        "es_asincronico"         => empty($current_edition["encuentros_sincronicos"])
+            && in_array(mb_strtolower(trim((string) ($current_edition["modalidad"] ?? ""))), ["virtual", "virtual asincrónica"], true),
         "docentes_ids"           => array_values(array_unique(array_filter($docentes_ids))),
         "coordinacion_ids"       => is_array($current_edition["coordinacion_academica"] ?? null) ? array_map("absint", $current_edition["coordinacion_academica"]) : [],
         "fecha_cierre_inscripcion"   => (string) ($current_edition["fecha_cierre_inscripcion"] ?? ""),
@@ -582,9 +563,10 @@ function flacso_theme_get_seminar_context(int $seminar_id): array {
 
     $registration_data = $current_edition["preinscripcion"] ?? [];
     $edition_id = absint($instance["id"] ?? 0);
-    $is_registration_open = isset($registration_data["abierta"])
+    // Sin edición vigente no hay en qué inscribirse.
+    $is_registration_open = $edition_id > 0 && (isset($registration_data["abierta"])
         ? !empty($registration_data["abierta"])
-        : ($edition_id > 0 && class_exists('FLACSO_Edicion') ? FLACSO_Edicion::accepts_registration($edition_id) : true);
+        : (!class_exists('FLACSO_Edicion') || FLACSO_Edicion::accepts_registration($edition_id)));
 
     $link_preinscripcion = (string) ($current_edition["link_preinscripcion"] ?? ($registration_data["url"] ?? ""));
     if ($link_preinscripcion === "") {
@@ -608,66 +590,10 @@ function flacso_theme_get_seminar_context(int $seminar_id): array {
         "carga_horaria_descripcion" => (string) ($data["carga_horaria_descripcion"] ?? ""),
         "denominacion"              => (string) ($data["denominacion"] ?? ""),
         "creditos"                  => $data["creditos"] ?? "",
-        "acreditacion"              => (string) ($data["acreditacion"] ?? ""),
         "acredita_maestria"         => !empty($data["acredita_maestria"]),
         "acredita_doctorado"        => !empty($data["acredita_doctorado"]),
         "correo"                    => (string) ($data["correo"] ?? ""),
     ];
-
-    // Componentes del seminario (si es integrado)
-    $raw_components = is_array($data["componentes"] ?? null) ? $data["componentes"] : [];
-    $component_ids = array_values(array_filter(array_map(static function ($item): int {
-        return is_array($item) ? absint($item["seminario_id"] ?? 0) : 0;
-    }, $raw_components)));
-
-    $components_posts = empty($component_ids) ? [] : get_posts([
-        "post_type"      => "seminario",
-        "post_status"    => "publish",
-        "post__in"       => $component_ids,
-        "posts_per_page" => -1,
-        "orderby"        => "post__in",
-    ]);
-
-    $is_integrated = !empty($components_posts) || !empty($component_ids);
-
-    // En caso de Seminario Integrado, la edición y los docentes se resuelven transitivamente de sus componentes
-    if ($is_integrated && !empty($component_ids)) {
-        $transitive_docentes_ids = [];
-        $transitive_encuentros = [];
-        $min_start = '';
-        $max_end = '';
-
-        foreach ($component_ids as $comp_id) {
-            $comp_context = flacso_theme_get_seminar_context($comp_id);
-            if (!empty($comp_context['instance'])) {
-                if (!empty($comp_context['instance']['docentes_ids'])) {
-                    $transitive_docentes_ids = array_merge($transitive_docentes_ids, $comp_context['instance']['docentes_ids']);
-                }
-                if (!empty($comp_context['instance']['encuentros'])) {
-                    $transitive_encuentros = array_merge($transitive_encuentros, $comp_context['instance']['encuentros']);
-                }
-                $c_start = (string) ($comp_context['instance']['fecha_inicio'] ?? '');
-                $c_end = (string) ($comp_context['instance']['fecha_fin'] ?? '');
-                if ($c_start !== '' && ($min_start === '' || $c_start < $min_start)) {
-                    $min_start = $c_start;
-                }
-                if ($c_end !== '' && ($max_end === '' || $c_end > $max_end)) {
-                    $max_end = $c_end;
-                }
-            }
-        }
-
-        $instance['docentes_ids'] = array_values(array_unique(array_filter(array_merge($instance['docentes_ids'], $transitive_docentes_ids))));
-        if (empty($instance['encuentros'])) {
-            $instance['encuentros'] = $transitive_encuentros;
-        }
-        if (empty($instance['fecha_inicio']) && $min_start !== '') {
-            $instance['fecha_inicio'] = $min_start;
-        }
-        if (empty($instance['fecha_fin']) && $max_end !== '') {
-            $instance['fecha_fin'] = $max_end;
-        }
-    }
 
     $instance["docentes_posts"] = empty($instance["docentes_ids"]) ? [] : get_posts([
         "post_type"      => "docente",
@@ -677,22 +603,14 @@ function flacso_theme_get_seminar_context(int $seminar_id): array {
         "orderby"        => "post__in",
     ]);
 
-    // docentes_posts conserva el equipo completo: lo usan también los seminarios integrados.
     $instance["coordinacion_posts"] = array_values(array_filter(
         $instance["docentes_posts"],
         static fn($docente): bool => in_array((int) $docente->ID, $instance["coordinacion_ids"], true)
     ));
 
-    // Si es un componente hijo de otro seminario integrado, encontrar al padre
-    $parent = null;
-    $relation_maps = flacso_theme_seminar_relation_maps();
-    if (!$is_integrated) {
-        $parent = $relation_maps["parent_of"][$seminar_id] ?? null;
-    }
-
     // Programas academicos que integran este seminario en su plan
     $related_programs = [];
-    foreach ($relation_maps["offers_of"][$seminar_id] ?? [] as $offer) {
+    foreach (flacso_theme_seminar_offers_map()[$seminar_id] ?? [] as $offer) {
         $related_programs[] = [
             "id"    => (int) $offer->ID,
             "title" => get_the_title($offer),
@@ -719,7 +637,6 @@ function flacso_theme_get_seminar_context(int $seminar_id): array {
         "type"           => "seminario",
         "type_label"     => __("Seminario", "flacso-uruguay"),
         "is_seminar"     => true,
-        "is_integrated"  => $is_integrated,
         "title"          => (string) ($data["nombre"] ?? get_the_title($seminar_id)),
         "slug"           => (string) ($data["slug"] ?? $post->post_name),
         "permalink"      => get_permalink($seminar_id),
@@ -732,15 +649,7 @@ function flacso_theme_get_seminar_context(int $seminar_id): array {
             "id" => absint($data["programa_academico_id"] ?? 0),
         ],
         "relations"      => [
-            "is_integrated"         => $is_integrated,
-            "integrated_parent"     => $parent ? [
-                "id"    => (int) $parent->ID,
-                "title" => get_the_title($parent),
-                "url"   => get_permalink($parent),
-            ] : null,
-            "integrated_components" => $components_posts,
-            "componentes"           => $raw_components,
-            "related_programs"      => $related_programs,
+            "related_programs" => $related_programs,
         ],
     ];
 
@@ -962,27 +871,51 @@ function flacso_theme_format_date_es($date, bool $include_year = true): string {
 }
 
 /**
- * Resume los encuentros regulares (sin nombre propio): «7 encuentros, los miércoles de 18:30 a 21:00».
- * El día y el horario solo se informan cuando todos coinciden.
+ * Agrupa los encuentros para mostrarlos sin repetir datos: primero los que tienen nombre propio y después los
+ * regulares, con su día y horario comunes dichos una sola vez.
+ *
+ * @return array{named: array<int,array{title:string,date:string,time:string}>, summary: string, dates: array<int,array{date:string,time:string}>}
  */
-function flacso_theme_regular_meetings_summary(array $meetings): string {
-    $regular = array_values(array_filter($meetings, static fn($m): bool => is_array($m) && !empty($m["fecha"]) && empty($m["titulo"])));
-    if (count($regular) < 2) {
-        return "";
-    }
-    $summary = sprintf(__("%d encuentros", "flacso-uruguay"), count($regular));
+function flacso_theme_group_meetings(array $meetings): array {
+    $meetings = array_values(array_filter($meetings, static fn($m): bool => is_array($m) && !empty($m["fecha"])));
+    usort($meetings, static fn(array $a, array $b): int => [$a["fecha"], $a["hora_inicio"] ?? ""] <=> [$b["fecha"], $b["hora_inicio"] ?? ""]);
+    $time = static function (array $m): string {
+        $from = (string) ($m["hora_inicio"] ?? "");
+        $until = (string) ($m["hora_fin"] ?? "");
+        return $from !== "" && $until !== "" ? sprintf(__('%1$s a %2$s', 'flacso-uruguay'), $from, $until) : $from;
+    };
+    $with_year = count(array_unique(array_map(static fn(array $m): string => substr($m["fecha"], 0, 4), $meetings))) > 1;
 
-    $days = array_unique(array_map(static fn(array $m): string => date("w", (int) strtotime($m["fecha"])), $regular));
-    $times = array_unique(array_map(static fn(array $m): string => ($m["hora_inicio"] ?? "") . "|" . ($m["hora_fin"] ?? ""), $regular));
-    if (count($days) === 1) {
-        $names = ["domingos", "lunes", "martes", "miércoles", "jueves", "viernes", "sábados"];
-        $summary .= sprintf(__(", los %s", "flacso-uruguay"), $names[(int) reset($days)]);
-        [$from, $until] = explode("|", (string) reset($times), 2);
-        if (count($times) === 1 && $from !== "" && $until !== "") {
-            $summary .= sprintf(__(' de %1$s a %2$s', 'flacso-uruguay'), $from, $until);
+    $named = [];
+    $regular = [];
+    foreach ($meetings as $meeting) {
+        if (!empty($meeting["titulo"])) {
+            $named[] = ["title" => (string) $meeting["titulo"], "date" => flacso_theme_format_date_es($meeting["fecha"], $with_year), "time" => $time($meeting)];
+        } else {
+            $regular[] = $meeting;
         }
     }
-    return $summary;
+
+    $days = array_unique(array_map(static fn(array $m): string => date("w", (int) strtotime($m["fecha"])), $regular));
+    $times = array_unique(array_map($time, $regular));
+    $same_time = count($regular) > 1 && count($times) === 1;
+    $summary = "";
+    if (count($regular) > 1) {
+        $summary = sprintf(__("%d encuentros", "flacso-uruguay"), count($regular));
+        if (count($days) === 1) {
+            $names = ["domingos", "lunes", "martes", "miércoles", "jueves", "viernes", "sábados"];
+            $summary .= sprintf(__(", los %s", "flacso-uruguay"), $names[(int) reset($days)]);
+        }
+        if ($same_time && reset($times) !== "") {
+            $summary .= (count($days) === 1 ? " " : ", ") . sprintf(__("de %s", "flacso-uruguay"), reset($times));
+        }
+    }
+
+    $dates = array_map(static fn(array $m): array => [
+        "date" => flacso_theme_format_date_es($m["fecha"], $with_year),
+        "time" => $same_time ? "" : $time($m),
+    ], $regular);
+    return ["named" => $named, "summary" => $summary, "dates" => $dates];
 }
 
 /**
@@ -1032,15 +965,13 @@ function flacso_theme_render_teacher_card($teacher): void {
         $initials = mb_substr($name, 0, 2);
     }
     $initials = strtoupper($initials ?: 'FL');
-    $colors = ['#1d3a72', '#0070ba', '#2c5282', '#1a365d', '#0f2942'];
-    $bg_color = $colors[abs(crc32($name ?: (string) $id)) % count($colors)];
     ?>
     <article class="seminario-teacher">
         <div class="seminario-teacher-avatar">
             <?php if (has_post_thumbnail($id)) : ?>
                 <?php echo get_the_post_thumbnail($id, "medium", ["alt" => esc_attr($name), "loading" => "lazy"]); ?>
             <?php else : ?>
-                <div class="seminario-teacher-placeholder" style="background:<?php echo esc_attr($bg_color); ?>;color:#fff;font-weight:600;">
+                <div class="seminario-teacher-placeholder" aria-hidden="true">
                     <?php echo esc_html($initials); ?>
                 </div>
             <?php endif; ?>
