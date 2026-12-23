@@ -49,7 +49,7 @@ No se utiliza `./build`, `package-theme.sh` ni otro script local para preparar e
 
 ## Despliegue
 
-Cada push a `main` activa `.github/workflows/deploy-theme.yml`. El flujo valida el SHA y los archivos requeridos, calcula la versión efectiva, ejecuta `bin/check-theme.sh`, crea y sube un ZIP, copia los archivos por SSH a un staging temporal, sincroniza exclusivamente la carpeta del tema y verifica con WP-CLI el tema activo y la versión instalada.
+El despliegue es manual: fusionar o hacer push a `main` no despliega. Una persona ejecuta `.github/workflows/deploy-theme.yml` (Actions → Deploy WordPress Theme → Run workflow, sobre `main`). El flujo valida el SHA y los archivos requeridos, calcula la versión efectiva, ejecuta `bin/check-theme.sh`, crea y sube un ZIP, copia los archivos por SSH a un staging temporal, sincroniza exclusivamente la carpeta del tema y verifica con WP-CLI el tema activo y la versión instalada.
 
 WordPress está instalado en `/var/www/clients/client2/web5/web`; el destino es `/var/www/clients/client2/web5/web/wp-content/themes/kadence-child-flacso`. El servidor no ejecuta `git pull` dentro de WordPress. El workflow requiere los secretos `EC2_HOST`, `EC2_USER` y `EC2_SSH_KEY`.
 
