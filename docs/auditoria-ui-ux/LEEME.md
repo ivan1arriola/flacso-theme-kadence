@@ -9,6 +9,6 @@ La auditoría UI/UX de este tema y del plugin se documenta en el repositorio **`
 - `TAREAS-CI.md`: paquetes de trabajo, ramas, dueños de archivos y compuertas de CI (referencia histórica).
 
 Reglas que valen también aquí:
-- Los agentes no hacen push a `main` ni despliegan: abren PR y una persona mergea. `main` despliega a producción.
+- Los agentes no hacen push a `main` ni despliegan: abren PR y una persona mergea. El despliegue a producción es manual.
 - Todo cambio de un agente se registra en la bitácora.
 - Los cambios del tema que pertenecen a un paquete (por ejemplo `WP-04` tokens) se hacen en una rama `ui/WP-XX-slug` de este repositorio.
