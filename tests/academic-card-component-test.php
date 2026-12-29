@@ -76,4 +76,15 @@ foreach (['formacion-page.php', 'taxonomy-tipo-oferta-academica.php'] as $file) 
     ac_check(strpos($src, 'flacso-formacion-card__body') === false, "$file ya no repite el cuerpo de la tarjeta");
 }
 
+// Los resúmenes ya llegan limitados desde PHP: recortarlos por líneas oculta texto al ampliar el espaciado (WCAG 1.4.12).
+foreach (['components/academic-card', 'seminarios-listado', 'seminarios-listado-current', 'seminarios-listado-polish'] as $sheet) {
+    $css = preg_replace('~/\*.*?\*/~s', '', (string) file_get_contents($root . '/assets/css/' . $sheet . '.css'));
+    ac_check($css !== '', "se lee $sheet.css");
+    preg_match_all('/([^{}]*)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER);
+    foreach ($rules as [, $selector, $body]) {
+        if (!preg_match('/flacso-formacion-card__excerpt|seminario-(featured|card)__(description|title)/', $selector)) { continue; }
+        ac_check(preg_match('/-webkit-(line-clamp|box)|overflow\s*:\s*hidden/', $body) === 0, "$sheet.css no recorta " . trim($selector));
+    }
+}
+
 echo "OK tarjeta académica compartida\n";
