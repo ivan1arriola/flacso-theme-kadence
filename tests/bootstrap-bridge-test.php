@@ -1,0 +1,36 @@
+<?php
+/**
+ * Puente entre Bootstrap y Kadence: Bootstrap se imprime después de style.css, así que sus colores solo se corrigen
+ * con reglas pegadas a su propia hoja. Ejecutable sin WordPress: php tests/bootstrap-bridge-test.php
+ */
+$root = dirname(__DIR__);
+if (!defined('ABSPATH')) { define('ABSPATH', __DIR__); }
+function bb_check($ok, $d) { if (!$ok) { fwrite(STDERR, 'FAIL: ' . $d . "\n"); exit(1); } }
+$GLOBALS['styles'] = [];
+$GLOBALS['inline'] = [];
+function add_action() {}
+function add_filter() {}
+function __return_true() { return true; }
+function get_stylesheet_directory() { return dirname(__DIR__); }
+function get_stylesheet_directory_uri() { return ''; }
+function wp_register_style($h) { $GLOBALS['styles'][$h] = 'registered'; }
+function wp_enqueue_style($h) { if (isset($GLOBALS['styles'][$h])) { $GLOBALS['styles'][$h] = 'enqueued'; } }
+// Como en el núcleo: sin la hoja registrada devuelve false y no imprime nada.
+function wp_add_inline_style($h, $css) {
+    if (!isset($GLOBALS['styles'][$h])) { return false; }
+    $GLOBALS['inline'][$h] = ($GLOBALS['inline'][$h] ?? '') . $css;
+    return true;
+}
+require $root . '/inc/assets.php';
+
+bb_check(function_exists('flacso_child_bootstrap_bridge_css'), 'existe flacso_child_bootstrap_bridge_css()');
+$css = flacso_child_bootstrap_bridge_css();
+bb_check(strpos($css, 'a{color:var(--global-palette1)}') !== false, 'los enlaces usan el azul institucional');
+bb_check(strpos($css, '--bs-code-color:var(--global-palette4)') !== false, 'el código usa el color de texto');
+bb_check(strpos($css, '!important') === false && strpos($css, '#') === false, 'sin !important ni colores fijos');
+
+child_theme_register_bootstrap();
+child_theme_enqueue_bootstrap();
+bb_check($GLOBALS['styles']['bootstrap-css'] === 'enqueued', 'Bootstrap se encola');
+bb_check(($GLOBALS['inline']['bootstrap-css'] ?? '') === $css, 'el puente se imprime pegado a bootstrap-css');
+echo "OK puente entre Bootstrap y Kadence\n";
