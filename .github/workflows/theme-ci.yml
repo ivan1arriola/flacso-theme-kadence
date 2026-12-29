@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - '**.php'
+      - '**.css'
       - 'bin/check-theme.sh'
       - '.github/workflows/theme-ci.yml'
 
