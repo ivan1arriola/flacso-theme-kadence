@@ -67,7 +67,9 @@
 .flacso-page-header__more[open] summary::after { content: "−"; }
 .flacso-page-header__more-body p { margin: 0 0 .8rem; line-height: 1.6; }
 .flacso-page-header__media { margin: 0; }
-.flacso-page-header__image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.flacso-page-header__image { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 16px; }
+/* La foto de una noticia se ve entera (puede llevar texto). :where() no suma especificidad. */
+:where(.flacso-page-header:not(.flacso-page-header--light-reading)) .flacso-page-header__image { aspect-ratio: 4 / 5; }
 
 /* Páginas de lectura (noticias): ancho de lectura y fotografía apaisada. */
 .flacso-page-header--reading { width: min(100% - 2 * var(--flacso-gutter, clamp(1rem, 4vw, 2rem)), var(--flacso-w-lectura, 1080px)); }
@@ -124,9 +126,6 @@
 	font-size: clamp(1rem, 1.4vw, 1.125rem);
 	line-height: 1.55;
 }
-.flacso-page-header--light-reading .flacso-page-header__image {
-	aspect-ratio: 3 / 2;
-}
 
 @media (max-width: 767px) {
 	.flacso-page-band { padding-block: .75rem 1.75rem; }
@@ -135,7 +134,7 @@
 	/* La variante de lectura con imagen tiene mayor especificidad que .--has-media: también debe pasar a una columna. */
 	.flacso-page-header--has-media,
 	.flacso-page-header--reading.flacso-page-header--has-media { grid-template-columns: 1fr; }
-	.flacso-page-header__image { aspect-ratio: 16 / 9; }
+	:where(.flacso-page-header:not(.flacso-page-header--light-reading)) .flacso-page-header__image { aspect-ratio: 16 / 9; }
 	.flacso-page-header--portrait.flacso-page-header--has-media { grid-template-columns: minmax(0, 1fr); }
 	.flacso-page-header--portrait .flacso-page-header__media { width: 112px; }
 	.flacso-page-header__initials { font-size: 2.25rem; }
