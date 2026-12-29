@@ -8,7 +8,8 @@ if (!defined('ABSPATH')) { define('ABSPATH', __DIR__); }
 function bb_check($ok, $d) { if (!$ok) { fwrite(STDERR, 'FAIL: ' . $d . "\n"); exit(1); } }
 $GLOBALS['styles'] = [];
 $GLOBALS['inline'] = [];
-function add_action() {}
+$GLOBALS['hooks'] = [];
+function add_action($hook, $cb, $priority = 10) { if (is_string($cb)) { $GLOBALS['hooks'][$cb] = [$hook, $priority]; } }
 function add_filter() {}
 function __return_true() { return true; }
 function get_stylesheet_directory() { return dirname(__DIR__); }
@@ -30,6 +31,8 @@ bb_check(strpos($css, '--bs-code-color:var(--global-palette4)') !== false, 'el c
 bb_check(strpos($css, '--bs-body-font-family:var(--global-body-font-family)') !== false, 'el texto usa la fuente configurada en Kadence');
 bb_check(strpos($css, '!important') === false && strpos($css, '#') === false, 'sin !important ni colores fijos');
 
+[$register, $enqueue] = [$GLOBALS['hooks']['child_theme_register_bootstrap'], $GLOBALS['hooks']['child_theme_enqueue_bootstrap']];
+bb_check($register[0] === $enqueue[0] && $register[1] < $enqueue[1], 'Bootstrap se registra antes de encolarse; si no, el puente no se imprime');
 child_theme_register_bootstrap();
 child_theme_enqueue_bootstrap();
 bb_check($GLOBALS['styles']['bootstrap-css'] === 'enqueued', 'Bootstrap se encola');

@@ -67,6 +67,8 @@ foreach ([['finalizada', false, 'Sin convocatoria vigente'], ['cancelada', false
     ac_check(strpos($h, $txt) !== false && strpos($h, $other) === false, "estado $st / abierta=" . var_export($op, true));
 }
 
+ac_check(preg_match('/\.seminario-card__title a\s*\{[^}]*display:\s*block;/', (string) file_get_contents($root . '/assets/css/seminarios-listado.css')) === 1, 'el título enlazado conserva su área de clic');
+
 // Las plantillas usan el componente y ya no repiten la anatomía.
 foreach (['formacion-page.php', 'taxonomy-tipo-oferta-academica.php'] as $file) {
     // El listado único está en inc/academic-cards.php; su salida se prueba en academic-cards-listing-test.php.
