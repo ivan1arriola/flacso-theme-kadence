@@ -27,10 +27,14 @@ bb_check(function_exists('flacso_child_bootstrap_bridge_css'), 'existe flacso_ch
 $css = flacso_child_bootstrap_bridge_css();
 bb_check(strpos($css, 'a{color:var(--global-palette1)}') !== false, 'los enlaces usan el azul institucional');
 bb_check(strpos($css, '--bs-code-color:var(--global-palette4)') !== false, 'el código usa el color de texto');
+bb_check(strpos($css, '--bs-body-font-family:var(--global-body-font-family)') !== false, 'el texto usa la fuente configurada en Kadence');
 bb_check(strpos($css, '!important') === false && strpos($css, '#') === false, 'sin !important ni colores fijos');
 
 child_theme_register_bootstrap();
 child_theme_enqueue_bootstrap();
 bb_check($GLOBALS['styles']['bootstrap-css'] === 'enqueued', 'Bootstrap se encola');
 bb_check(($GLOBALS['inline']['bootstrap-css'] ?? '') === $css, 'el puente se imprime pegado a bootstrap-css');
+
+$novedades = (string) file_get_contents($root . '/assets/css/category-novedades.css');
+bb_check(strpos($novedades, '--flacso-muted: var(--global-palette5);') !== false && stripos($novedades, '#64748b') === false, 'Novedades usa el color secundario de Kadence');
 echo "OK puente entre Bootstrap y Kadence\n";
