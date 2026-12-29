@@ -128,14 +128,10 @@
 }
 
 .flacso-seminarios-page .seminario-featured__description {
-    display: -webkit-box;
-    overflow: hidden;
     margin: 0.85rem 0 0;
     color: var(--seminario-muted);
     font-size: 1rem;
     line-height: 1.65;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
 }
 
 .flacso-seminarios-page .seminario-featured__meta {

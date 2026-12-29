@@ -31,7 +31,7 @@ function child_theme_configurator_css() {
     );
 }
 endif;
-add_action( 'wp_enqueue_scripts', 'child_theme_configurator_css', 30 ); // prioridad 30 para cargar después de Bootstrap
+add_action( 'wp_enqueue_scripts', 'child_theme_configurator_css', 30 ); // Bootstrap se imprime después de esta hoja: ver flacso_child_bootstrap_bridge_css()
 
 /**
  * Cabecera y pie institucionales del tema hijo.
@@ -164,13 +164,22 @@ function child_theme_register_bootstrap() {
 }
 add_action( 'wp_enqueue_scripts', 'child_theme_register_bootstrap', 5 ); // prioridad 5 para que enqueue_block_assets del plugin reutilice nuestro src local de bootstrap-icons
 
+/**
+ * Lleva a Bootstrap los valores de Kadence. Va pegado a su hoja porque se imprime después de style.css y, con la misma
+ * especificidad, sus reglas de `:root` y `a` ganarían.
+ */
+function flacso_child_bootstrap_bridge_css(): string {
+    return ':root{--bs-code-color:var(--global-palette4)}a{color:var(--global-palette1)}';
+}
+
 // Carga Bootstrap 5 y Bootstrap Icons
 function child_theme_enqueue_bootstrap() {
     // Bootstrap forma parte de la base visual del tema FLACSO.
     wp_enqueue_style( 'bootstrap-css' );
+    wp_add_inline_style( 'bootstrap-css', flacso_child_bootstrap_bridge_css() );
     wp_enqueue_style( 'bootstrap-icons' );
 }
-add_action( 'wp_enqueue_scripts', 'child_theme_enqueue_bootstrap', 20 ); // prioridad 20, antes del child CSS
+add_action( 'wp_enqueue_scripts', 'child_theme_enqueue_bootstrap', 20 );
 
 // Carga Bootstrap Icons sin bloquear el render
 function flacso_child_async_bootstrap_icons( $html, $handle, $href, $media ) {

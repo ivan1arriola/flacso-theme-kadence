@@ -50,10 +50,6 @@
     padding: 1.05rem;
 }
 
-.flacso-seminarios-page .seminario-card__description {
-    -webkit-line-clamp: 2;
-}
-
 .flacso-seminarios-page .seminario-card__footer {
     margin-top: 1rem;
 }
@@ -116,7 +112,6 @@
         margin-top: 0.65rem;
         font-size: 0.9rem;
         line-height: 1.5;
-        -webkit-line-clamp: 3;
     }
 
     .flacso-seminarios-page .seminario-featured__meta {
@@ -228,10 +223,6 @@
     .flacso-seminarios-page .seminario-card__title {
         font-size: 0.98rem;
         line-height: 1.25;
-    }
-
-    .flacso-seminarios-page .seminario-card__title a {
-        -webkit-line-clamp: 3;
     }
 
     .flacso-seminarios-page .seminario-card__description {
@@ -471,13 +462,9 @@
     }
 
     .flacso-seminarios-page .seminario-featured__description {
-        display: -webkit-box;
         margin-top: .5rem !important;
         font-size: .76rem !important;
         line-height: 1.4 !important;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
     }
 
     .flacso-seminarios-page .seminario-featured__meta {
@@ -633,10 +620,6 @@
     .flacso-seminarios-page .seminario-card {
         grid-template-columns: 6.3rem minmax(0, 1fr) !important;
     }
-
-    .flacso-seminarios-page .seminario-featured__description {
-        -webkit-line-clamp: 2;
-    }
 }
 
 
@@ -775,7 +758,6 @@
         margin-top: 5px !important;
         font-size: 0.75rem !important;
         line-height: 1.35 !important;
-        -webkit-line-clamp: 2 !important;
     }
 
     .flacso-seminarios-page .seminario-featured__meta {
@@ -1100,7 +1082,6 @@
     }
 
     .flacso-seminarios-page .seminario-featured__description {
-        -webkit-line-clamp: 2 !important;
         font-size: 0.75rem !important;
     }
 

@@ -190,6 +190,9 @@ body.hide-focus-outline :is(a, button, input, select, textarea, summary, [tabind
     color: inherit;
 }
 
+/* Declara el idioma de una página sin sumar una caja al diseño. */
+.flacso-lang-scope { display: contents; }
+
 @media (prefers-reduced-motion: reduce) {
     .flacso-featured-image-45 > img {
         transition: none !important;

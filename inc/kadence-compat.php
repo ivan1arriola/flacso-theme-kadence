@@ -255,3 +255,15 @@ function flacso_child_demote_content_h1( $content ) {
 	return preg_replace( array( '/<h1(?=[\s>])/i', '/<\/h1>/i' ), array( '<h2', '</h2>' ), (string) $content );
 }
 add_filter( 'the_content', 'flacso_child_demote_content_h1', 20 );
+
+/**
+ * About Us es la única página en inglés: su contenido lo declara para que los lectores de pantalla cambien de voz
+ * (WCAG 3.1.2). El menú y el pie siguen en español.
+ */
+function flacso_child_english_content_lang( $content ) {
+	if ( '' === $content || ! is_page( 'about-us' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	return '<div class="flacso-lang-scope" lang="en">' . $content . '</div>';
+}
+add_filter( 'the_content', 'flacso_child_english_content_lang', 99 );
