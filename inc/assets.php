@@ -169,7 +169,7 @@ add_action( 'wp_enqueue_scripts', 'child_theme_register_bootstrap', 5 ); // prio
  * especificidad, sus reglas de `:root` y `a` ganarían.
  */
 function flacso_child_bootstrap_bridge_css(): string {
-    return ':root{--bs-code-color:var(--global-palette4)}a{color:var(--global-palette1)}';
+    return ':root{--bs-body-font-family:var(--global-body-font-family);--bs-code-color:var(--global-palette4)}a{color:var(--global-palette1)}';
 }
 
 // Carga Bootstrap 5 y Bootstrap Icons

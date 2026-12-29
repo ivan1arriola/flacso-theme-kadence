@@ -3,7 +3,7 @@
         --flacso-blue-dark: #0f1a2d;
         --flacso-yellow: #fed222;
         --flacso-text: #1f2937;
-        --flacso-muted: #64748b;
+        --flacso-muted: var(--global-palette5);
         --flacso-border: #e2e8f0;
         --flacso-bg: #f8fafc;
 
