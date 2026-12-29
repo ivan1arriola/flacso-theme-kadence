@@ -53,7 +53,7 @@ La primera orden ejecuta lint y contratos PHP. Chrome o Chromium se usa en la re
 | Datos académicos, Carta o documentos | `academic-public-model-test.php`, `academic-team-scope-test.php`, `carta-view-model-test.php`, `shared-calendar-curriculum-test.php`, `carta-reference-layout-contract-test.php` | Cohorte/edición actual y ausente, arancel, Carta y ficha normal, robots HTTP/HTML, navegación e impresión. |
 | FAQ, contacto o SEO de Seminarios | `faq-page-test.php`, `seminarios-document-title-test.php`, `theme-bootstrap-contract-test.php` | Página virtual, título, foco, formulario ficticio y recursos en pantalla. |
 
-Revisá el [workflow de CI](../.github/workflows/theme-ci.yml) para saber qué activa el PR. Un PR de solo CSS requiere ejecución manual de la suite y evidencia visual. Para comparar interfaz, registrá URL, dimensiones, versión, modo de cabecera y datos del fixture. Revisá teclado, foco, zoom y movimiento reducido cuando se vea afectada la interacción.
+Revisá el [workflow de CI](../.github/workflows/theme-ci.yml) para saber qué activa el PR. Un PR de solo CSS ejecuta la suite y requiere además evidencia visual. Para comparar interfaz, registrá URL, dimensiones, versión, modo de cabecera y datos del fixture. Revisá teclado, foco, zoom y movimiento reducido cuando se vea afectada la interacción.
 
 ## Entregar y diagnosticar
 
