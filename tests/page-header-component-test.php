@@ -98,6 +98,11 @@ ph_check(strpos($css, 'flacso-page-header--reading') !== false && strpos($css, '
 $mobile = substr($css, (int) strpos($css, '@media (max-width: 767px)'));
 ph_check(strpos($mobile, '.flacso-page-header--reading.flacso-page-header--has-media { grid-template-columns: 1fr; }') !== false, 'en móvil la variante de lectura con imagen pasa a una columna (si no, el título queda en una columna de 0 px)');
 
+// La foto de una noticia puede llevar texto: se ve entera. Toda proporción fija tiene que excluir la variante de las noticias.
+preg_match_all('/([^{}]*__image[^{}]*)\{[^}]*aspect-ratio:/', (string) preg_replace('~/\*.*?\*/~s', '', $css), $ratios);
+$cropping = array_filter($ratios[1], static fn($sel) => strpos($sel, ':not(.flacso-page-header--light-reading)') === false && strpos($sel, '--portrait') === false && strpos($sel, '--reading') === false);
+ph_check(count($ratios[1]) >= 3 && $cropping === [], 'la foto destacada de las noticias no se recorta: ' . trim(implode(' | ', $cropping)));
+
 $conv = (string) file_get_contents($root . '/archive-convenio.php');
 ph_check(strpos($conv, "get_template_part('template-parts/components/page-header'") !== false && strpos($conv, "'modifier'   => 'light'") !== false, 'archive-convenio.php usa el componente en su variante clara');
 ph_check(preg_match('/\.flacso-page-header--light\s*\{[^}]*background:\s*none/s', $css) === 1, 'el componente tiene la variante clara, sin fondo');
