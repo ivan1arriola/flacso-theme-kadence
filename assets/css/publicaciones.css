@@ -1,0 +1,93 @@
+/* Catálogo y ficha de publicaciones. */
+.flacso-pubs__listing,
+.flacso-pub__layout { padding-block: 2.5rem 4rem; }
+.flacso-pubs__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: 2.75rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.flacso-pub-card { position: relative; overflow-wrap: break-word; }
+/* Las tapas tienen proporciones distintas: se ven enteras y apoyadas en la misma línea. */
+.flacso-pub-card__cover { display: flex; align-items: flex-end; aspect-ratio: 2 / 3; margin-bottom: 1rem; }
+.flacso-pub-card__cover:empty { border: 1px solid var(--global-palette6); background: var(--global-palette7); }
+.flacso-pub-card__cover img,
+.flacso-pub__cover {
+    display: block;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--global-palette6);
+    background: var(--global-palette9);
+}
+.flacso-pub-card__cover img { max-height: 100%; }
+.flacso-pub-card:hover .flacso-pub-card__cover img { border-color: var(--global-palette1); }
+.flacso-pub-card__title { margin: 0 0 .4rem; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.flacso-pub-card__title a { color: var(--global-palette1); text-decoration: none; }
+/* El enlace del título cubre la tarjeta: toda ella es clic, con un solo enlace para el lector de pantalla. */
+.flacso-pub-card__title a::after { content: ""; position: absolute; inset: 0; }
+.flacso-pub-card:hover .flacso-pub-card__title a { text-decoration: underline; text-underline-offset: .2em; }
+.flacso-pub-card__title a:focus-visible { outline: none; }
+.flacso-pub-card__title a:focus-visible::after { outline: 3px solid var(--global-palette1); outline-offset: 6px; }
+.flacso-pub-card__subtitle,
+.flacso-pub-card__by,
+.flacso-pub-card__meta { margin: 0; color: var(--global-palette4); font-size: .95rem; line-height: 1.45; }
+.flacso-pub-card__subtitle { margin-bottom: .35rem; }
+.flacso-pub-card__meta { margin-top: .25rem; color: var(--global-palette5); }
+
+.flacso-pub__layout { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+.flacso-pub__aside { display: grid; gap: 1rem; }
+.flacso-pub__body { color: var(--global-palette4); overflow-wrap: break-word; }
+.flacso-pub__by { margin: 0 0 1.5rem; font-size: 1.2rem; line-height: 1.5; }
+.flacso-pub__body a { color: var(--global-palette1); text-decoration: underline; text-underline-offset: .2em; }
+.flacso-pub__by a { font-weight: 600; }
+.flacso-pub__summary { max-width: 68ch; }
+.flacso-pub__summary > :last-child { margin-bottom: 0; }
+.flacso-pub__body > section { max-width: 68ch; margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--global-palette6); }
+.flacso-pub__body > :first-child { margin-top: 0; }
+.flacso-pub__body h2,
+.flacso-pub__related h2 { margin: 0 0 1rem; color: var(--global-palette1); font-size: 1.4rem; font-weight: 700; line-height: 1.3; }
+.flacso-pub__body h3 { margin: 1.75rem 0 .5rem; color: var(--global-palette3); font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+.flacso-pub__body section > p:last-child { margin-bottom: 0; }
+.flacso-pub__list { display: grid; gap: .6rem; margin: 0; padding-left: 1.2rem; }
+.flacso-pub__toc { margin: 0; padding: 0; list-style: none; }
+.flacso-pub__toc > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; padding-block: .6rem; }
+.flacso-pub__toc-by { display: block; color: var(--global-palette5); font-size: .95rem; }
+.flacso-pub__toc .flacso-badge { display: inline-block; margin-top: .3rem; }
+.flacso-pub__toc-page { color: var(--global-palette5); font-variant-numeric: tabular-nums; }
+.flacso-pub__data { margin: 0; }
+.flacso-pub__data > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .15rem 1.5rem; padding-block: .3rem; }
+.flacso-pub__data dt { color: var(--global-palette3); font-weight: 700; }
+.flacso-pub__data dd { margin: 0; }
+.flacso-pub__logo { display: block; width: auto; max-width: 180px; height: auto; max-height: 64px; margin-top: .5rem; }
+.flacso-pub__related { padding-bottom: 4rem; }
+
+.flacso-pubs__form { margin-top: 1.5rem; }
+.flacso-pubs__filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; margin-top: 1rem; }
+.flacso-pubs__filters label { flex: 1 1 180px; max-width: 260px; color: var(--global-palette3); font-weight: 600; }
+.flacso-pubs__filters select { display: block; box-sizing: border-box; width: 100%; height: 48px; margin-top: .25rem; padding: 0 2.25rem 0 .75rem; border: 2px solid var(--global-palette5); border-radius: var(--flacso-radius-sm); background-color: var(--global-palette9); color: var(--global-palette4); font: inherit; font-weight: 400; text-overflow: ellipsis; }
+.flacso-pubs__filters select:hover { border-color: var(--global-palette4); }
+.flacso-pubs__filters select:focus-visible { border-color: var(--global-palette1); outline: 3px solid var(--global-palette1); outline-offset: 3px; }
+.flacso-pubs__status { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0 0 1.75rem; color: var(--global-palette4); }
+.flacso-pubs__status a { color: var(--global-palette1); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.flacso-pubs .pagination { margin: 3rem 0 0; border: 0; }
+.flacso-pubs .nav-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.flacso-pubs .page-numbers { display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 0; padding: .25rem .9rem; border: 1px solid var(--global-palette1); border-radius: 999px; background: var(--global-palette9); color: var(--global-palette1); font-weight: 700; text-decoration: none; }
+.flacso-pubs a.page-numbers:hover { background: var(--global-palette7); color: var(--global-palette3); }
+.flacso-pubs .page-numbers.current { background: var(--global-palette1); color: var(--global-palette9); }
+.flacso-pubs .page-numbers.dots { border-color: transparent; background: none; }
+
+@media (max-width: 767px) {
+    .flacso-pubs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+    .flacso-pub-card__title { font-size: 1.02rem; }
+    .flacso-pub__layout { grid-template-columns: minmax(0, 1fr); }
+    .flacso-pub__aside { max-width: 280px; }
+    .flacso-pubs__filters label { flex-basis: 100%; max-width: none; }
+    .flacso-pub__data > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 339px) {
+    .flacso-pubs__grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -33,7 +33,7 @@ function flacso_theme_brand_slogan_replace_legacy( $value ): string {
  * Cubrimos el título nativo de WordPress y los plugins SEO más habituales.
  */
 function flacso_theme_archive_document_title( $title ) {
-    foreach ( array( 'seminario' => 'Seminarios', 'convenio' => 'Convenios' ) as $post_type => $label ) {
+    foreach ( array( 'seminario' => 'Seminarios', 'convenio' => 'Convenios', 'publicacion' => 'Publicaciones' ) as $post_type => $label ) {
         if ( is_post_type_archive( $post_type ) ) {
             return $label . ' | ' . get_bloginfo( 'name' );
         }
