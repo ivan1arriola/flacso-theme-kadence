@@ -22,7 +22,7 @@ function flacso_home_default_content(): array {
         'research' => ['title_lead' => 'Pensar la región.', 'title_em' => 'Producir conocimiento.', 'intro' => 'Conocé los proyectos, centros y publicaciones de FLACSO Uruguay.', 'link_label' => 'Explorar investigaciones', 'link_url' => home_url('/institucional/investigaciones/'), 'links' => [
             ['label' => 'Proyectos de investigación', 'url' => home_url('/institucional/investigaciones/')],
             ['label' => 'Archivo Histórico IIN–FLACSO', 'url' => 'https://www.archivoiinflacso.uy/'],
-            ['label' => 'Libros y publicaciones', 'url' => home_url('/categoria/publicaciones/libros/')],
+            ['label' => 'Libros y publicaciones', 'url' => home_url('/publicaciones/')],
         ]],
     ];
 }

@@ -28,7 +28,7 @@ foreach ($expected_hooks as $hook) {
     }
 }
 
-foreach (['seminario' => 'Seminarios', 'convenio' => 'Convenios'] as $post_type => $label) {
+foreach (['seminario' => 'Seminarios', 'convenio' => 'Convenios', 'publicacion' => 'Publicaciones'] as $post_type => $label) {
     $GLOBALS['flacso_title_test_archive'] = $post_type;
     foreach ($expected_hooks as $hook) {
         $result = call_user_func($GLOBALS['flacso_title_test_filters'][$hook], $label . ' Archive - FLACSO Uruguay');

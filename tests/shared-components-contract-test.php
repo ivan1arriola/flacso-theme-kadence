@@ -45,7 +45,7 @@ sc_check(preg_match('/idflacso_quienes_hero::before\s*\{[^}]*color-mix\(in srgb,
 sc_check(preg_match('/idflacso_quienes_hero::before\s*\{[^}]*display:\s*block/s', $about) === 1, 'la capa oscura de Quiénes somos tiene display: block (el clearfix de Kadence la deja en 0 x 0)');
 // Colores: paleta de Kadence en las hojas de las páginas públicas revisadas. La única excepción es --offer-accent, que llega desde PHP.
 $palette_only = ['style.css', 'oferta-academica/style.css'];
-foreach (['archive-docente', 'convenio', 'formacion-page', 'front-page', 'page-contacto', 'page-faq', 'seminarios-listado', 'seminarios-listado-current', 'seminarios-listado-polish', 'single-docente', 'single-seminario', 'single-post', 'site-chrome', 'sobre-nosotros', 'taxonomy-oferta', 'components/academic-card'] as $sheet) {
+foreach (['archive-docente', 'convenio', 'formacion-page', 'front-page', 'page-contacto', 'page-faq', 'publicaciones', 'seminarios-listado', 'seminarios-listado-current', 'seminarios-listado-polish', 'single-docente', 'single-seminario', 'single-post', 'site-chrome', 'sobre-nosotros', 'taxonomy-oferta', 'components/academic-card'] as $sheet) {
     $palette_only[] = 'assets/css/' . $sheet . '.css';
 }
 foreach ($palette_only as $sheet) {

@@ -248,6 +248,8 @@ function flacso_child_enqueue_template_assets() {
     $template_assets = array(
         'single-convenio.php'                 => 'convenio',
         'archive-convenio.php'                => 'convenio',
+        'single-publicacion.php'                    => 'publicaciones',
+        'archive-publicacion.php'                   => 'publicaciones',
         'single-oferta-academica.php'         => 'single-oferta-academica',
         'single-seminario.php'                => 'single-seminario',
         'category-novedades.php'              => 'category-novedades',
@@ -287,6 +289,8 @@ function flacso_child_enqueue_template_assets() {
     $component_templates = array(
         'archive-convenio.php',
         'single-convenio.php',
+        'archive-publicacion.php',
+        'single-publicacion.php',
         'archive-docente.php',
         'single-docente.php',
         'single-seminario.php',
