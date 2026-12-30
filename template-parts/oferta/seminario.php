@@ -109,8 +109,8 @@ $price = static function (string $name, $uyu, $usd, string $note = '', bool $dis
 };
 ?>
 
-<<?php echo flacso_child_main_tag(); ?> id="main" class="site-main flacso-seminario-page" data-offer-code="<?php echo esc_attr($offer_code); ?>">
-    <div class="flacso-page-band">
+<<?php echo flacso_child_main_tag(); ?> id="main" class="site-main flacso-seminario-page"<?php if (!empty($academic['color_principal'])) : ?> style="--offer-accent: <?php echo esc_attr($academic['color_principal']); ?>"<?php endif; ?> data-offer-code="<?php echo esc_attr($offer_code); ?>">
+    <div class="flacso-page-band flacso-page-band--accent">
         <?php
         get_template_part('template-parts/components/page-header', null, [
             'modifier'    => 'light',
