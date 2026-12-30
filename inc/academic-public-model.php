@@ -588,7 +588,7 @@ function flacso_theme_get_seminar_context(int $seminar_id): array {
         "forma_aprobacion"          => (string) ($data["forma_aprobacion"] ?? ""),
         "carga_horaria"             => $data["carga_horaria"] ?? "",
         "carga_horaria_descripcion" => (string) ($data["carga_horaria_descripcion"] ?? ""),
-        "denominacion"              => (string) ($data["denominacion"] ?? ""),
+        "etiqueta_encabezado"       => (string) ($data["etiqueta_encabezado"] ?? ""),
         "creditos"                  => $data["creditos"] ?? "",
         "acredita_maestria"         => !empty($data["acredita_maestria"]),
         "acredita_doctorado"        => !empty($data["acredita_doctorado"]),
@@ -618,18 +618,10 @@ function flacso_theme_get_seminar_context(int $seminar_id): array {
             "url"   => get_permalink($offer),
         ];
     }
-    $oferta_id = absint($data["oferta_academica_id"] ?? get_post_meta($seminar_id, "oferta_academica_id", true));
-    if ($oferta_id > 0) {
-        $offer_post = get_post($oferta_id);
-        if ($offer_post && $offer_post->post_type === "oferta-academica") {
-            $related_programs[] = [
-                "id"    => (int) $offer_post->ID,
-                "title" => get_the_title($offer_post),
-                "slug"  => (string) $offer_post->post_name,
-                "url"   => get_permalink($offer_post),
-            ];
-        }
-    }
+    // Hereda el color de su posgrado; un seminario libre queda con la paleta del sitio.
+    $offer_colors = $related_programs ? get_post_meta($related_programs[0]["id"], "colores_presentacion", true) : [];
+    $color = strtolower((string) (is_array($offer_colors) ? ($offer_colors["principal"] ?? "") : ""));
+    $academic["color_principal"] = preg_match("/^#[0-9a-f]{6}$/D", $color) ? $color : "";
 
     $result = [
         "offer_id"       => $seminar_id,
@@ -642,7 +634,7 @@ function flacso_theme_get_seminar_context(int $seminar_id): array {
         "permalink"      => get_permalink($seminar_id),
         "thumbnail_id"   => (int) get_post_thumbnail_id($seminar_id),
         "thumbnail_url"  => (string) ($data["imagen"] ?? get_the_post_thumbnail_url($seminar_id, "full")),
-        "academic"       => array_merge($academic, ["oferta_academica_id" => $oferta_id]),
+        "academic"       => $academic,
         "instance"       => $instance,
         "registration"   => $registration,
         "program"        => [

@@ -640,7 +640,7 @@ assert_same(10200.0, $seminar_context["instance"]["valor_uyu_15_descuento"], "Le
 assert_same("https://preinscripciones.flacso.edu.uy/seminarios/20/ediciones/200/", $seminar_context["registration"]["url"], "URL de preinscripción externa de la edición");
 assert_same(2, count($seminar_context["instance"]["docentes_ids"]), "Resuelve docentes de la edición");
 assert_same(1, count($seminar_context["instance"]["encuentros"]), "Resuelve encuentros sincrónicos de la edición");
-assert_same(["", "", ""], [$seminar_context["academic"]["denominacion"], $seminar_context["instance"]["fecha_cierre_inscripcion"], $seminar_context["instance"]["requisitos_ingreso"]], "Sin datos nuevos el contexto queda vacío y no falla");
+assert_same(["", "", ""], [$seminar_context["academic"]["etiqueta_encabezado"], $seminar_context["instance"]["fecha_cierre_inscripcion"], $seminar_context["instance"]["requisitos_ingreso"]], "Sin datos nuevos el contexto queda vacío y no falla");
 assert_same([91], array_map(static fn($d) => $d->ID, $seminar_context["instance"]["coordinacion_posts"]), "Coordinación se resuelve desde la edición e ignora a quien no integra el equipo");
 assert_same(2, count($seminar_context["instance"]["docentes_posts"]), "docentes_posts conserva el equipo completo");
 
@@ -657,6 +657,18 @@ assert_same(["", "18:30 a 21:00"], [$single["summary"], $single["dates"][0]["tim
 assert_same(["named" => [], "summary" => "", "dates" => []], flacso_theme_group_meetings([]), "Sin encuentros no hay nada que mostrar");
 
 assert_same([10], array_column($seminar_context["relations"]["related_programs"], "id"), "Los programas relacionados salen del mapa seminario→ofertas, sin repetir ofertas");
+
+// El seminario hereda el color de su posgrado; un seminario libre no lleva color propio.
+assert_same("#0057a8", $seminar_context["academic"]["color_principal"], "El seminario hereda el color de su posgrado");
+assert_same("", flacso_theme_get_seminar_context(21)["academic"]["color_principal"], "Un seminario libre no lleva color propio");
+$seminar_view = file_get_contents(__DIR__ . "/../template-parts/oferta/seminario.php");
+assert_same(true, strpos($seminar_view, 'style="--offer-accent:') !== false, "La página del seminario recibe el color");
+assert_same(true, strpos($seminar_view, "flacso-page-band--accent") !== false, "La franja del encabezado lleva el color");
+foreach (["single-seminario.css", "components/page-header.css"] as $sheet) {
+    assert_same(1, substr_count(file_get_contents(__DIR__ . "/../assets/css/" . $sheet), "4px solid var(--offer-accent, var(--global-palette1))"), "{$sheet}: color del posgrado o el institucional");
+}
+
+assert_same(true, strpos($seminar_view, "academic['etiqueta_encabezado']") !== false && strpos($seminar_view, "denominacion") === false, "La etiqueta sobre el nombre sale de etiqueta_encabezado");
 
 // 3.b Los metadatos viejos de seminario integrado se ignoran
 $legacy_integrated = flacso_theme_get_seminar_context(22);

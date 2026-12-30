@@ -24,6 +24,7 @@
 	min-width: 0;
 	padding: 1.5rem;
 	border: 1px solid var(--global-palette6);
+	border-top: 4px solid var(--offer-accent, var(--global-palette1));
 	border-radius: var(--flacso-radius-md);
 	background: var(--global-palette9);
 	box-shadow: var(--flacso-shadow-card);

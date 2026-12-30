@@ -44,7 +44,7 @@ $requisitos         = trim((string) ($instance['requisitos_ingreso'] ?? ''));
 // Encabezado: lo que sigue a los dos puntos del título va como segunda línea.
 $title_parts  = array_map('trim', explode(':', $title, 2));
 $has_subtitle = count($title_parts) === 2 && $title_parts[0] !== '' && $title_parts[1] !== '';
-$kicker       = ($academic['denominacion'] ?? '') !== '' ? (string) $academic['denominacion'] : __('Seminario', 'flacso-uruguay');
+$kicker       = ($academic['etiqueta_encabezado'] ?? '') !== '' ? (string) $academic['etiqueta_encabezado'] : __('Seminario', 'flacso-uruguay');
 if (!empty($instance['anio'])) {
     $kicker .= ' · ' . sprintf(__('Ciclo %d', 'flacso-uruguay'), $instance['anio']);
 }
@@ -109,8 +109,8 @@ $price = static function (string $name, $uyu, $usd, string $note = '', bool $dis
 };
 ?>
 
-<<?php echo flacso_child_main_tag(); ?> id="main" class="site-main flacso-seminario-page" data-offer-code="<?php echo esc_attr($offer_code); ?>">
-    <div class="flacso-page-band">
+<<?php echo flacso_child_main_tag(); ?> id="main" class="site-main flacso-seminario-page"<?php if (!empty($academic['color_principal'])) : ?> style="--offer-accent: <?php echo esc_attr($academic['color_principal']); ?>"<?php endif; ?> data-offer-code="<?php echo esc_attr($offer_code); ?>">
+    <div class="flacso-page-band flacso-page-band--accent">
         <?php
         get_template_part('template-parts/components/page-header', null, [
             'modifier'    => 'light',

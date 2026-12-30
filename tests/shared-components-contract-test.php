@@ -60,5 +60,6 @@ $seminar_sheet = sc_read($root . '/assets/css/single-seminario.css');
 sc_check(strpos($seminar_sheet, '!important') === false && strpos($seminar_sheet, 'gradient(') === false, 'single-seminario.css no usa !important ni degradados');
 $seminar_view = sc_read($root . '/template-parts/oferta/seminario.php');
 sc_check(strpos($seminar_view, "'template-parts/components/page-header'") !== false && strpos($seminar_view, '<h1') === false, 'la página del seminario usa el encabezado compartido y no imprime otro h1');
-sc_check(preg_match('/\sstyle="/', $seminar_view) === 0, 'la página del seminario no usa estilos en línea');
+// Única excepción: el color que hereda de su posgrado (docs/sistema-de-diseno.md, decisión 2).
+sc_check(preg_match('/\sstyle="/', str_replace(' style="--offer-accent: <?php echo esc_attr($academic[\'color_principal\']); ?>"', '', $seminar_view)) === 0, 'la página del seminario no usa estilos en línea');
 echo "OK componentes compartidos\n";
