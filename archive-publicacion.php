@@ -5,7 +5,7 @@
  * @package kadence-child-flacso
  */
 
-if (!defined('ABSPATH')) {
+if (!defined('ABSPATH') || !class_exists('FLACSO_Publicaciones') || !class_exists('FLACSO_Publicaciones_Catalogo')) {
     exit;
 }
 
@@ -23,7 +23,7 @@ $campos   = [
     'programa' => [__('Programa', 'kadence-child-flacso'), __('Todos los programas', 'kadence-child-flacso')],
 ];
 ?>
-<<?php echo flacso_child_main_tag(); ?> class="flacso-pubs" id="main">
+<<?php echo flacso_child_main_tag(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- main o div. ?> class="flacso-pubs" id="main">
     <div class="flacso-page-band">
         <?php
         get_template_part('template-parts/components/page-header', null, [
@@ -98,6 +98,6 @@ $campos   = [
             <p><?php esc_html_e('Todavía no hay publicaciones.', 'kadence-child-flacso'); ?></p>
         <?php endif; ?>
     </div>
-</<?php echo flacso_child_main_tag(); ?>>
+</<?php echo flacso_child_main_tag(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- main o div. ?>>
 <?php
 get_footer();

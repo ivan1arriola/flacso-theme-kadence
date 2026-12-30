@@ -5,7 +5,7 @@
  * @package kadence-child-flacso
  */
 
-if (!defined('ABSPATH')) {
+if (!defined('ABSPATH') || !class_exists('FLACSO_Publicaciones') || !class_exists('FLACSO_Publicaciones_Catalogo')) {
     exit;
 }
 
@@ -31,7 +31,7 @@ while (have_posts()) :
     $licencia     = FLACSO_Publicaciones_Catalogo::licencia($id);
     $relacionadas = FLACSO_Publicaciones_Catalogo::relacionadas($id);
     ?>
-    <<?php echo flacso_child_main_tag(); ?> class="flacso-pub" id="main">
+    <<?php echo flacso_child_main_tag(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- main o div. ?> class="flacso-pub" id="main">
         <div class="flacso-page-band">
             <?php
             get_template_part('template-parts/components/page-header', null, [
@@ -187,7 +187,7 @@ while (have_posts()) :
                 </ul>
             </section>
         <?php endif; ?>
-    </<?php echo flacso_child_main_tag(); ?>>
+    </<?php echo flacso_child_main_tag(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- main o div. ?>>
     <?php
 endwhile;
 

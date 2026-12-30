@@ -5,10 +5,11 @@
  * @package kadence-child-flacso
  */
 
-if (!defined('ABSPATH')) {
+if (!defined('ABSPATH') || !class_exists('FLACSO_Publicaciones_Catalogo')) {
     exit;
 }
 
+/** @var array{id: int, heading: string} $args */
 $pub    = FLACSO_Publicaciones_Catalogo::tarjeta((int) $args['id']);
 $titulo = $args['heading'] === 'h3' ? 'h3' : 'h2';
 $datos  = implode(', ', array_filter([$pub['tipo'], $pub['anio'] ? (string) $pub['anio'] : '']));
