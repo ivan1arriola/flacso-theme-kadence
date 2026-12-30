@@ -43,6 +43,8 @@ function get_the_ID() { return $GLOBALS['actual']; }
 function get_the_content() { return FLACSO_Publicaciones_Catalogo::$x[$GLOBALS['actual']]['resena'] ?? ''; }
 function apply_filters($h, $v) { return $v; }
 function wp_kses_post($v) { return $v; }
+function post_password_required() { return $GLOBALS['clave'] ?? false; }
+function get_the_password_form() { return '<form class="post-password-form"></form>'; }
 function wpautop($v) { return $v === '' ? '' : "<p>$v</p>"; }
 function the_posts_pagination($a) { echo '<nav class="pagination" aria-label="' . esc_attr($a['aria_label']) . '"></nav>'; }
 function wp_get_attachment_image($id, $size, $icon, $a) { $h = "<img src=\"$id\""; foreach ($a as $k => $v) { $h .= " $k=\"" . esc_attr($v) . '"'; } return $h . '>'; }
@@ -107,6 +109,10 @@ check($tiene($html, '>Anexo</a><br>Tablas &lt;i&gt;', '<dt>ISBN</dt>', '<dt>Inst
 check($tiene($html, '<h3>Parte I</h3>', '<h3>Parte II</h3>', 'href="https://x.test/c.pdf">Cap (1 MB)</a>', 'Mención', 'Página </span>7<') && substr_count($html, 'flacso-pub__toc"') === 2, 'índice con partes, descargas, distinción y página');
 check(preg_match('#id="pub-relacionadas".*<h3 class="flacso-pub-card__title">#s', $html) === 1, 'relacionadas con h3');
 check(substr_count($html, 'flacso-btn--cta') === 1, 'una sola acción principal');
+
+// Con contraseña: solo el formulario.
+$clave = true; $cola = [1]; ob_start(); require "$root/single-publicacion.php"; $html = ob_get_clean(); $clave = false;
+check($tiene($html, 'post-password-form', '<main', '</main>') && !preg_match('/uno\.pdf|Reseña|ISBN|Uno/', $html), 'con contraseña no se muestra ningún dato');
 
 // Ficha mínima: solo el encabezado.
 $html = pagina('single', [2]);

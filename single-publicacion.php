@@ -13,6 +13,10 @@ get_header();
 
 while (have_posts()) :
     the_post();
+    if (post_password_required()) {
+        echo '<' . flacso_child_main_tag() . ' class="flacso-page-shell flacso-pub__layout" id="main"><div>' . get_the_password_form() . '</div></' . flacso_child_main_tag() . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        continue;
+    }
     $id           = get_the_ID();
     $pub          = FLACSO_Publicaciones_Catalogo::tarjeta($id);
     $titulo       = html_entity_decode($pub['titulo'], ENT_QUOTES, 'UTF-8');
