@@ -14,6 +14,8 @@
 	margin-inline: auto;
 }
 .flacso-page-shell--reading,
+/* Color de la oferta; sin él, el institucional. */
+.flacso-page-band--accent { border-bottom: 4px solid var(--offer-accent, var(--global-palette1)); }
 .flacso-page-band--reading { --flacso-page-width: var(--flacso-w-lectura, 1080px); }
 
 .flacso-page-header {

@@ -658,6 +658,16 @@ assert_same(["named" => [], "summary" => "", "dates" => []], flacso_theme_group_
 
 assert_same([10], array_column($seminar_context["relations"]["related_programs"], "id"), "Los programas relacionados salen del mapa seminario→ofertas, sin repetir ofertas");
 
+// El seminario hereda el color de su posgrado; un seminario libre no lleva color propio.
+assert_same("#0057a8", $seminar_context["academic"]["color_principal"], "El seminario hereda el color de su posgrado");
+assert_same("", flacso_theme_get_seminar_context(21)["academic"]["color_principal"], "Un seminario libre no lleva color propio");
+$seminar_view = file_get_contents(__DIR__ . "/../template-parts/oferta/seminario.php");
+assert_same(true, strpos($seminar_view, 'style="--offer-accent:') !== false, "La página del seminario recibe el color");
+assert_same(true, strpos($seminar_view, "flacso-page-band--accent") !== false, "La franja del encabezado lleva el color");
+foreach (["single-seminario.css", "components/page-header.css"] as $sheet) {
+    assert_same(1, substr_count(file_get_contents(__DIR__ . "/../assets/css/" . $sheet), "4px solid var(--offer-accent, var(--global-palette1))"), "{$sheet}: color del posgrado o el institucional");
+}
+
 // 3.b Los metadatos viejos de seminario integrado se ignoran
 $legacy_integrated = flacso_theme_get_seminar_context(22);
 assert_same([], $legacy_integrated["instance"]["docentes_ids"], "No hereda docentes de otros seminarios");
