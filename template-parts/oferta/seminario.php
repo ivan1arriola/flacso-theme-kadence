@@ -44,7 +44,7 @@ $requisitos         = trim((string) ($instance['requisitos_ingreso'] ?? ''));
 // Encabezado: lo que sigue a los dos puntos del título va como segunda línea.
 $title_parts  = array_map('trim', explode(':', $title, 2));
 $has_subtitle = count($title_parts) === 2 && $title_parts[0] !== '' && $title_parts[1] !== '';
-$kicker       = ($academic['denominacion'] ?? '') !== '' ? (string) $academic['denominacion'] : __('Seminario', 'flacso-uruguay');
+$kicker       = ($academic['etiqueta_encabezado'] ?? '') !== '' ? (string) $academic['etiqueta_encabezado'] : __('Seminario', 'flacso-uruguay');
 if (!empty($instance['anio'])) {
     $kicker .= ' · ' . sprintf(__('Ciclo %d', 'flacso-uruguay'), $instance['anio']);
 }

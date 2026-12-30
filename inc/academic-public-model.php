@@ -588,7 +588,7 @@ function flacso_theme_get_seminar_context(int $seminar_id): array {
         "forma_aprobacion"          => (string) ($data["forma_aprobacion"] ?? ""),
         "carga_horaria"             => $data["carga_horaria"] ?? "",
         "carga_horaria_descripcion" => (string) ($data["carga_horaria_descripcion"] ?? ""),
-        "denominacion"              => (string) ($data["denominacion"] ?? ""),
+        "etiqueta_encabezado"       => (string) ($data["etiqueta_encabezado"] ?? ""),
         "creditos"                  => $data["creditos"] ?? "",
         "acredita_maestria"         => !empty($data["acredita_maestria"]),
         "acredita_doctorado"        => !empty($data["acredita_doctorado"]),
