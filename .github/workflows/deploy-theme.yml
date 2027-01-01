@@ -70,7 +70,7 @@ jobs:
 
       - name: Checkout plugin source used by theme contracts
         shell: bash
-        run: git clone --depth 1 --branch main https://github.com/ivan1arriola/flacso-uruguay-plugin.git ../flacso-uruguay-plugin
+        run: git clone --depth 1 --branch main https://github.com/ivan1arriola/flacso-wp-plugin.git ../flacso-uruguay-plugin
 
       - name: Validate theme
         shell: bash

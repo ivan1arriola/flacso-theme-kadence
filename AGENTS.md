@@ -13,7 +13,7 @@ Este documento rige para cualquier agente o herramienta (Claude Code, Codex, Ant
 7. **Operaciones destructivas** (borrar ramas, archivos o contenido, `git reset --hard`, `git push --force`, sobrescribir trabajo ajeno) requieren autorización explícita. Antes de borrar o sobrescribir, mirar el destino. No pisar ramas, worktrees ni archivos de otra persona o de otro agente.
 8. **Alcance**: no introducir dependencias innecesarias ni alterar funcionalidades ajenas a la tarea. No inventar resultados: lo que no se ejecutó se informa como no verificado.
 9. **Reserva de lotes (varias sesiones a la vez).** Antes de empezar un lote del plan (`Lnn`): (1) comprobar que nadie lo tomó: `gh pr list --state all --search "Lnn in:title"` en el plugin y en el tema, y ramas o worktrees con `lnn` en el nombre (`git branch -a --list "*lnn*"`, `git worktree list`); (2) si hay un PR abierto o fusionado, o una rama con ese lote, no se toma: se informa y se elige otro; (3) si está libre, se reserva **antes de escribir código**: rama `<tipo>/lnn-slug` desde `origin/main`, `git commit --allow-empty -m "Lnn: reserva"`, push y PR **en borrador** (`gh pr create --draft`) con título `Lnn: …` en cada repo que se vaya a tocar; (4) al terminar, `gh pr ready`. Un PR en borrador no despliega. Si el lote se abandona, se cierra su PR con un comentario que diga por qué.
-9. Las auditorías y los cambios de UI/UX siguen la guía del plugin: repositorio `flacso-uruguay-plugin`, carpeta `docs/auditoria-ui-ux/` (`GUIA-SUBAGENTES.md`, `TAREAS-CI.md`, `HALLAZGOS.md`, `BITACORA.md` y `bitacora/`). De esa guía se toman los niveles de permiso (T1 explorar, T2 ejecutar, T3 coordinar); en este repositorio rigen además la sección 4 (perfiles y máximo de tres subagentes simultáneos).
+10. Las auditorías y los cambios de UI/UX siguen la guía del plugin: repositorio `flacso-uruguay-plugin`, carpeta `docs/auditoria-ui-ux/` (`GUIA-SUBAGENTES.md`, `TAREAS-CI.md`, `HALLAZGOS.md`, `BITACORA.md` y `bitacora/`). De esa guía se toman los niveles de permiso (T1 explorar, T2 ejecutar, T3 coordinar); en este repositorio rigen además la sección 4 (perfiles y máximo de tres subagentes simultáneos).
 
 ## 2. Despliegue y verificación
 
@@ -43,7 +43,7 @@ El agente principal es el coordinador y conserva las decisiones de arquitectura 
 - Elegir los perfiles que la tarea necesita. **No es obligatorio usar los tres** ni usar alguno: una tarea pequeña la resuelve el coordinador solo.
 - Coordinar **como máximo tres subagentes simultáneos**, con ramas, worktrees y archivos disjuntos (declarar a cada uno los archivos que puede tocar y los que no).
 - Permitir y registrar los desacuerdos técnicos fundamentados entre perfiles; decide el coordinador, explicando por qué.
-- Revisar cada implementación antes de integrarla (diff, pruebas y verificación propia, sin confiar solo en el informe del subagente).
+- Verificar lo integrado una vez, al final (diff y pruebas). No volver a leer lo que el subagente ya leyó: confiar en su informe y comprobar solo lo dudoso.
 - Informar a la persona antes de cualquier push, PR, merge o acción sobre producción, según las reglas de la sección 1.
 
 **Personalidad y modelo son cosas distintas.** No hay un modelo fijo por perfil. Se elige el modelo por tipo de trabajo: exploración y medición de solo lectura con un modelo liviano (nivel T1 de la guía del plugin), implementación con uno intermedio (T2) y revisión final con el más capaz disponible (T3). En Claude Code corresponden a Haiku, Sonnet y Opus; en otras herramientas, a sus equivalentes.
@@ -70,7 +70,7 @@ Cada tarea sigue, cuando corresponda, estas etapas:
 
 ### 4.4 Responsables por fase del plan UI/UX
 
-Asignación sugerida; el coordinador puede cambiarla si lo justifica. Quien implementa no se revisa a sí mismo.
+Asignación sugerida; el coordinador puede cambiarla o resolver la fase sin subagentes. La revisión por otro perfil se hace una vez, al cerrar la fase, y no en cada paso.
 
 | Fase del plan | Perfil responsable | Revisa |
 |---|---|---|
