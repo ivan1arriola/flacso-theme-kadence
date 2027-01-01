@@ -86,15 +86,20 @@ function flacso_theme_carta_texts(string $anio, array $academic): array {
 }
 
 /**
- * Resuelve la vigencia con fecha local y conserva el destacado de tablas anteriores.
+ * Devuelve solo los aranceles aplicables hoy, con fecha local.
+ *
+ * Las filas sin fechas siguen visibles por compatibilidad con tablas anteriores.
  *
  * @param array<int,mixed> $filas
  * @return array<int,array<string,mixed>>
  */
 function flacso_theme_carta_precio_filas(array $filas, string $hoy): array {
-    $filas = array_values(array_filter($filas, 'is_array'));
+    $visibles = [];
     $hay_fechas = false;
-    foreach ($filas as &$fila) {
+    foreach ($filas as $fila) {
+        if (!is_array($fila)) {
+            continue;
+        }
         $desde = (string) ($fila['vigente_desde'] ?? '');
         $hasta = (string) ($fila['vigente_hasta'] ?? '');
         $con_fechas = $desde !== '' || $hasta !== '';
@@ -102,16 +107,20 @@ function flacso_theme_carta_precio_filas(array $filas, string $hoy): array {
         $fila['carta_vigente'] = $con_fechas
             && ($desde === '' || $desde <= $hoy)
             && ($hasta === '' || $hoy <= $hasta);
-    }
-    unset($fila);
 
-    foreach ($filas as &$fila) {
+        // Las promociones vencidas o futuras no se renderizan en la carta pública.
+        if (!$con_fechas || $fila['carta_vigente']) {
+            $visibles[] = $fila;
+        }
+    }
+
+    foreach ($visibles as &$fila) {
         $fila['carta_destacada'] = $hay_fechas
             ? $fila['carta_vigente']
             : (!empty($fila['destacada']) || !empty($fila['highlight']));
     }
     unset($fila);
-    return $filas;
+    return $visibles;
 }
 
 /**

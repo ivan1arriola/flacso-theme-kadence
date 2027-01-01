@@ -33,6 +33,9 @@ prototipo, ni sus cifras.
    - Tabla en un solo recuadro: filas, nota como pie con ícono y fila "Ver formas de pago"
      (`/formas-de-pago/`, pestaña nueva). Respetar columnas y "mostrar dólares" actuales. En móvil, cada fila
      es una tarjeta.
+   - Las filas con fechas se muestran solo durante su vigencia (ambos extremos incluidos, fecha local);
+     las futuras y las vencidas permanecen guardadas, pero no se renderizan. Las filas sin fechas siguen
+     visibles; si no hay filas aplicables, se muestra el mensaje de consulta de costos.
    - Fila vigente: fondo con el color de la oferta al 14 %, etiqueta "Vigente" con ícono, y la cuota en cifra
      grande (2.441rem) con "N cuotas de" arriba. Si la celda no tiene ese formato, queda en tamaño normal.
    - "Preinscribirme" bajo la tabla solo por debajo de 992.
