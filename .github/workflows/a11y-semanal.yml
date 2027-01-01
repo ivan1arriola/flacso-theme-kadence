@@ -1,0 +1,33 @@
+name: Accesibilidad del sitio publicado
+
+# GitHub apaga los workflows programados de un repositorio público tras 60 días sin actividad: se reactivan en Actions.
+# Revisa el sitio en producción, no el código del PR: avisa cuando falla, pero no frena fusiones ni despliegues.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * 1' # lunes, 8:17 en Montevideo
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    name: WCAG 2.2 A y AA
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: bin/a11y
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: bin/a11y/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Comprobar que la revisión detecta fallas
+        run: node axe-sitio.mjs --control
+      - name: Revisar el sitio
+        run: node axe-sitio.mjs

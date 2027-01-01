@@ -3,3 +3,4 @@
 /vendor/
 phpstan.local.neon
 .phpcs-cache
+node_modules/
